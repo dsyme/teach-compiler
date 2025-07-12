@@ -9,6 +9,8 @@ permissions:
   models: read
   issues: write
   pull-requests: write
+group: "nlact-.github/workflows/agentic-coder"
+cancel-in-progress: true
 jobs:
   main:
     runs-on: ubuntu-latest

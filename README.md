@@ -46,3 +46,5 @@ Or with parallel checkout of `gh-nlact`:
 ```bash
 ../gh-nlact/gh-nlact compile && git add .github/ && git commit -a -m "update files" && git push origin main
 ```
+
+After you push your swarm will start running.
