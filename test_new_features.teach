@@ -1,0 +1,26 @@
+// Test for-loop
+for (i = 1; 5) {
+    print(i);
+}
+
+// Test enhanced built-in functions
+x = 5;
+y = 3;
+print(max(x, y));
+print(min(x, y));
+print(abs(-42));
+print(sqrt(16));
+print(pow(2, 3));
+
+// Test string functions
+s = "Hello";
+print(length(s));
+print(substring(s, 1, 3));
+print(concat(s, " World"));
+
+// Test type conversion
+num = 42;
+str = toString(num);
+print(str);
+back = toNumber(str);
+print(back);

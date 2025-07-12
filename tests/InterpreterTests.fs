@@ -57,3 +57,24 @@ let ``handle undefined variable`` () =
     match result with
     | Error (UndefinedVariable "undefined") -> ()
     | _ -> failwith "Expected undefined variable error"
+
+[<Fact>]
+let ``interpret for loop`` () =
+    let program = [ForStatement ("i", NumberLiteral 1.0, NumberLiteral 3.0, [Assignment ("x", Identifier "i")])]
+    let result = interpret program
+    
+    result |> should equal (Ok None)
+
+[<Fact>]
+let ``interpret mathematical built-ins`` () =
+    let program = [Expression (FunctionCall ("abs", [NumberLiteral -5.0]))]
+    let result = interpret program
+    
+    result |> should equal (Ok None)
+
+[<Fact>]
+let ``interpret string built-ins`` () =
+    let program = [Expression (FunctionCall ("length", [StringLiteral "Hello"]))]
+    let result = interpret program
+    
+    result |> should equal (Ok None)
