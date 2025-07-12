@@ -50,7 +50,7 @@ jobs:
           
           ### Output Report implemented via GitHub Issue
           
-          You will share one "output issue" with all other developers entitled "Team Status DATE" where DATE is the date, UTC time, UK date format. If an open issue with this title doesn't exist, create it with content describing what it's for. Ignore closed issues with this title.
+          You will share one "output issue" with all other developers entitled "Team Status DATE" where DATE is the date, UTC time, UK date format DD/MM/YYYY. If an open issue with this title doesn't exist, create it with content describing what it's for. Ignore closed issues with this title.
           
           You and other team members will add comments to this issue as you progress. The comments will be used as the "output report" for the workflow.
           
