@@ -18,6 +18,7 @@ jobs:
           cat > /tmp/mcp-config/mcp-servers.json << 'EOF'
           {
             "mcpServers": {
+              "bash": {},
               "github": {
                 "command": "docker",
                 "args": [
@@ -124,7 +125,7 @@ jobs:
         uses: anthropics/claude-code-base-action@beta
         with:
           prompt_file: /tmp/nlact-prompts/prompt.txt
-          allowed_tools: "Edit,Glob,Grep,LS,MultiEdit,NotebookEdit,NotebookRead,Read,Task,WebFetch,WebSearch,Write,Bash(gh api -X PATCH /repos/${{ github.repository }}/issues/comments/:*),Bash(gh label list:*),mcp__github__add_issue_comment,mcp__github__get_issue,mcp__github__get_issue_comments,mcp__github__list_issues,mcp__github__search_issues,mcp__github__update_issue"
+          allowed_tools: "Bash(gh api -X PATCH /repos/${{ github.repository }}/issues/comments/:*),Edit,Glob,Grep,LS,MultiEdit,NotebookEdit,NotebookRead,Read,Task,WebFetch,WebSearch,Write,mcp__bash__gh api -X PATCH /repos/${{ github.repository }}/issues/comments/:*,mcp__github__add_issue_comment,mcp__github__get_issue,mcp__github__get_issue_comments,mcp__github__list_issues,mcp__github__search_issues,mcp__github__update_issue"
           timeout_minutes: 10
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           mcp_config: /tmp/mcp-config/mcp-servers.json

@@ -14,7 +14,7 @@ tools:
   github:
     allowed:
       [get_issue, get_issue_comments, update_issue, search_issues, list_issues]
-  bash:
+  Bash:
     allowed: [gh label list:*]
   Task:
   Glob:

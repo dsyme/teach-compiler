@@ -18,7 +18,7 @@ tools:
         list_pull_requests,
         get_pull_request,
       ]
-  bash:
+  Bash:
     allowed: ["git:*", "gh:*"]
   Task:
   Glob:
