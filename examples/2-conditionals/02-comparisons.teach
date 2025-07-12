@@ -1,0 +1,76 @@
+// Comparing values
+// Learn about different ways to compare numbers and other values
+
+function main() {
+    // Numeric comparisons
+    x = 10;
+    y = 5;
+    
+    print("x = ");
+    print(x);
+    print("y = ");
+    print(y);
+    print("");
+    
+    // Equal to
+    if (x == y) {
+        print("x equals y");
+    } else {
+        print("x does not equal y");
+    }
+    
+    // Not equal to
+    if (x != y) {
+        print("x is not equal to y");
+    } else {
+        print("x equals y");
+    }
+    
+    // Greater than
+    if (x > y) {
+        print("x is greater than y");
+    } else {
+        print("x is not greater than y");
+    }
+    
+    // Less than
+    if (x < y) {
+        print("x is less than y");
+    } else {
+        print("x is not less than y");
+    }
+    
+    // Greater than or equal to
+    if (x >= y) {
+        print("x is greater than or equal to y");
+    }
+    
+    // Less than or equal to
+    if (x <= y) {
+        print("x is less than or equal to y");
+    }
+    
+    // Comparing strings
+    name1 = "Alice";
+    name2 = "Bob";
+    
+    if (name1 == name2) {
+        print("Same name");
+    } else {
+        print("Different names");
+    }
+    
+    // Comparing booleans
+    isTrue = true;
+    isFalse = false;
+    
+    if (isTrue == true) {
+        print("isTrue is true");
+    }
+    
+    if (isFalse == false) {
+        print("isFalse is false");
+    }
+}
+
+main();

@@ -1,0 +1,42 @@
+// Making decisions with if-else statements
+// Learn how to make your program choose different paths
+
+function main() {
+    // Simple if-else
+    age = 18;
+    
+    if (age >= 18) {
+        print("You are an adult!");
+    } else {
+        print("You are a minor.");
+    }
+    
+    // Multiple conditions with else if
+    score = 85;
+    
+    if (score >= 90) {
+        print("Grade: A");
+    } else if (score >= 80) {
+        print("Grade: B");
+    } else if (score >= 70) {
+        print("Grade: C");
+    } else if (score >= 60) {
+        print("Grade: D");
+    } else {
+        print("Grade: F");
+    }
+    
+    // Using logical operators
+    temperature = 25;
+    sunny = true;
+    
+    if (temperature > 20 && sunny) {
+        print("Perfect weather for a picnic!");
+    } else if (temperature > 20 || sunny) {
+        print("Nice weather!");
+    } else {
+        print("Stay indoors today.");
+    }
+}
+
+main();
