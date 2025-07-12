@@ -1,0 +1,109 @@
+name: Quality Checks
+
+on:
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  code-quality:
+    name: Code Quality
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '8.0.x'
+    
+    - name: Restore dependencies
+      run: dotnet restore
+    
+    - name: Check code formatting
+      run: |
+        dotnet format --verify-no-changes --verbosity diagnostic
+    
+    - name: Build for analysis
+      run: dotnet build --configuration Release --no-restore
+    
+    - name: Run security scan
+      uses: security-code-scan/security-code-scan-action@v2
+      with:
+        project-path: './Teach.fsproj'
+    
+    - name: Check for outdated packages
+      run: |
+        dotnet list package --outdated --include-transitive > outdated-packages.txt
+        if [ -s outdated-packages.txt ]; then
+          echo "::warning::Outdated packages found:"
+          cat outdated-packages.txt
+        fi
+    
+    - name: Dependency vulnerability check
+      run: |
+        dotnet list package --vulnerable --include-transitive > vulnerable-packages.txt
+        if [ -s vulnerable-packages.txt ]; then
+          echo "::error::Vulnerable packages found:"
+          cat vulnerable-packages.txt
+          exit 1
+        fi
+    
+    - name: Upload quality reports
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: quality-reports
+        path: |
+          outdated-packages.txt
+          vulnerable-packages.txt
+    
+  test-coverage:
+    name: Test Coverage
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '8.0.x'
+    
+    - name: Restore dependencies
+      run: dotnet restore
+    
+    - name: Run tests with coverage
+      run: |
+        dotnet test --configuration Release --collect:"XPlat Code Coverage" --results-directory ./coverage
+    
+    - name: Generate coverage report
+      uses: danielpalme/ReportGenerator-GitHub-Action@5.1.26
+      with:
+        reports: './coverage/**/coverage.cobertura.xml'
+        targetdir: './coverage-report'
+        reporttypes: 'HtmlInline_AzurePipelines;Cobertura'
+    
+    - name: Upload coverage report
+      uses: actions/upload-artifact@v3
+      with:
+        name: coverage-report
+        path: ./coverage-report/
+    
+    - name: Coverage threshold check
+      run: |
+        # Extract line coverage percentage
+        COVERAGE=$(grep -o 'line-rate="[^"]*"' ./coverage-report/Cobertura.xml | head -1 | cut -d'"' -f2)
+        COVERAGE_PERCENT=$(echo "$COVERAGE * 100" | bc -l | cut -d'.' -f1)
+        
+        echo "Current coverage: $COVERAGE_PERCENT%"
+        
+        # Set minimum coverage threshold (adjust as needed)
+        MIN_COVERAGE=70
+        
+        if [ "$COVERAGE_PERCENT" -lt "$MIN_COVERAGE" ]; then
+          echo "::error::Coverage $COVERAGE_PERCENT% is below minimum threshold $MIN_COVERAGE%"
+          exit 1
+        else
+          echo "::notice::Coverage $COVERAGE_PERCENT% meets minimum threshold $MIN_COVERAGE%"
+        fi
