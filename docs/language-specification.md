@@ -125,22 +125,43 @@ while (count < 3) {
 - `print(value)` - Display output to console
 - `input(prompt)` - Get user input
 
-#### String Functions
-- `length(string)` - Get string length
-- `substring(string, start, end)` - Extract substring
-- `uppercase(string)` - Convert to uppercase
-- `lowercase(string)` - Convert to lowercase
-
-#### Array Functions
-- `push(array, value)` - Add element to end
-- `pop(array)` - Remove and return last element
-- `length(array)` - Get array length
+#### Type Conversion
+- `str(value)` - Convert to string
+- `int(value)` - Convert to integer
+- `float(value)` - Convert to floating point
+- `len(value)` - Get length of string or array
 
 #### Mathematical Functions
 - `abs(number)` - Absolute value
 - `max(a, b)` - Maximum value
 - `min(a, b)` - Minimum value
 - `sqrt(number)` - Square root
+- `pow(base, exponent)` - Raise base to power
+- `round(number)` - Round to nearest integer
+- `floor(number)` - Round down to integer
+- `ceil(number)` - Round up to integer
+
+#### String Functions
+- `substring(string, start, end)` - Extract substring
+- `uppercase(string)` - Convert to uppercase
+- `lowercase(string)` - Convert to lowercase
+- `split(string, delimiter)` - Split string into array
+- `join(array, delimiter)` - Join array elements into string
+- `replace(string, old, new)` - Replace substring
+
+#### Array Functions
+- `push(array, value)` - Add element to end
+- `pop(array)` - Remove and return last element
+- `sort(array)` - Sort array elements in-place
+- `reverse(array)` - Reverse array order in-place
+- `slice(array, start, end)` - Extract subarray
+
+#### Utility Functions
+- `type(value)` - Get type of value as string
+- `random()` - Generate random number between 0 and 1
+- `randomInt(min, max)` - Generate random integer in range
+- `sleep(seconds)` - Pause execution for specified seconds
+- `clear()` - Clear console screen
 
 ## Program Structure
 

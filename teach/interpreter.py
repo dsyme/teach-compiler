@@ -1,5 +1,4 @@
-"""
-Interpreter for the Teach programming language.
+"""Interpreter for the Teach programming language.
 
 This module implements the execution engine for the Teach language,
 evaluating the AST produced by the parser.
@@ -144,6 +143,194 @@ class Interpreter:
             except (ValueError, TypeError):
                 raise RuntimeError(f"Cannot convert {type(obj).__name__} to float")
         
+        # Mathematical functions
+        def builtin_abs(number: Any) -> float:
+            """Built-in abs function."""
+            try:
+                return abs(float(number))
+            except (ValueError, TypeError):
+                raise RuntimeError(f"Cannot get absolute value of {type(number).__name__}")
+        
+        def builtin_max(a: Any, b: Any) -> Any:
+            """Built-in max function."""
+            try:
+                return max(a, b)
+            except TypeError:
+                raise RuntimeError(f"Cannot compare {type(a).__name__} and {type(b).__name__}")
+        
+        def builtin_min(a: Any, b: Any) -> Any:
+            """Built-in min function."""
+            try:
+                return min(a, b)
+            except TypeError:
+                raise RuntimeError(f"Cannot compare {type(a).__name__} and {type(b).__name__}")
+        
+        def builtin_sqrt(number: Any) -> float:
+            """Built-in sqrt function."""
+            try:
+                import math
+                num = float(number)
+                if num < 0:
+                    raise RuntimeError("Cannot take square root of negative number")
+                return math.sqrt(num)
+            except (ValueError, TypeError):
+                raise RuntimeError(f"Cannot take square root of {type(number).__name__}")
+        
+        def builtin_pow(base: Any, exponent: Any) -> float:
+            """Built-in pow function."""
+            try:
+                return pow(float(base), float(exponent))
+            except (ValueError, TypeError):
+                raise RuntimeError(f"Cannot raise {type(base).__name__} to power of {type(exponent).__name__}")
+        
+        def builtin_round(number: Any) -> int:
+            """Built-in round function."""
+            try:
+                return round(float(number))
+            except (ValueError, TypeError):
+                raise RuntimeError(f"Cannot round {type(number).__name__}")
+        
+        def builtin_floor(number: Any) -> int:
+            """Built-in floor function."""
+            try:
+                import math
+                return math.floor(float(number))
+            except (ValueError, TypeError):
+                raise RuntimeError(f"Cannot floor {type(number).__name__}")
+        
+        def builtin_ceil(number: Any) -> int:
+            """Built-in ceil function."""
+            try:
+                import math
+                return math.ceil(float(number))
+            except (ValueError, TypeError):
+                raise RuntimeError(f"Cannot ceil {type(number).__name__}")
+        
+        # String functions
+        def builtin_substring(string: Any, start: Any, end: Any) -> str:
+            """Built-in substring function."""
+            try:
+                s = str(string)
+                start_idx = int(start)
+                end_idx = int(end)
+                return s[start_idx:end_idx]
+            except (ValueError, TypeError):
+                raise RuntimeError("Invalid arguments for substring function")
+        
+        def builtin_uppercase(string: Any) -> str:
+            """Built-in uppercase function."""
+            return str(string).upper()
+        
+        def builtin_lowercase(string: Any) -> str:
+            """Built-in lowercase function."""
+            return str(string).lower()
+        
+        def builtin_split(string: Any, delimiter: Any) -> List[str]:
+            """Built-in split function."""
+            return str(string).split(str(delimiter))
+        
+        def builtin_join(array: Any, delimiter: Any) -> str:
+            """Built-in join function."""
+            if not isinstance(array, list):
+                raise RuntimeError("First argument to join must be an array")
+            return str(delimiter).join(str(item) for item in array)
+        
+        def builtin_replace(string: Any, old: Any, new: Any) -> str:
+            """Built-in replace function."""
+            return str(string).replace(str(old), str(new))
+        
+        # Array functions
+        def builtin_push(array: Any, value: Any) -> None:
+            """Built-in push function."""
+            if not isinstance(array, list):
+                raise RuntimeError("First argument to push must be an array")
+            array.append(value)
+            return None
+        
+        def builtin_pop(array: Any) -> Any:
+            """Built-in pop function."""
+            if not isinstance(array, list):
+                raise RuntimeError("Argument to pop must be an array")
+            if len(array) == 0:
+                raise RuntimeError("Cannot pop from empty array")
+            return array.pop()
+        
+        def builtin_sort(array: Any) -> None:
+            """Built-in sort function."""
+            if not isinstance(array, list):
+                raise RuntimeError("Argument to sort must be an array")
+            try:
+                array.sort()
+            except TypeError:
+                raise RuntimeError("Cannot sort array with incomparable elements")
+            return None
+        
+        def builtin_reverse(array: Any) -> None:
+            """Built-in reverse function."""
+            if not isinstance(array, list):
+                raise RuntimeError("Argument to reverse must be an array")
+            array.reverse()
+            return None
+        
+        def builtin_slice(array: Any, start: Any, end: Any) -> List[Any]:
+            """Built-in slice function."""
+            if not isinstance(array, list):
+                raise RuntimeError("First argument to slice must be an array")
+            try:
+                start_idx = int(start)
+                end_idx = int(end)
+                return array[start_idx:end_idx]
+            except (ValueError, TypeError):
+                raise RuntimeError("Invalid arguments for slice function")
+        
+        # Educational utility functions
+        def builtin_random() -> float:
+            """Built-in random function."""
+            import random
+            return random.random()
+        
+        def builtin_random_int(min_val: Any, max_val: Any) -> int:
+            """Built-in randomInt function."""
+            import random
+            try:
+                min_int = int(min_val)
+                max_int = int(max_val)
+                return random.randint(min_int, max_int)
+            except (ValueError, TypeError):
+                raise RuntimeError("randomInt requires two integer arguments")
+        
+        def builtin_sleep(seconds: Any) -> None:
+            """Built-in sleep function."""
+            import time
+            try:
+                time.sleep(float(seconds))
+            except (ValueError, TypeError):
+                raise RuntimeError("Sleep requires a number argument")
+            return None
+        
+        def builtin_clear() -> None:
+            """Built-in clear function."""
+            import os
+            os.system('cls' if os.name == 'nt' else 'clear')
+            return None
+        
+        def builtin_type(value: Any) -> str:
+            """Built-in type function."""
+            if isinstance(value, bool):
+                return "boolean"
+            elif isinstance(value, int):
+                return "number"
+            elif isinstance(value, float):
+                return "number"
+            elif isinstance(value, str):
+                return "string"
+            elif isinstance(value, list):
+                return "array"
+            elif callable(value):
+                return "function"
+            else:
+                return "unknown"
+        
         # Register built-in functions
         self.globals.define("print", builtin_print)
         self.globals.define("input", builtin_input)
@@ -151,6 +338,38 @@ class Interpreter:
         self.globals.define("str", builtin_str)
         self.globals.define("int", builtin_int)
         self.globals.define("float", builtin_float)
+        
+        # Mathematical functions
+        self.globals.define("abs", builtin_abs)
+        self.globals.define("max", builtin_max)
+        self.globals.define("min", builtin_min)
+        self.globals.define("sqrt", builtin_sqrt)
+        self.globals.define("pow", builtin_pow)
+        self.globals.define("round", builtin_round)
+        self.globals.define("floor", builtin_floor)
+        self.globals.define("ceil", builtin_ceil)
+        
+        # String functions
+        self.globals.define("substring", builtin_substring)
+        self.globals.define("uppercase", builtin_uppercase)
+        self.globals.define("lowercase", builtin_lowercase)
+        self.globals.define("split", builtin_split)
+        self.globals.define("join", builtin_join)
+        self.globals.define("replace", builtin_replace)
+        
+        # Array functions
+        self.globals.define("push", builtin_push)
+        self.globals.define("pop", builtin_pop)
+        self.globals.define("sort", builtin_sort)
+        self.globals.define("reverse", builtin_reverse)
+        self.globals.define("slice", builtin_slice)
+        
+        # Educational utility functions
+        self.globals.define("random", builtin_random)
+        self.globals.define("randomInt", builtin_random_int)
+        self.globals.define("sleep", builtin_sleep)
+        self.globals.define("clear", builtin_clear)
+        self.globals.define("type", builtin_type)
     
     def interpret(self, program: Program) -> None:
         """Interpret a program."""
