@@ -54,6 +54,11 @@ find . -mindepth 1 -maxdepth 1 ! -name '.github' ! -name '.git' ! -name '.gitign
   rm -rf "$item"
 done
 
+# Remove all .github/workflows/*.lock.yml
+
+find .github/workflows -type f -name '*.lock.yml' -exec rm -f {} \;
+old_branch=$(git symbolic-ref --short HEAD)
+
 # Create a new orphan branch
 git checkout --orphan temp-reset-branch
 
@@ -62,7 +67,6 @@ git add -A
 git commit -m "Initial commit (history reset)"
 
 # Delete the old branch (usually 'main' or 'master')
-old_branch=$(git symbolic-ref --short HEAD)
 git branch -D "$old_branch"
 
 # Rename the new branch to the old branch name
@@ -71,10 +75,7 @@ git branch -m "$old_branch"
 # Force push to overwrite remote history (optional)
 git push -f origin "$old_branch"
 
+git checkout "$old_branch"
 echo "✅ Git history has been reset using an orphan branch. Current state is preserved."
-
-# Remove all .github/workflows/*.lock.yml
-
-find .github/workflows -type f -name '*.lock.yml' -exec rm -f {} \;
 
 echo "Cleanup complete."
