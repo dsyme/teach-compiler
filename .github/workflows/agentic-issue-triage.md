@@ -7,6 +7,10 @@ permissions:
   contents: read
   models: read
   issues: write
+  actions: read
+  checks: read
+  statuses: read
+  pull-requests: read
 
 timeout_minutes: 15
 

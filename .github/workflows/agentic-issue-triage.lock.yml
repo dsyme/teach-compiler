@@ -6,6 +6,10 @@ permissions:
   contents: read
   models: read
   issues: write
+  actions: read
+  checks: read
+  statuses: read
+  pull-requests: read
 concurrency:
   group: "nlact-.github/workflows/agentic-issue-triage"
 jobs:
