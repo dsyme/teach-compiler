@@ -30,6 +30,18 @@ tools:
       ]
   bash:
     allowed: ["*"]
+  Task:
+  Glob:
+  Grep:
+  LS:
+  Read:
+  Edit:
+  MultiEdit:
+  Write:
+  NotebookRead:
+  NotebookEdit:
+  WebFetch:
+  WebSearch:
 ---
 
 # Agentic Coder 3
