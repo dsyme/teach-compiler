@@ -1,0 +1,59 @@
+// Debug Demo Program
+// This program demonstrates debugging features for beginners
+// Run with --debug or --step to see step-by-step execution
+
+function calculateSum(a, b) {
+    result = a + b;
+    return result;
+}
+
+function main() {
+    print("=== Debug Demo ===");
+    print("This program shows how debugging helps you understand code");
+    print("");
+    
+    // Step 1: Create some variables
+    x = 10;
+    y = 5;
+    
+    // Step 2: Show the values
+    print("x = ");
+    print(x);
+    print("y = ");
+    print(y);
+    
+    // Step 3: Calculate sum
+    sum = calculateSum(x, y);
+    
+    // Step 4: Show the result
+    print("Sum = ");
+    print(sum);
+    
+    // Step 5: Do some more calculations
+    difference = x - y;
+    product = x * y;
+    
+    print("Difference = ");
+    print(difference);
+    print("Product = ");
+    print(product);
+    
+    // Step 6: Make a decision
+    if (sum > 10) {
+        print("The sum is greater than 10!");
+    } else {
+        print("The sum is 10 or less.");
+    }
+    
+    // Step 7: Count with a loop
+    print("Counting from 1 to 3:");
+    counter = 1;
+    while (counter <= 3) {
+        print(counter);
+        counter = counter + 1;
+    }
+    
+    print("Done!");
+}
+
+main();
