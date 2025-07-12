@@ -1,0 +1,46 @@
+// Calculator example - demonstrates variables, functions, and control flow
+
+function add(a, b) {
+    return a + b;
+}
+
+function subtract(a, b) {
+    return a - b;
+}
+
+function multiply(a, b) {
+    return a * b;
+}
+
+function divide(a, b) {
+    if (b == 0) {
+        print("Error: Division by zero");
+        return 0;
+    }
+    return a / b;
+}
+
+function main() {
+    let x = input("Enter first number: ");
+    let y = input("Enter second number: ");
+    let operation = input("Enter operation (+, -, *, /): ");
+    
+    let result;
+    
+    if (operation == "+") {
+        result = add(x, y);
+    } else if (operation == "-") {
+        result = subtract(x, y);
+    } else if (operation == "*") {
+        result = multiply(x, y);
+    } else if (operation == "/") {
+        result = divide(x, y);
+    } else {
+        print("Error: Unknown operation");
+        return;
+    }
+    
+    print("Result: " + result);
+}
+
+main();
