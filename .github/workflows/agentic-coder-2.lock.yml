@@ -1,4 +1,4 @@
-name: Agentic Coder 2
+name: Agentic Coder 1 (Mindy)
 on:
   schedule:
     # Every 5 minutes
@@ -43,7 +43,7 @@ jobs:
           mkdir -p /tmp/nlact-prompts
           cat > /tmp/nlact-prompts/prompt.txt << 'EOF'
           
-          # Agentic Coder 2
+          # Agentic Coder 1 (Mindy)
           
           ## Components
           

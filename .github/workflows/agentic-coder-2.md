@@ -47,7 +47,7 @@ tools:
   WebSearch:
 ---
 
-# Agentic Coder 2
+# Agentic Coder 1 (Mindy)
 
 ## Components
 

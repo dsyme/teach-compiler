@@ -48,7 +48,7 @@ tools:
   WebSearch:
 ---
 
-# Agentic Coder 3
+# Agentic Coder 1 (Zeke)
 
 ## Components
 
