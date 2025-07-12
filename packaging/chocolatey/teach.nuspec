@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>teach</id>
+    <version>1.0.0</version>
+    <packageSourceUrl>https://github.com/githubnext/dsyme-swarm2</packageSourceUrl>
+    <owners>Teach Language Project</owners>
+    <title>Teach Programming Language</title>
+    <authors>Teach Language Project</authors>
+    <projectUrl>https://github.com/githubnext/dsyme-swarm2</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/githubnext/dsyme-swarm2/icon.png</iconUrl>
+    <copyright>2024 Teach Language Project</copyright>
+    <licenseUrl>https://github.com/githubnext/dsyme-swarm2/blob/main/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <projectSourceUrl>https://github.com/githubnext/dsyme-swarm2</projectSourceUrl>
+    <docsUrl>https://github.com/githubnext/dsyme-swarm2/blob/main/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/githubnext/dsyme-swarm2/issues</bugTrackerUrl>
+    <tags>programming language education teaching learning interpreter</tags>
+    <summary>Simple programming language designed for educational purposes</summary>
+    <description>
+Teach is a simple programming language designed for educational purposes. It aims to introduce programming concepts in an easy-to-understand manner, making it suitable for beginners.
+
+## Features
+
+- **Variables**: Dynamic typing with assignment
+- **Functions**: Function definitions with parameters and return values
+- **Control Structures**: If/else statements, while loops, and for loops
+- **Data Types**: Numbers, strings, booleans
+- **Built-in Functions**: I/O, math, string manipulation, and type conversion
+- **Interactive REPL**: Learn and experiment interactively
+
+## Quick Start
+
+After installation, you can:
+1. Run an example: `teach examples/hello.teach`
+2. Start interactive mode: `teach --interactive`
+3. View help: `teach --help`
+
+## Example Code
+
+```teach
+function main() {
+    print("Hello, World!");
+}
+main();
+```
+
+Perfect for:
+- Learning programming fundamentals
+- Teaching programming concepts
+- Experimenting with language design
+- Educational environments
+    </description>
+    <releaseNotes>
+      Initial release of Teach programming language.
+      
+      Features:
+      - Complete language implementation with F#
+      - Command-line interface with REPL
+      - Example programs and documentation
+      - Cross-platform support
+    </releaseNotes>
+    <dependencies>
+      <dependency id="dotnet-runtime" version="8.0.0" />
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+    <file src="legal\**" target="legal" />
+  </files>
+</package>

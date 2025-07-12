@@ -1,0 +1,21 @@
+Package: teach
+Version: 1.0.0
+Section: education
+Priority: optional
+Architecture: amd64
+Depends: dotnet-runtime-8.0
+Maintainer: Teach Language Project <noreply@example.com>
+Description: Simple programming language designed for educational purposes
+ Teach is a simple programming language designed for educational purposes.
+ It aims to introduce programming concepts in an easy-to-understand manner,
+ making it suitable for beginners.
+ .
+ Features:
+  - Variables with dynamic typing
+  - Functions with parameters and return values
+  - Control structures (if/else, while loops, for loops)
+  - Built-in functions for I/O, math, and string manipulation
+  - Interactive REPL for learning and experimentation
+ .
+ Perfect for learning programming fundamentals, teaching programming concepts,
+ and educational environments.

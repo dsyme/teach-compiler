@@ -1,0 +1,64 @@
+# Teach Language - Docker Compose Configuration
+# For easy development and deployment
+
+version: '3.8'
+
+services:
+  teach:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    image: teach-lang:latest
+    container_name: teach-interpreter
+    volumes:
+      - ./workspace:/workspace
+      - ./examples:/app/examples:ro
+    working_dir: /workspace
+    environment:
+      - DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1
+      - DOTNET_CLI_TELEMETRY_OPTOUT=1
+    command: ["--interactive"]
+    stdin_open: true
+    tty: true
+    
+  teach-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: build
+    image: teach-lang:dev
+    container_name: teach-dev
+    volumes:
+      - .:/src
+      - ./workspace:/workspace
+    working_dir: /src
+    environment:
+      - DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1
+      - DOTNET_CLI_TELEMETRY_OPTOUT=1
+    command: ["tail", "-f", "/dev/null"]
+    stdin_open: true
+    tty: true
+    
+  teach-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    image: teach-lang:web
+    container_name: teach-web
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./examples:/app/examples:ro
+      - ./workspace:/workspace
+    environment:
+      - DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1
+      - DOTNET_CLI_TELEMETRY_OPTOUT=1
+      - ASPNETCORE_URLS=http://+:8080
+    # Note: This would require a web interface to be implemented
+    command: ["--help"]
+
+volumes:
+  workspace:
+    driver: local
