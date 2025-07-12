@@ -1,6 +1,5 @@
 version: 2
 updates:
-  # Enable version updates for .NET dependencies
   - package-ecosystem: "nuget"
     directory: "/"
     schedule:
@@ -8,28 +7,29 @@ updates:
       day: "monday"
       time: "09:00"
     open-pull-requests-limit: 10
-    commit-message:
-      prefix: "deps"
-      include: "scope"
+    target-branch: "main"
     reviewers:
       - "dsyme"
     labels:
       - "dependencies"
-      - "automerge"
-    
-  # Enable version updates for GitHub Actions
+      - "dotnet"
+    commit-message:
+      prefix: "deps"
+      include: "scope"
+  
   - package-ecosystem: "github-actions"
-    directory: "/"
+    directory: "/.github/workflows"
     schedule:
       interval: "weekly"
       day: "monday"
       time: "09:00"
     open-pull-requests-limit: 5
-    commit-message:
-      prefix: "ci"
-      include: "scope"
+    target-branch: "main"
     reviewers:
       - "dsyme"
     labels:
+      - "dependencies"
       - "github-actions"
-      - "automerge"
+    commit-message:
+      prefix: "ci"
+      include: "scope"
