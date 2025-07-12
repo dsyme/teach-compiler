@@ -1,4 +1,4 @@
-# Teach - a simpe programming language for teaching
+# Teach - a simple programming language for teaching
 
 Teach is a simple programming language designed for educational purposes. It aims to introduce programming concepts in an easy-to-understand manner, making it suitable for beginners.
 
