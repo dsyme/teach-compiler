@@ -1,0 +1,176 @@
+# Teach Programming Language Grammar (BNF)
+
+# Program structure
+<program> ::= <statement_list>
+
+<statement_list> ::= <statement> <statement_list>
+                  | <statement>
+
+<statement> ::= <variable_declaration>
+              | <function_declaration>
+              | <expression_statement>
+              | <control_statement>
+              | <return_statement>
+
+# Variable declarations
+<variable_declaration> ::= "let" <identifier> "=" <expression> ";"
+
+# Function declarations
+<function_declaration> ::= "function" <identifier> "(" <parameter_list> ")" <block>
+
+<parameter_list> ::= <identifier> "," <parameter_list>
+                   | <identifier>
+                   | <empty>
+
+# Control statements
+<control_statement> ::= <if_statement>
+                      | <while_statement>
+                      | <for_statement>
+
+<if_statement> ::= "if" "(" <expression> ")" <block>
+                 | "if" "(" <expression> ")" <block> "else" <block>
+                 | "if" "(" <expression> ")" <block> "else" <if_statement>
+
+<while_statement> ::= "while" "(" <expression> ")" <block>
+
+<for_statement> ::= "for" "(" <for_init> ";" <expression> ";" <expression> ")" <block>
+
+<for_init> ::= <variable_declaration>
+             | <expression>
+             | <empty>
+
+# Other statements
+<expression_statement> ::= <expression> ";"
+<return_statement> ::= "return" <expression> ";"
+                     | "return" ";"
+
+# Block and expressions
+<block> ::= "{" <statement_list> "}"
+          | "{" "}"
+
+<expression> ::= <logical_or>
+
+<logical_or> ::= <logical_and>
+               | <logical_or> "||" <logical_and>
+
+<logical_and> ::= <equality>
+                | <logical_and> "&&" <equality>
+
+<equality> ::= <comparison>
+             | <equality> "==" <comparison>
+             | <equality> "!=" <comparison>
+
+<comparison> ::= <addition>
+               | <comparison> "<" <addition>
+               | <comparison> ">" <addition>
+               | <comparison> "<=" <addition>
+               | <comparison> ">=" <addition>
+
+<addition> ::= <multiplication>
+             | <addition> "+" <multiplication>
+             | <addition> "-" <multiplication>
+
+<multiplication> ::= <unary>
+                   | <multiplication> "*" <unary>
+                   | <multiplication> "/" <unary>
+                   | <multiplication> "%" <unary>
+
+<unary> ::= <primary>
+          | "!" <unary>
+          | "-" <unary>
+
+<primary> ::= <literal>
+            | <identifier>
+            | <function_call>
+            | <array_access>
+            | "(" <expression> ")"
+
+<function_call> ::= <identifier> "(" <argument_list> ")"
+
+<argument_list> ::= <expression> "," <argument_list>
+                  | <expression>
+                  | <empty>
+
+<array_access> ::= <identifier> "[" <expression> "]"
+
+# Literals
+<literal> ::= <number>
+            | <string>
+            | <boolean>
+            | <array>
+
+<number> ::= <integer>
+           | <float>
+
+<integer> ::= <digit>+
+
+<float> ::= <digit>+ "." <digit>+
+
+<string> ::= "\"" <string_content> "\""
+
+<string_content> ::= <string_char>*
+
+<string_char> ::= <any_char_except_quote_and_backslash>
+                | <escape_sequence>
+
+<escape_sequence> ::= "\\" <escapable_char>
+
+<escapable_char> ::= "n" | "t" | "r" | "\\" | "\""
+
+<boolean> ::= "true" | "false"
+
+<array> ::= "[" <array_elements> "]"
+          | "[" "]"
+
+<array_elements> ::= <expression> "," <array_elements>
+                   | <expression>
+
+# Identifiers and tokens
+<identifier> ::= <letter> <identifier_char>*
+
+<identifier_char> ::= <letter> | <digit> | "_"
+
+<letter> ::= "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j" | "k" | "l" | "m" |
+             "n" | "o" | "p" | "q" | "r" | "s" | "t" | "u" | "v" | "w" | "x" | "y" | "z" |
+             "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I" | "J" | "K" | "L" | "M" |
+             "N" | "O" | "P" | "Q" | "R" | "S" | "T" | "U" | "V" | "W" | "X" | "Y" | "Z"
+
+<digit> ::= "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
+
+# Comments (ignored by parser)
+<comment> ::= <single_line_comment> | <multi_line_comment>
+
+<single_line_comment> ::= "//" <any_char_except_newline>* <newline>
+
+<multi_line_comment> ::= "/*" <any_char>* "*/"
+
+# Whitespace (ignored by parser)
+<whitespace> ::= <space> | <tab> | <newline> | <carriage_return>
+
+<space> ::= " "
+<tab> ::= "\t"
+<newline> ::= "\n"
+<carriage_return> ::= "\r"
+
+# Special tokens
+<empty> ::= ""
+
+# Reserved words (cannot be used as identifiers)
+<reserved_word> ::= "let" | "function" | "return" | "if" | "else" | "for" | "while" |
+                    "true" | "false" | "and" | "or" | "not"
+
+# Operators
+<operator> ::= "+" | "-" | "*" | "/" | "%" | "==" | "!=" | "<" | ">" | "<=" | ">=" |
+               "&&" | "||" | "!" | "="
+
+# Delimiters
+<delimiter> ::= "(" | ")" | "[" | "]" | "{" | "}" | ";" | "," | "."
+
+# Notes:
+# - The grammar follows standard operator precedence rules
+# - Statements must be terminated with semicolons except for blocks
+# - Blocks are enclosed in curly braces
+# - Comments and whitespace are ignored during parsing
+# - Identifiers cannot be reserved words
+# - String literals support escape sequences
+# - Arrays can contain mixed types at runtime
