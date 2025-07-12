@@ -8,7 +8,6 @@ permissions:
   issues: write
 concurrency:
   group: "nlact-.github/workflows/agentic-issue-triage"
-  cancel-in-progress: true
 jobs:
   main:
     runs-on: ubuntu-latest
