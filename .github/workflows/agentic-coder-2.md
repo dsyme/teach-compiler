@@ -1,7 +1,7 @@
 ---
 on:
   schedule:
-    # Every 5 minutes
+    # Every 10 minutes
     - cron: "*/10 * * * *"
   workflow_dispatch:
 
