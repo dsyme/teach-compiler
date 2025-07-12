@@ -18,6 +18,7 @@ The concepts in Teach are
 ✅ **CLI**: Command-line interface with REPL and file execution
 ✅ **Tests**: Comprehensive test suite covering all components
 ✅ **Examples**: Working example programs demonstrating language features
+✅ **Example Testing**: Automated testing and validation of all example programs
 ✅ **Control Structures**: If/else, while loops, and for loops
 ✅ **Enhanced Built-ins**: Mathematical, string, and type conversion functions
 
@@ -35,6 +36,18 @@ dotnet build Teach.sln
 ```bash
 dotnet run --project Teach.fsproj -- examples/hello.teach
 dotnet run --project Teach.fsproj -- examples/calculator.teach
+```
+
+### Running Tests
+```bash
+# Run all tests
+dotnet test
+
+# Run only example tests
+dotnet test --filter "FullyQualifiedName~ExampleTests"
+
+# Run example tests with script
+./run-example-tests.sh
 ```
 
 ### Interactive REPL
@@ -85,8 +98,8 @@ dotnet run --project Teach.fsproj -- examples/hello.teach
   - [`Interpreter.fs`](src/Interpreter.fs) - Interpreter implementation
   - [`CLI.fs`](src/CLI.fs) - Command-line interface
   - [`Program.fs`](src/Program.fs) - Main entry point
-- [`tests/`](tests/) - Test suite
-- [`examples/`](examples/) - Example Teach programs
+- [`tests/`](tests/) - Test suite with automated example testing
+- [`examples/`](examples/) - Example Teach programs (automatically tested)
 - [`BUILD.md`](BUILD.md) - Build and development instructions
 
 ## Development Status

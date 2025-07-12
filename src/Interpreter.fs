@@ -204,6 +204,18 @@ let rec executeStatement (env: Environment) (stmt: Statement) : Result<Value opt
             env.[name] <- value
             Ok None
         | Error err -> Error err
+    | LetDeclaration (name, expr) ->
+        match evaluateExpression env expr with
+        | Ok value ->
+            env.[name] <- value
+            Ok None
+        | Error err -> Error err
+    | VarDeclaration (name, expr) ->
+        match evaluateExpression env expr with
+        | Ok value ->
+            env.[name] <- value
+            Ok None
+        | Error err -> Error err
     | FunctionDef (name, params, body) ->
         let functionValue = Function (params, body, env)
         env.[name] <- functionValue
