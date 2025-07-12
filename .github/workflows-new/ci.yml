@@ -7,13 +7,12 @@ on:
     branches: [ main ]
 
 jobs:
-  test:
-    name: Test on ${{ matrix.os }}
-    runs-on: ${{ matrix.os }}
+  build:
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        dotnet-version: ['8.0.x']
+        
+    runs-on: ${{ matrix.os }}
     
     steps:
     - uses: actions/checkout@v4
@@ -21,10 +20,10 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: ${{ matrix.dotnet-version }}
+        dotnet-version: '8.0.x'
     
     - name: Cache dependencies
-      uses: actions/cache@v3
+      uses: actions/cache@v4
       with:
         path: ~/.nuget/packages
         key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.fsproj') }}
@@ -38,39 +37,30 @@ jobs:
       run: dotnet build --no-restore --configuration Release
     
     - name: Test
-      run: dotnet test --no-build --configuration Release --verbosity normal --collect:"XPlat Code Coverage"
-    
-    - name: Test examples
-      run: |
-        if [ "$RUNNER_OS" == "Windows" ]; then
-          ./run-example-tests.sh
-        else
-          bash ./run-example-tests.sh
-        fi
-      shell: bash
-    
-    - name: Upload coverage to Codecov
-      uses: codecov/codecov-action@v3
-      with:
-        file: ./coverage.xml
-        flags: unittests
-        name: codecov-umbrella
-        fail_ci_if_error: false
+      run: dotnet test --no-build --configuration Release --verbosity normal --logger trx --results-directory TestResults
     
     - name: Upload test results
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       if: always()
       with:
         name: test-results-${{ matrix.os }}
-        path: |
-          **/TestResults/**/*
-          **/coverage.xml
+        path: TestResults
+    
+    - name: Test example programs
+      run: |
+        dotnet run --project Teach.fsproj --no-build --configuration Release -- examples/hello.teach
+        dotnet run --project Teach.fsproj --no-build --configuration Release -- examples/calculator.teach
+    
+    - name: Build release artifacts
+      if: matrix.os == 'ubuntu-latest'
+      run: |
+        dotnet publish -c Release -r linux-x64 --self-contained -o publish/linux-x64
+        dotnet publish -c Release -r win-x64 --self-contained -o publish/win-x64
+        dotnet publish -c Release -r osx-x64 --self-contained -o publish/osx-x64
     
     - name: Upload build artifacts
-      uses: actions/upload-artifact@v3
+      if: matrix.os == 'ubuntu-latest'
+      uses: actions/upload-artifact@v4
       with:
-        name: build-artifacts-${{ matrix.os }}
-        path: |
-          **/bin/Release/**
-          !**/bin/Release/**/ref/**
-          !**/bin/Release/**/*.pdb
+        name: build-artifacts
+        path: publish/

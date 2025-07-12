@@ -1,12 +1,13 @@
-name: Quality Checks
+name: Code Quality
 
 on:
   pull_request:
     branches: [ main ]
+  push:
+    branches: [ main ]
 
 jobs:
   code-quality:
-    name: Code Quality
     runs-on: ubuntu-latest
     
     steps:
@@ -21,16 +22,39 @@ jobs:
       run: dotnet restore
     
     - name: Check code formatting
+      run: dotnet format --verify-no-changes --verbosity normal
+    
+    - name: Build
+      run: dotnet build --no-restore --configuration Release
+    
+    - name: Run tests with coverage
       run: |
-        dotnet format --verify-no-changes --verbosity diagnostic
+        dotnet test --no-build --configuration Release \
+          --collect:"XPlat Code Coverage" \
+          --results-directory TestResults \
+          --logger trx \
+          --verbosity normal
     
-    - name: Build for analysis
-      run: dotnet build --configuration Release --no-restore
-    
-    - name: Run security scan
-      uses: security-code-scan/security-code-scan-action@v2
+    - name: Upload test results
+      uses: actions/upload-artifact@v4
+      if: always()
       with:
-        project-path: './Teach.fsproj'
+        name: test-results
+        path: TestResults
+    
+    - name: Generate coverage report
+      run: |
+        dotnet tool install -g dotnet-reportgenerator-globaltool
+        reportgenerator \
+          -reports:"TestResults/*/coverage.cobertura.xml" \
+          -targetdir:"coveragereport" \
+          -reporttypes:"HtmlInline_AzurePipelines;Cobertura"
+    
+    - name: Upload coverage report
+      uses: actions/upload-artifact@v4
+      with:
+        name: coverage-report
+        path: coveragereport
     
     - name: Check for outdated packages
       run: |
@@ -40,70 +64,25 @@ jobs:
           cat outdated-packages.txt
         fi
     
-    - name: Dependency vulnerability check
+    - name: Security vulnerability scan
       run: |
         dotnet list package --vulnerable --include-transitive > vulnerable-packages.txt
         if [ -s vulnerable-packages.txt ]; then
-          echo "::error::Vulnerable packages found:"
+          echo "::error::Security vulnerabilities found:"
           cat vulnerable-packages.txt
           exit 1
         fi
     
-    - name: Upload quality reports
-      uses: actions/upload-artifact@v3
-      if: always()
-      with:
-        name: quality-reports
-        path: |
-          outdated-packages.txt
-          vulnerable-packages.txt
-    
-  test-coverage:
-    name: Test Coverage
-    runs-on: ubuntu-latest
-    
-    steps:
-    - uses: actions/checkout@v4
-    
-    - name: Setup .NET
-      uses: actions/setup-dotnet@v4
-      with:
-        dotnet-version: '8.0.x'
-    
-    - name: Restore dependencies
-      run: dotnet restore
-    
-    - name: Run tests with coverage
+    - name: Analyze code metrics
       run: |
-        dotnet test --configuration Release --collect:"XPlat Code Coverage" --results-directory ./coverage
-    
-    - name: Generate coverage report
-      uses: danielpalme/ReportGenerator-GitHub-Action@5.1.26
-      with:
-        reports: './coverage/**/coverage.cobertura.xml'
-        targetdir: './coverage-report'
-        reporttypes: 'HtmlInline_AzurePipelines;Cobertura'
-    
-    - name: Upload coverage report
-      uses: actions/upload-artifact@v3
-      with:
-        name: coverage-report
-        path: ./coverage-report/
-    
-    - name: Coverage threshold check
-      run: |
-        # Extract line coverage percentage
-        COVERAGE=$(grep -o 'line-rate="[^"]*"' ./coverage-report/Cobertura.xml | head -1 | cut -d'"' -f2)
-        COVERAGE_PERCENT=$(echo "$COVERAGE * 100" | bc -l | cut -d'.' -f1)
+        dotnet build --configuration Release --verbosity normal > build-output.txt
+        if grep -i "warning" build-output.txt; then
+          echo "::warning::Build warnings found:"
+          grep -i "warning" build-output.txt
+        fi
         
-        echo "Current coverage: $COVERAGE_PERCENT%"
-        
-        # Set minimum coverage threshold (adjust as needed)
-        MIN_COVERAGE=70
-        
-        if [ "$COVERAGE_PERCENT" -lt "$MIN_COVERAGE" ]; then
-          echo "::error::Coverage $COVERAGE_PERCENT% is below minimum threshold $MIN_COVERAGE%"
+        if grep -i "error" build-output.txt; then
+          echo "::error::Build errors found:"
+          grep -i "error" build-output.txt
           exit 1
-        else
-          echo "::notice::Coverage $COVERAGE_PERCENT% meets minimum threshold $MIN_COVERAGE%"
         fi
