@@ -10,7 +10,8 @@ from .parser import (
     ASTNode, Expression, Statement, Program, Literal, Identifier,
     BinaryOperation, UnaryOperation, FunctionCall, Assignment,
     VariableDeclaration, FunctionDeclaration, IfStatement, WhileStatement,
-    ReturnStatement, ExpressionStatement, Block
+    ReturnStatement, ExpressionStatement, Block, ArrayLiteral, ArrayAccess,
+    ArrayAssignment
 )
 from .lexer import TokenType
 
@@ -302,6 +303,50 @@ class Interpreter:
                 return function.call(self, arguments)
             else:
                 raise RuntimeError(f"'{node.name}' is not a function")
+        
+        elif isinstance(node, ArrayLiteral):
+            # Evaluate array literal [1, 2, 3]
+            elements = []
+            for element in node.elements:
+                elements.append(self.evaluate(element))
+            return elements
+        
+        elif isinstance(node, ArrayAccess):
+            # Evaluate array access array[index]
+            array_value = self.evaluate(node.array)
+            index_value = self.evaluate(node.index)
+            
+            if not isinstance(array_value, list):
+                raise RuntimeError(f"Array access requires an array, but variable contains a {type(array_value).__name__}")
+            
+            if not isinstance(index_value, int):
+                raise RuntimeError(f"Array index must be a number, got {type(index_value).__name__}")
+            
+            if index_value < 0 or index_value >= len(array_value):
+                raise RuntimeError(f"Array index {index_value} is out of bounds. Array has {len(array_value)} elements (indices 0-{len(array_value)-1})")
+            
+            return array_value[index_value]
+        
+        elif isinstance(node, ArrayAssignment):
+            # Evaluate array assignment array[index] = value
+            if not isinstance(node.array, Identifier):
+                raise RuntimeError("Can only assign to array variables")
+            
+            array_value = self.environment.get(node.array.name)
+            index_value = self.evaluate(node.index)
+            new_value = self.evaluate(node.value)
+            
+            if not isinstance(array_value, list):
+                raise RuntimeError(f"Array assignment requires an array, but variable contains a {type(array_value).__name__}")
+            
+            if not isinstance(index_value, int):
+                raise RuntimeError(f"Array index must be a number, got {type(index_value).__name__}")
+            
+            if index_value < 0 or index_value >= len(array_value):
+                raise RuntimeError(f"Array index {index_value} is out of bounds. Array has {len(array_value)} elements (indices 0-{len(array_value)-1})")
+            
+            array_value[index_value] = new_value
+            return new_value
         
         else:
             raise RuntimeError(f"Unknown expression type: {type(node).__name__}")

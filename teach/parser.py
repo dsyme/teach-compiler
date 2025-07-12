@@ -80,6 +80,30 @@ class Assignment(Expression):
         self.value = value
 
 
+class ArrayLiteral(Expression):
+    """Represents an array literal [1, 2, 3]."""
+    
+    def __init__(self, elements: List[Expression]):
+        self.elements = elements
+
+
+class ArrayAccess(Expression):
+    """Represents array access array[index]."""
+    
+    def __init__(self, array: Expression, index: Expression):
+        self.array = array
+        self.index = index
+
+
+class ArrayAssignment(Expression):
+    """Represents array assignment array[index] = value."""
+    
+    def __init__(self, array: Expression, index: Expression, value: Expression):
+        self.array = array
+        self.index = index
+        self.value = value
+
+
 class VariableDeclaration(Statement):
     """Represents a variable declaration."""
     
@@ -295,6 +319,8 @@ class Parser:
             
             if isinstance(expr, Identifier):
                 return Assignment(expr.name, value)
+            elif isinstance(expr, ArrayAccess):
+                return ArrayAssignment(expr.array, expr.index, value)
             
             raise ParseError("Invalid assignment target", self._previous())
         
@@ -377,12 +403,16 @@ class Parser:
         return self._call()
     
     def _call(self) -> Expression:
-        """Parse a function call expression."""
+        """Parse a function call expression and array access."""
         expr = self._primary()
         
         while True:
             if self._match(TokenType.LEFT_PAREN):
                 expr = self._finish_call(expr)
+            elif self._match(TokenType.LEFT_BRACKET):
+                index = self._expression()
+                self._consume(TokenType.RIGHT_BRACKET, "Expected ']' after array index")
+                expr = ArrayAccess(expr, index)
             else:
                 break
         
@@ -430,7 +460,23 @@ class Parser:
             self._consume(TokenType.RIGHT_PAREN, "Expected ')' after expression")
             return expr
         
+        if self._match(TokenType.LEFT_BRACKET):
+            return self._array_literal()
+        
         raise ParseError("Expected expression", self._peek())
+    
+    def _array_literal(self) -> ArrayLiteral:
+        """Parse an array literal [1, 2, 3]."""
+        elements = []
+        
+        if not self._check(TokenType.RIGHT_BRACKET):
+            while True:
+                elements.append(self._expression())
+                if not self._match(TokenType.COMMA):
+                    break
+        
+        self._consume(TokenType.RIGHT_BRACKET, "Expected ']' after array elements")
+        return ArrayLiteral(elements)
     
     def _match(self, *types: TokenType) -> bool:
         """Check if current token matches any of the given types."""
