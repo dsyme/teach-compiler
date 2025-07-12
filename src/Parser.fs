@@ -17,6 +17,7 @@ type Statement =
     | FunctionDef of string * string list * Statement list
     | IfStatement of Expression * Statement list * Statement list option
     | WhileStatement of Expression * Statement list
+    | ForStatement of string * Expression * Expression * Statement list
     | ReturnStatement of Expression option
     | Block of Statement list
 
@@ -43,6 +44,7 @@ let parse (tokens: Token list) : Result<Program, ParseError> =
             | Keyword "function" :: rest -> parseFunctionDef rest
             | Keyword "if" :: rest -> parseIfStatement rest
             | Keyword "while" :: rest -> parseWhileStatement rest
+            | Keyword "for" :: rest -> parseForStatement rest
             | Keyword "return" :: rest -> parseReturnStatement rest
             | LeftBrace :: rest -> parseBlock rest
             | Identifier id :: Operator "=" :: rest ->
@@ -107,6 +109,22 @@ let parse (tokens: Token list) : Result<Program, ParseError> =
                 | Ok (condition, RightParen :: rest) ->
                     match parseStatement rest with
                     | Ok (bodyStmt, remaining) -> Ok (WhileStatement (condition, [bodyStmt]), remaining)
+                    | Error err -> Error err
+                | Ok (_, remaining) -> Error (UnexpectedToken (List.head remaining, 0))
+                | Error err -> Error err
+            | _ -> Error (UnexpectedToken (List.head tokens, 0))
+        
+        and parseForStatement (tokens: Token list) : Result<Statement * Token list, ParseError> =
+            match tokens with
+            | LeftParen :: Identifier var :: Operator "=" :: rest ->
+                match parseExpression rest with
+                | Ok (startExpr, Semicolon :: rest) ->
+                    match parseExpression rest with
+                    | Ok (endExpr, RightParen :: rest) ->
+                        match parseStatement rest with
+                        | Ok (bodyStmt, remaining) -> Ok (ForStatement (var, startExpr, endExpr, [bodyStmt]), remaining)
+                        | Error err -> Error err
+                    | Ok (_, remaining) -> Error (UnexpectedToken (List.head remaining, 0))
                     | Error err -> Error err
                 | Ok (_, remaining) -> Error (UnexpectedToken (List.head remaining, 0))
                 | Error err -> Error err
