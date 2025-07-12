@@ -9,7 +9,7 @@ permissions:
   contents: write
   models: read
   issues: write
-  pulls: write
+  pull-requests: write
 timeout_minutes: 10
 
 tools:
