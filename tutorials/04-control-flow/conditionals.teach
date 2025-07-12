@@ -1,0 +1,61 @@
+// Conditional Statements
+// Control the flow of your program with if/else statements
+
+function checkAge(age) {
+    if (age >= 18) {
+        print("You are an adult.");
+    } else {
+        print("You are a minor.");
+    }
+}
+
+function gradeEvaluator(score) {
+    if (score >= 90) {
+        print("Grade: A - Excellent!");
+    } else if (score >= 80) {
+        print("Grade: B - Good job!");
+    } else if (score >= 70) {
+        print("Grade: C - Satisfactory");
+    } else if (score >= 60) {
+        print("Grade: D - Needs improvement");
+    } else {
+        print("Grade: F - Failed");
+    }
+}
+
+function checkNumber(num) {
+    if (num > 0) {
+        print(num + " is positive");
+    } else if (num < 0) {
+        print(num + " is negative");
+    } else {
+        print(num + " is zero");
+    }
+}
+
+function main() {
+    print("Conditional Statements Examples");
+    print("===============================");
+    
+    // Age checking
+    print("Age checking:");
+    checkAge(25);
+    checkAge(16);
+    print("");
+    
+    // Grade evaluation
+    print("Grade evaluation:");
+    gradeEvaluator(95);
+    gradeEvaluator(82);
+    gradeEvaluator(67);
+    gradeEvaluator(45);
+    print("");
+    
+    // Number checking
+    print("Number checking:");
+    checkNumber(10);
+    checkNumber(-5);
+    checkNumber(0);
+}
+
+main();

@@ -1,0 +1,63 @@
+// Loops
+// Repeat code multiple times with while loops
+
+function countUp(start, end) {
+    print("Counting from " + start + " to " + end + ":");
+    var i = start;
+    while (i <= end) {
+        print(i);
+        i = i + 1;
+    }
+}
+
+function countDown(start, end) {
+    print("Counting down from " + start + " to " + end + ":");
+    var i = start;
+    while (i >= end) {
+        print(i);
+        i = i - 1;
+    }
+}
+
+function multiplicationTable(num) {
+    print("Multiplication table for " + num + ":");
+    var i = 1;
+    while (i <= 10) {
+        var result = num * i;
+        print(num + " x " + i + " = " + result);
+        i = i + 1;
+    }
+}
+
+function sumNumbers(n) {
+    print("Sum of numbers from 1 to " + n + ":");
+    var sum = 0;
+    var i = 1;
+    while (i <= n) {
+        sum = sum + i;
+        i = i + 1;
+    }
+    print("Sum = " + sum);
+}
+
+function main() {
+    print("Loop Examples");
+    print("=============");
+    
+    // Counting up
+    countUp(1, 5);
+    print("");
+    
+    // Counting down
+    countDown(10, 7);
+    print("");
+    
+    // Multiplication table
+    multiplicationTable(7);
+    print("");
+    
+    // Sum of numbers
+    sumNumbers(10);
+}
+
+main();
