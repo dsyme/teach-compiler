@@ -1,0 +1,19 @@
+function greet(name) {
+    return "Hello, " + name + "!";
+}
+
+result = greet("World");
+print(result);
+
+function add(a, b) {
+    return a + b;
+}
+
+sum = add(5, 3);
+print(sum);
+
+function noReturn() {
+    print("This function has no return");
+}
+
+noReturn();

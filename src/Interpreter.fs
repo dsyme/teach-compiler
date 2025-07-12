@@ -8,6 +8,7 @@ type Value =
     | String of string
     | Boolean of bool
     | Unit
+    | Function of string list * Statement list * Environment
 
 type Environment = Dictionary<string, Value>
 
@@ -169,6 +170,25 @@ let rec evaluateExpression (env: Environment) (expr: Expression) : Result<Value,
                 with
                 | ex -> Error (InvalidOperation ex.Message)
             | _ -> Error (InvalidOperation "Function call argument evaluation failed")
+        elif env.ContainsKey(name) then
+            match env.[name] with
+            | Function (params, body, closureEnv) ->
+                match args |> List.map (evaluateExpression env) with
+                | argResults when List.forall (function Ok _ -> true | _ -> false) argResults ->
+                    let values = argResults |> List.map (function Ok v -> v | _ -> failwith "unreachable")
+                    if List.length params = List.length values then
+                        let functionEnv = Dictionary<string, Value>()
+                        for kvp in closureEnv do
+                            functionEnv.[kvp.Key] <- kvp.Value
+                        List.iter2 (fun param value -> functionEnv.[param] <- value) params values
+                        match executeStatements functionEnv body with
+                        | Ok (Some returnValue) -> Ok returnValue
+                        | Ok None -> Ok Unit
+                        | Error err -> Error err
+                    else
+                        Error (InvalidOperation (sprintf "Function %s expects %d arguments but got %d" name (List.length params) (List.length values)))
+                | _ -> Error (InvalidOperation "Function call argument evaluation failed")
+            | _ -> Error (TypeError (sprintf "%s is not a function" name))
         else
             Error (UndefinedFunction name)
 
@@ -185,6 +205,8 @@ let rec executeStatement (env: Environment) (stmt: Statement) : Result<Value opt
             Ok None
         | Error err -> Error err
     | FunctionDef (name, params, body) ->
+        let functionValue = Function (params, body, env)
+        env.[name] <- functionValue
         Ok None
     | IfStatement (condition, thenStmts, elseStmts) ->
         match evaluateExpression env condition with
