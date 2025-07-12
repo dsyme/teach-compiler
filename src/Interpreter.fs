@@ -13,64 +13,67 @@ type Value =
 type Environment = Dictionary<string, Value>
 
 type RuntimeError =
-    | UndefinedVariable of string
-    | UndefinedFunction of string
+    | UndefinedVariable of string * string option  // variable name, suggestion
+    | UndefinedFunction of string * string option  // function name, suggestion
     | InvalidOperation of string
     | TypeError of string
     | DivisionByZero
+    | InvalidArguments of string * string  // function name, explanation
+    | IndexOutOfRange of string  // explanation
+    | InvalidNumberFormat of string  // explanation
 
-let builtinFunctions = Dictionary<string, Value list -> Value>()
+let builtinFunctions = Dictionary<string, Value list -> Result<Value, RuntimeError>>()
 
 let setupBuiltins () =
     builtinFunctions.["print"] <- fun args ->
         match args with
-        | [String s] -> printfn "%s" s; Unit
-        | [Number n] -> printfn "%g" n; Unit
-        | [Boolean b] -> printfn "%b" b; Unit
-        | [] -> printfn ""; Unit
-        | _ -> raise (System.ArgumentException("print: invalid arguments"))
+        | [String s] -> printfn "%s" s; Ok Unit
+        | [Number n] -> printfn "%g" n; Ok Unit
+        | [Boolean b] -> printfn "%b" b; Ok Unit
+        | [] -> printfn ""; Ok Unit
+        | _ -> Error (InvalidArguments ("print", "The print function can take 0 or 1 argument (text, number, or boolean). Try: print(\"Hello\") or print(42)"))
     
     builtinFunctions.["input"] <- fun args ->
         match args with
         | [String prompt] -> 
             printf "%s" prompt
-            String (System.Console.ReadLine())
+            Ok (String (System.Console.ReadLine()))
         | [] -> 
-            String (System.Console.ReadLine())
-        | _ -> raise (System.ArgumentException("input: invalid arguments"))
+            Ok (String (System.Console.ReadLine()))
+        | _ -> Error (InvalidArguments ("input", "The input function can take 0 or 1 argument (prompt text). Try: input() or input(\"Enter name: \")"))
     
     // Mathematical functions
     builtinFunctions.["abs"] <- fun args ->
         match args with
-        | [Number n] -> Number (abs n)
-        | _ -> raise (System.ArgumentException("abs: requires one number argument"))
+        | [Number n] -> Ok (Number (abs n))
+        | _ -> Error (InvalidArguments ("abs", "The abs function needs exactly one number. Try: abs(-5) to get 5"))
     
     builtinFunctions.["min"] <- fun args ->
         match args with
-        | [Number a; Number b] -> Number (min a b)
-        | _ -> raise (System.ArgumentException("min: requires two number arguments"))
+        | [Number a; Number b] -> Ok (Number (min a b))
+        | _ -> Error (InvalidArguments ("min", "The min function needs exactly two numbers. Try: min(5, 3) to get the smaller number"))
     
     builtinFunctions.["max"] <- fun args ->
         match args with
-        | [Number a; Number b] -> Number (max a b)
-        | _ -> raise (System.ArgumentException("max: requires two number arguments"))
+        | [Number a; Number b] -> Ok (Number (max a b))
+        | _ -> Error (InvalidArguments ("max", "The max function needs exactly two numbers. Try: max(5, 3) to get the larger number"))
     
     builtinFunctions.["sqrt"] <- fun args ->
         match args with
-        | [Number n] when n >= 0.0 -> Number (sqrt n)
-        | [Number _] -> raise (System.ArgumentException("sqrt: argument must be non-negative"))
-        | _ -> raise (System.ArgumentException("sqrt: requires one number argument"))
+        | [Number n] when n >= 0.0 -> Ok (Number (sqrt n))
+        | [Number _] -> Error (InvalidArguments ("sqrt", "The sqrt function needs a non-negative number. You can't take the square root of a negative number!"))
+        | _ -> Error (InvalidArguments ("sqrt", "The sqrt function needs exactly one number. Try: sqrt(9) to get 3"))
     
     builtinFunctions.["pow"] <- fun args ->
         match args with
-        | [Number base_; Number exp] -> Number (base_ ** exp)
-        | _ -> raise (System.ArgumentException("pow: requires two number arguments"))
+        | [Number base_; Number exp] -> Ok (Number (base_ ** exp))
+        | _ -> Error (InvalidArguments ("pow", "The pow function needs exactly two numbers (base and exponent). Try: pow(2, 3) to get 8"))
     
     // String functions
     builtinFunctions.["length"] <- fun args ->
         match args with
-        | [String s] -> Number (float s.Length)
-        | _ -> raise (System.ArgumentException("length: requires one string argument"))
+        | [String s] -> Ok (Number (float s.Length))
+        | _ -> Error (InvalidArguments ("length", "The length function needs exactly one text string. Try: length(\"hello\") to get 5"))
     
     builtinFunctions.["substring"] <- fun args ->
         match args with
@@ -78,32 +81,32 @@ let setupBuiltins () =
             let startInt = int start
             let lenInt = int len
             if startInt >= 0 && lenInt >= 0 && startInt < s.Length && startInt + lenInt <= s.Length then
-                String (s.Substring(startInt, lenInt))
+                Ok (String (s.Substring(startInt, lenInt)))
             else
-                raise (System.ArgumentException("substring: invalid start or length"))
-        | _ -> raise (System.ArgumentException("substring: requires string, start, and length arguments"))
+                Error (IndexOutOfRange (sprintf "substring: start position %d or length %d is out of bounds for string of length %d" startInt lenInt s.Length))
+        | _ -> Error (InvalidArguments ("substring", "The substring function needs a string, start position, and length. Try: substring(\"hello\", 1, 3) to get \"ell\""))
     
     builtinFunctions.["concat"] <- fun args ->
         match args with
-        | [String a; String b] -> String (a + b)
-        | _ -> raise (System.ArgumentException("concat: requires two string arguments"))
+        | [String a; String b] -> Ok (String (a + b))
+        | _ -> Error (InvalidArguments ("concat", "The concat function needs exactly two text strings. Try: concat(\"hello\", \" world\") to get \"hello world\""))
     
     // Type conversion functions
     builtinFunctions.["toString"] <- fun args ->
         match args with
-        | [Number n] -> String (string n)
-        | [Boolean b] -> String (string b)
-        | [String s] -> String s
-        | _ -> raise (System.ArgumentException("toString: requires one argument"))
+        | [Number n] -> Ok (String (string n))
+        | [Boolean b] -> Ok (String (string b))
+        | [String s] -> Ok (String s)
+        | _ -> Error (InvalidArguments ("toString", "The toString function needs exactly one argument (number, boolean, or string). Try: toString(42) to get \"42\""))
     
     builtinFunctions.["toNumber"] <- fun args ->
         match args with
         | [String s] ->
             match System.Double.TryParse(s) with
-            | (true, n) -> Number n
-            | (false, _) -> raise (System.ArgumentException("toNumber: invalid number format"))
-        | [Number n] -> Number n
-        | _ -> raise (System.ArgumentException("toNumber: requires one string or number argument"))
+            | (true, n) -> Ok (Number n)
+            | (false, _) -> Error (InvalidNumberFormat (sprintf "toNumber: '%s' is not a valid number. Try something like \"42\" or \"3.14\"" s))
+        | [Number n] -> Ok (Number n)
+        | _ -> Error (InvalidArguments ("toNumber", "The toNumber function needs exactly one string or number. Try: toNumber(\"42\") to get 42"))
 
 let rec evaluateExpression (env: Environment) (expr: Expression) : Result<Value, RuntimeError> =
     match expr with
@@ -114,7 +117,7 @@ let rec evaluateExpression (env: Environment) (expr: Expression) : Result<Value,
         if env.ContainsKey(name) then
             Ok env.[name]
         else
-            Error (UndefinedVariable name)
+            Error (UndefinedVariable (name, None))
     | BinaryOp (left, op, right) ->
         match evaluateExpression env left, evaluateExpression env right with
         | Ok (Number l), Ok (Number r) ->
@@ -165,17 +168,14 @@ let rec evaluateExpression (env: Environment) (expr: Expression) : Result<Value,
             match args |> List.map (evaluateExpression env) with
             | argResults when List.forall (function Ok _ -> true | _ -> false) argResults ->
                 let values = argResults |> List.map (function Ok v -> v | Error _ -> Number 0.0)
-                try
-                    Ok (builtinFunctions.[name] values)
-                with
-                | ex -> Error (InvalidOperation ex.Message)
+                builtinFunctions.[name] values
             | _ -> Error (InvalidOperation "Function call argument evaluation failed")
         elif env.ContainsKey(name) then
             match env.[name] with
             | Function (params, body, closureEnv) ->
                 match args |> List.map (evaluateExpression env) with
                 | argResults when List.forall (function Ok _ -> true | _ -> false) argResults ->
-                    let values = argResults |> List.map (function Ok v -> v | _ -> failwith "unreachable")
+                    let values = argResults |> List.map (function Ok v -> v | Error _ -> Number 0.0) // This should not be reachable due to check above
                     if List.length params = List.length values then
                         let functionEnv = Dictionary<string, Value>()
                         for kvp in closureEnv do
@@ -190,7 +190,7 @@ let rec evaluateExpression (env: Environment) (expr: Expression) : Result<Value,
                 | _ -> Error (InvalidOperation "Function call argument evaluation failed")
             | _ -> Error (TypeError (sprintf "%s is not a function" name))
         else
-            Error (UndefinedFunction name)
+            Error (UndefinedFunction (name, None))
 
 let rec executeStatement (env: Environment) (stmt: Statement) : Result<Value option, RuntimeError> =
     match stmt with

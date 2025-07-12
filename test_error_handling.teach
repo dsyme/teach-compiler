@@ -1,0 +1,19 @@
+// Test file for enhanced error handling
+
+// Test undefined variable
+print(undefinedVar);
+
+// Test function with wrong arguments
+print(42, 43);
+
+// Test division by zero
+print(5 / 0);
+
+// Test sqrt with negative number
+print(sqrt(-1));
+
+// Test string operations
+print(substring("hello", 10, 5));
+
+// Test number conversion
+print(toNumber("not a number"));

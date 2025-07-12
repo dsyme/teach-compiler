@@ -1,0 +1,17 @@
+// Test file for enhanced error handling - good examples
+
+// Working examples
+print("Hello, World!");
+print(42);
+print(true);
+
+let x = 5;
+print(x);
+
+let name = "Alice";
+print(concat("Hello, ", name));
+
+print(abs(-10));
+print(sqrt(16));
+print(length("hello"));
+print(toString(42));

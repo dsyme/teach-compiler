@@ -26,31 +26,54 @@ let printError (error: string) =
 let printLexerError (error: LexerError) =
     match error with
     | UnexpectedCharacter (c, line, col) ->
-        eprintfn "Lexer Error: Unexpected character '%c' at line %d, column %d" c line col
+        eprintfn "🚫 Unexpected character '%c' at line %d, column %d" c line col
+        eprintfn "💡 This character isn't recognized in the Teach language. Check for typos or unsupported symbols."
     | UnterminatedString (line, col) ->
-        eprintfn "Lexer Error: Unterminated string at line %d, column %d" line col
+        eprintfn "🚫 Unterminated string at line %d, column %d" line col
+        eprintfn "💡 You started a string with \" but forgot to close it. Add a closing \" at the end."
 
 let printParseError (error: ParseError) =
     match error with
     | UnexpectedToken (token, pos) ->
-        eprintfn "Parse Error: Unexpected token %A at position %d" token pos
+        eprintfn "🚫 Unexpected token %A at position %d" token pos
+        eprintfn "💡 The program structure isn't quite right. Check for missing semicolons, parentheses, or braces."
     | UnexpectedEndOfFile ->
-        eprintfn "Parse Error: Unexpected end of file"
+        eprintfn "🚫 The program ended unexpectedly"
+        eprintfn "💡 You might be missing a closing brace } or parenthesis ) somewhere."
     | InvalidExpression msg ->
-        eprintfn "Parse Error: Invalid expression - %s" msg
+        eprintfn "🚫 Invalid expression: %s" msg
+        eprintfn "💡 Check your syntax - make sure expressions are properly formed."
 
 let printRuntimeError (error: RuntimeError) =
     match error with
-    | UndefinedVariable name ->
-        eprintfn "Runtime Error: Undefined variable '%s'" name
-    | UndefinedFunction name ->
-        eprintfn "Runtime Error: Undefined function '%s'" name
+    | UndefinedVariable (name, suggestion) ->
+        eprintfn "🚫 Oops! Variable '%s' is not defined yet." name
+        eprintfn "💡 You need to create the variable first with: let %s = <value>" name
+        match suggestion with
+        | Some s -> eprintfn "   Did you mean '%s'?" s
+        | None -> ()
+    | UndefinedFunction (name, suggestion) ->
+        eprintfn "🚫 Oops! Function '%s' doesn't exist." name
+        eprintfn "💡 Check if you spelled it correctly or if you need to define it first."
+        match suggestion with
+        | Some s -> eprintfn "   Did you mean '%s'?" s
+        | None -> ()
     | InvalidOperation op ->
-        eprintfn "Runtime Error: Invalid operation '%s'" op
+        eprintfn "🚫 Invalid operation: %s" op
     | TypeError msg ->
-        eprintfn "Runtime Error: Type error - %s" msg
+        eprintfn "🚫 Type error: %s" msg
+        eprintfn "💡 Make sure you're using the right types of values (numbers, text, true/false)"
     | DivisionByZero ->
-        eprintfn "Runtime Error: Division by zero"
+        eprintfn "🚫 Math error: You can't divide by zero!"
+        eprintfn "💡 Division by zero is undefined in mathematics. Try dividing by a number other than 0."
+    | InvalidArguments (funcName, explanation) ->
+        eprintfn "🚫 Function '%s' got the wrong arguments." funcName
+        eprintfn "💡 %s" explanation
+    | IndexOutOfRange explanation ->
+        eprintfn "🚫 Index out of range: %s" explanation
+        eprintfn "💡 Make sure your start position and length are within the string bounds."
+    | InvalidNumberFormat explanation ->
+        eprintfn "🚫 Number format error: %s" explanation
 
 let executeFile (filename: string) (verbose: bool) =
     try
