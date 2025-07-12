@@ -1,0 +1,8 @@
+// Hello World example - demonstrates basic function definition and calling
+
+function main() {
+    print("Hello, World!");
+}
+
+// Execute the program
+main();
