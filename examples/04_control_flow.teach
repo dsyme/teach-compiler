@@ -1,0 +1,75 @@
+// Control Flow: If/Else Statements
+// Learning Objective: Understand conditional logic and decision making
+// This program demonstrates if/else statements and boolean logic
+
+function main() {
+    // Simple if statement
+    var temperature = 75;
+    
+    print("Temperature is: " + temperature + " degrees");
+    
+    if (temperature > 80) {
+        print("It's hot outside!");
+    } else if (temperature > 60) {
+        print("It's pleasant outside!");
+    } else {
+        print("It's cold outside!");
+    }
+    
+    print("");
+    
+    // Boolean conditions
+    var age = 17;
+    var hasLicense = true;
+    
+    print("Age: " + age);
+    print("Has license: " + hasLicense);
+    
+    if (age >= 18 && hasLicense) {
+        print("You can drive!");
+    } else if (age >= 18 && !hasLicense) {
+        print("You need to get a license first!");
+    } else {
+        print("You're too young to drive!");
+    }
+    
+    print("");
+    
+    // Grade calculator
+    var score = 85;
+    var grade;
+    
+    if (score >= 90) {
+        grade = "A";
+    } else if (score >= 80) {
+        grade = "B";
+    } else if (score >= 70) {
+        grade = "C";
+    } else if (score >= 60) {
+        grade = "D";
+    } else {
+        grade = "F";
+    }
+    
+    print("Score: " + score);
+    print("Grade: " + grade);
+}
+
+main();
+
+// Expected Output:
+// Temperature is: 75 degrees
+// It's pleasant outside!
+// 
+// Age: 17
+// Has license: true
+// You're too young to drive!
+// 
+// Score: 85
+// Grade: B
+
+// Variations to try:
+// - Change the temperature and see different messages
+// - Modify the age and license status
+// - Try different score values
+// - Add more conditions (e.g., weather conditions)

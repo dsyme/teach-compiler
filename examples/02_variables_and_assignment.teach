@@ -1,0 +1,40 @@
+// Variables and Assignment
+// Learning Objective: Understand how to store and use values in variables
+// This program demonstrates variable declaration, assignment, and usage
+
+function main() {
+    // Declare and assign variables
+    var name = "Alice";
+    var age = 25;
+    var height = 5.6;
+    var isStudent = true;
+    
+    // Use variables in output
+    print("Name: " + name);
+    print("Age: " + age);
+    print("Height: " + height + " feet");
+    print("Is student: " + isStudent);
+    
+    // Modify variables
+    age = age + 1;
+    print("Next year, age will be: " + age);
+    
+    // Perform calculations with variables
+    var future_age = age + 10;
+    print("In 10 years, age will be: " + future_age);
+}
+
+main();
+
+// Expected Output:
+// Name: Alice
+// Age: 25
+// Height: 5.6 feet
+// Is student: true
+// Next year, age will be: 26
+// In 10 years, age will be: 36
+
+// Variations to try:
+// - Change the values of the variables
+// - Add more variables (favorite color, city, etc.)
+// - Try different data types
