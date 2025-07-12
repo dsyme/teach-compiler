@@ -18,6 +18,8 @@ The concepts in Teach are
 ✅ **CLI**: Command-line interface with REPL and file execution
 ✅ **Tests**: Comprehensive test suite covering all components
 ✅ **Examples**: Working example programs demonstrating language features
+✅ **Control Structures**: If/else, while loops, and for loops
+✅ **Enhanced Built-ins**: Mathematical, string, and type conversion functions
 
 ## Quick Start
 
@@ -64,10 +66,15 @@ dotnet run --project Teach.fsproj -- examples/hello.teach
 - **Control Structures**: 
   - If/else statements with boolean conditions
   - While loops for iteration
+  - For loops for controlled iteration
   - Block scoping with `{}`
 - **Data Types**: Numbers, strings, booleans
 - **Operators**: Arithmetic (`+`, `-`, `*`, `/`), comparison (`==`, `!=`, `<`, `>`, `<=`, `>=`), logical (`&&`, `||`, `!`)
-- **Built-in Functions**: `print()` for output, `input()` for user input
+- **Built-in Functions**: 
+  - I/O: `print()` for output, `input()` for user input
+  - Math: `abs()`, `min()`, `max()`, `sqrt()`, `pow()`
+  - String: `length()`, `substring()`, `concat()`
+  - Type conversion: `toString()`, `toNumber()`
 - **Comments**: Single-line comments with `//`
 
 ## Project Structure
@@ -87,7 +94,7 @@ dotnet run --project Teach.fsproj -- examples/hello.teach
 **Current State**: The Teach language is fully implemented and functional!
 
 **Remaining Work**: See [open issues](https://github.com/githubnext/dsyme-swarm2/issues) for planned enhancements:
-- Additional language features (for-loops, enhanced built-ins)
+- Variable declaration keywords (`let`, `var`)
 - Better error handling and debugging tools
 - Educational examples and tutorials
 - Documentation and packaging
