@@ -22,9 +22,9 @@ echo "All issue comments deleted."
 echo "Cleaning repository..."
 
 # Use find to list all top-level items except the ones we want to keep
-find . -mindepth 1 -maxdepth 1 ! -name '.github' ! -name '.git' ! -name '.gitignore' !-name '.vscode' ! -name 'README.md' ! -name '.' ! -name '..' | while read item; do
+find . -mindepth 1 -maxdepth 1 ! -name '.github' ! -name '.git' ! -name '.gitignore' ! -name '.vscode' ! -name 'README.md' ! -name 'reset.sh' ! -name '.' ! -name '..' | while read item; do
   echo "Deleting: $item"
   rm -rf "$item"
 done
 
-echo "Cleanup complete. Only .github/, .vscode/, and README.md remain."
+echo "Cleanup complete."
