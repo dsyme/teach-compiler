@@ -1,0 +1,28 @@
+// Getting input from the user
+// Learn how to make interactive programs
+
+function main() {
+    // Ask user for their name
+    print("What is your name?");
+    name = input("");
+    
+    // Ask user for their age
+    print("How old are you?");
+    age = input("");
+    
+    // Greet the user
+    print("Hello, ");
+    print(name);
+    print("! You are ");
+    print(age);
+    print(" years old.");
+    
+    // Ask a yes/no question
+    print("Do you like programming? (yes/no)");
+    answer = input("");
+    
+    print("You answered: ");
+    print(answer);
+}
+
+main();
