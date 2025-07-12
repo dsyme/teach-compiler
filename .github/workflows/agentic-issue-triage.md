@@ -8,7 +8,7 @@ permissions:
   models: read
   issues: write
 
-timeout_minutes: 10
+timeout_minutes: 15
 
 tools:
   github:
