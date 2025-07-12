@@ -58,3 +58,39 @@ let ``parse for loop`` () =
     match result with
     | Ok [ForStatement ("i", NumberLiteral 1.0, NumberLiteral 5.0, [Assignment ("x", Identifier "i")])] -> ()
     | _ -> failwith "Expected for loop statement"
+
+[<Fact>]
+let ``parse let declaration`` () =
+    let tokens = [Keyword "let"; Identifier "x"; Operator "="; Number 42.0; EOF]
+    let result = parse tokens
+    
+    match result with
+    | Ok [LetDeclaration ("x", NumberLiteral 42.0)] -> ()
+    | _ -> failwith "Expected let declaration"
+
+[<Fact>]
+let ``parse var declaration`` () =
+    let tokens = [Keyword "var"; Identifier "y"; Operator "="; String "hello"; EOF]
+    let result = parse tokens
+    
+    match result with
+    | Ok [VarDeclaration ("y", StringLiteral "hello")] -> ()
+    | _ -> failwith "Expected var declaration"
+
+[<Fact>]
+let ``parse let declaration with semicolon`` () =
+    let tokens = [Keyword "let"; Identifier "x"; Operator "="; Number 42.0; Semicolon; EOF]
+    let result = parse tokens
+    
+    match result with
+    | Ok [LetDeclaration ("x", NumberLiteral 42.0)] -> ()
+    | _ -> failwith "Expected let declaration with semicolon"
+
+[<Fact>]
+let ``parse var declaration with semicolon`` () =
+    let tokens = [Keyword "var"; Identifier "y"; Operator "="; String "hello"; Semicolon; EOF]
+    let result = parse tokens
+    
+    match result with
+    | Ok [VarDeclaration ("y", StringLiteral "hello")] -> ()
+    | _ -> failwith "Expected var declaration with semicolon"

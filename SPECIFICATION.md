@@ -103,8 +103,8 @@ The following words are reserved and cannot be used as identifiers:
 - `return` - Return values from functions
 - `true` - Boolean literal
 - `false` - Boolean literal
-- `let` - Variable declarations (reserved for future use)
-- `var` - Variable declarations (reserved for future use)
+- `let` - Block-scoped variable declarations
+- `var` - Function-scoped variable declarations
 
 ## Data Types
 
@@ -133,26 +133,65 @@ Teach supports three primary data types:
 ## Variables and Assignment
 
 ### Variable Assignment
-Variables are created through assignment and don't require explicit declaration:
+Variables can be created through direct assignment or explicit declaration:
 
 ```teach
+// Direct assignment (legacy style)
 x = 42;
 name = "Alice";
 isReady = true;
+
+// Explicit declarations (recommended)
+let x = 42;
+var name = "Alice";
+let isReady = true;
+```
+
+### Variable Declaration Keywords
+
+#### `let` declarations (Block-scoped)
+- Variables declared with `let` are block-scoped
+- Cannot be redeclared in the same scope
+- Recommended for most variable declarations
+
+```teach
+let x = 10;
+{
+    let x = 20;  // This is a different variable
+    print(x);    // Outputs: 20
+}
+print(x);        // Outputs: 10
+```
+
+#### `var` declarations (Function-scoped)
+- Variables declared with `var` are function-scoped
+- Can be redeclared in the same scope
+- Useful for compatibility with other languages
+
+```teach
+var x = 10;
+function example() {
+    var x = 20;  // Function-scoped variable
+    print(x);    // Outputs: 20
+}
+example();
+print(x);        // Outputs: 10
 ```
 
 ### Variable Usage
 Once assigned, variables can be used in expressions:
 
 ```teach
-x = 10;
-y = 20;
-sum = x + y;
+let x = 10;
+let y = 20;
+let sum = x + y;
 print(sum);  // Outputs: 30
 ```
 
 ### Variable Scope
-- Variables are scoped to their enclosing function
+- Variables declared with `let` are block-scoped
+- Variables declared with `var` are function-scoped
+- Direct assignment creates function-scoped variables
 - Global variables are accessible throughout the program
 - Function parameters are local to the function
 
@@ -224,71 +263,81 @@ while (condition) {
 }
 ```
 
-### Example Control Structures
+### Example Control Flow
 ```teach
-// Conditional execution
-score = 85;
-if (score >= 90) {
-    print("Excellent!");
-} else if (score >= 80) {
-    print("Good job!");
-} else {
-    print("Keep trying!");
+let count = 0;
+while (count < 5) {
+    print("Count is: " + toString(count));
+    count = count + 1;
 }
 
-// Loop example
-count = 1;
-while (count <= 5) {
-    print(count);
-    count = count + 1;
+if (count == 5) {
+    print("Loop completed!");
 }
 ```
 
 ## Built-in Functions
 
-### print(value)
-Outputs a value to the console followed by a newline.
+Teach provides several built-in functions for common operations:
 
+### Input/Output
+- `print(value)` - Display a value
+- `input()` - Read user input
+- `input(prompt)` - Read user input with a prompt
+
+### Mathematical Functions
+- `abs(number)` - Absolute value
+- `min(a, b)` - Minimum of two numbers
+- `max(a, b)` - Maximum of two numbers
+- `sqrt(number)` - Square root
+- `pow(base, exponent)` - Power function
+
+### String Functions
+- `length(string)` - Length of a string
+- `substring(string, start, length)` - Extract substring
+- `concat(string1, string2)` - Concatenate strings
+
+### Type Conversion
+- `toString(value)` - Convert to string
+- `toNumber(string)` - Convert string to number
+
+### Examples
 ```teach
-print("Hello, World!");    // Outputs: Hello, World!
-print(42);                 // Outputs: 42
-print(true);               // Outputs: true
-```
-
-### input(prompt)
-Reads a line of text from the user.
-
-```teach
-name = input("What is your name? ");
+print("Hello, World!");
+name = input("Enter your name: ");
 print("Hello, " + name + "!");
+
+result = sqrt(16);
+print("Square root of 16 is: " + toString(result));
 ```
 
 ## Operators
 
 ### Arithmetic Operators
-- `+` Addition
-- `-` Subtraction
-- `*` Multiplication
-- `/` Division
+- `+` - Addition
+- `-` - Subtraction
+- `*` - Multiplication
+- `/` - Division
+- `-` - Unary minus (negation)
 
 ### Comparison Operators
-- `==` Equal to
-- `!=` Not equal to
-- `<` Less than
-- `>` Greater than
-- `<=` Less than or equal to
-- `>=` Greater than or equal to
+- `==` - Equal to
+- `!=` - Not equal to
+- `<` - Less than
+- `>` - Greater than
+- `<=` - Less than or equal to
+- `>=` - Greater than or equal to
 
 ### Logical Operators
-- `&&` Logical AND
-- `||` Logical OR
-- `!` Logical NOT
+- `&&` - Logical AND
+- `||` - Logical OR
+- `!` - Logical NOT
 
 ### Assignment Operator
-- `=` Assignment
+- `=` - Assignment
 
-### Operator Precedence (highest to lowest)
-1. `!` (unary NOT), `-` (unary minus)
+### Operator Precedence
+1. `!`, `-` (unary)
 2. `*`, `/`
 3. `+`, `-`
 4. `<`, `>`, `<=`, `>=`
@@ -299,166 +348,139 @@ print("Hello, " + name + "!");
 
 ## Comments
 
-Single-line comments start with `//` and continue to the end of the line:
+Comments are used to add explanations and notes to code:
 
 ```teach
-// This is a comment
-x = 42;  // This is also a comment
-```
+// This is a single-line comment
+let x = 42; // Comments can also go at the end of a line
 
-Comments are ignored by the interpreter and are used for documentation and explanation.
+// Use comments to explain complex logic
+function calculateArea(radius) {
+    // Area of a circle: π * r²
+    return 3.14159 * radius * radius;
+}
+```
 
 ## Example Programs
 
 ### Hello World
 ```teach
-// A simple Hello World program
-function main() {
-    print("Hello, World!");
-}
-
-main();
+print("Hello, World!");
 ```
 
-### Calculator
+### Simple Calculator
 ```teach
-// A simple calculator with basic operations
-function add(a, b) {
-    return a + b;
-}
+let a = toNumber(input("Enter first number: "));
+let b = toNumber(input("Enter second number: "));
+let operation = input("Enter operation (+, -, *, /): ");
 
-function subtract(a, b) {
-    return a - b;
-}
-
-function multiply(a, b) {
-    return a * b;
-}
-
-function divide(a, b) {
-    if (b == 0) {
+if (operation == "+") {
+    print("Result: " + toString(a + b));
+} else if (operation == "-") {
+    print("Result: " + toString(a - b));
+} else if (operation == "*") {
+    print("Result: " + toString(a * b));
+} else if (operation == "/") {
+    if (b != 0) {
+        print("Result: " + toString(a / b));
+    } else {
         print("Error: Division by zero!");
-        return 0;
     }
-    return a / b;
+} else {
+    print("Error: Unknown operation!");
 }
-
-function main() {
-    x = 10;
-    y = 5;
-    
-    print("x + y = ");
-    print(add(x, y));
-    
-    print("x - y = ");
-    print(subtract(x, y));
-    
-    print("x * y = ");
-    print(multiply(x, y));
-    
-    print("x / y = ");
-    print(divide(x, y));
-}
-
-main();
 ```
 
-### Interactive Number Guessing Game
+### Number Guessing Game
 ```teach
-// Number guessing game
-function main() {
-    target = 7;  // Secret number
-    guess = 0;
-    attempts = 0;
+function playGame() {
+    let secret = 42; // In a real game, this would be random
+    let guess = 0;
+    let attempts = 0;
     
     print("Welcome to the Number Guessing Game!");
-    print("I'm thinking of a number between 1 and 10.");
+    print("I'm thinking of a number between 1 and 100.");
     
-    while (guess != target) {
-        guess = input("Enter your guess: ");
+    while (guess != secret) {
+        guess = toNumber(input("Enter your guess: "));
         attempts = attempts + 1;
         
-        if (guess < target) {
+        if (guess < secret) {
             print("Too low! Try again.");
-        } else if (guess > target) {
+        } else if (guess > secret) {
             print("Too high! Try again.");
         } else {
-            print("Congratulations! You guessed it!");
-            print("It took you " + attempts + " attempts.");
+            print("Congratulations! You guessed it in " + toString(attempts) + " attempts.");
         }
     }
 }
 
-main();
+playGame();
 ```
 
 ## Error Handling
 
-Teach provides clear, educational error messages for common programming mistakes:
+Teach provides clear, educational error messages:
 
-### Lexical Errors
-- **Unexpected Character**: When an invalid character is encountered
-- **Unterminated String**: When a string is not properly closed
+### Common Error Types
+1. **Syntax Errors**: Problems with code structure
+2. **Runtime Errors**: Issues that occur during program execution
+3. **Type Errors**: Mismatched data types in operations
+4. **Undefined Variables**: Using variables that haven't been declared
+5. **Division by Zero**: Mathematical errors
 
-### Syntax Errors
-- **Unexpected Token**: When the parser encounters an unexpected token
-- **Unexpected End of File**: When the program ends unexpectedly
-- **Invalid Expression**: When an expression is malformed
-
-### Runtime Errors
-- **Undefined Variable**: When trying to use a variable that hasn't been defined
-- **Undefined Function**: When trying to call a function that doesn't exist
-- **Invalid Operation**: When performing an unsupported operation
-- **Type Error**: When operations are performed on incompatible types
-- **Division by Zero**: When dividing by zero
-
-### Example Error Messages
+### Error Message Examples
 ```
-Lexer Error: Unexpected character '@' at line 1, column 5
-Parse Error: Unexpected token 'Identifier("x")' at position 3
-Runtime Error: Undefined variable 'myVar'
-Runtime Error: Division by zero
+Error: Undefined variable 'x'
+Hint: Did you mean to declare 'x' first? Try: let x = value;
+
+Error: Cannot divide by zero
+Hint: Check that your denominator is not zero before dividing
+
+Error: Function 'calculateArea' expects 1 argument but got 2
+Hint: Check the function definition and make sure you're passing the correct number of arguments
 ```
 
 ## Learning Progression
 
+The Teach language is designed to support a progressive learning approach:
+
 ### Beginner Level (Lessons 1-3)
-1. **Basic Output**: Using `print()` to display messages
-2. **Variables**: Storing and using simple values
-3. **Basic Arithmetic**: Performing calculations
+- Basic syntax and structure
+- Variables and simple data types
+- Basic input/output with `print()` and `input()`
+- Simple arithmetic operations
 
 ### Intermediate Level (Lessons 4-6)
-4. **Input**: Getting data from users with `input()`
-5. **Conditionals**: Making decisions with `if/else`
-6. **Functions**: Creating reusable code blocks
+- Functions and parameters
+- Conditional statements (`if`/`else`)
+- Loops (`while`)
+- String manipulation
 
-### Advanced Level (Lessons 7-9)
-7. **Loops**: Repeating actions with `while`
-8. **Problem Solving**: Combining concepts to solve complex problems
-9. **Best Practices**: Writing clean, maintainable code
+### Advanced Level (Lessons 7-8)
+- Complex problem solving
+- Program organization and structure
+- Error handling and debugging
+- Best practices and code style
 
-### Mastery Level (Lessons 10+)
-10. **Advanced Functions**: Complex function design and usage
-11. **Algorithm Design**: Implementing common algorithms
-12. **Project Work**: Building complete programs
+### Key Learning Milestones
+1. **First Program**: Successfully run a "Hello, World!" program
+2. **Variables**: Understand how to store and use data
+3. **Functions**: Create reusable code blocks
+4. **Control Flow**: Make decisions and repeat actions
+5. **Problem Solving**: Combine concepts to solve real problems
+6. **Debugging**: Identify and fix errors independently
+7. **Code Organization**: Write clean, readable programs
+8. **Transfer**: Apply concepts to other programming languages
 
-## Implementation Notes
+### Assessment Strategies
+- **Formative**: Interactive exercises and immediate feedback
+- **Summative**: Project-based assessments and portfolio development
+- **Peer Review**: Code reading and collaborative problem solving
+- **Self-Assessment**: Reflection on learning progress and challenges
 
-This specification describes the Teach language as implemented in F#. The implementation includes:
+## Conclusion
 
-- **Lexer**: Tokenizes source code into meaningful symbols
-- **Parser**: Builds an Abstract Syntax Tree (AST) from tokens
-- **Interpreter**: Executes the AST with runtime environment management
-- **CLI**: Provides both file execution and interactive REPL modes
-- **Error Handling**: Comprehensive error reporting at all levels
+The Teach programming language provides a gentle introduction to programming concepts while maintaining the rigor necessary for students to transfer their knowledge to other programming languages. Its design prioritizes clarity, educational value, and student engagement over advanced features or performance optimization.
 
-The language is designed to be extended with additional features as students progress, such as:
-- Arrays and lists
-- More built-in functions
-- File I/O operations
-- Advanced control structures (for loops, switch statements)
-- Object-oriented features (if appropriate for the curriculum)
-
----
-
-*This specification serves as both a reference for the language implementation and a guide for educators using Teach in their programming courses.*
+By focusing on core programming concepts and providing immediate feedback, Teach creates an environment where students can experiment, make mistakes, and learn from them in a supportive and encouraging context.

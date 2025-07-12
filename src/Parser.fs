@@ -14,6 +14,8 @@ type Expression =
 type Statement =
     | Expression of Expression
     | Assignment of string * Expression
+    | LetDeclaration of string * Expression
+    | VarDeclaration of string * Expression
     | FunctionDef of string * string list * Statement list
     | IfStatement of Expression * Statement list * Statement list option
     | WhileStatement of Expression * Statement list
@@ -46,6 +48,8 @@ let parse (tokens: Token list) : Result<Program, ParseError> =
             | Keyword "while" :: rest -> parseWhileStatement rest
             | Keyword "for" :: rest -> parseForStatement rest
             | Keyword "return" :: rest -> parseReturnStatement rest
+            | Keyword "let" :: rest -> parseLetDeclaration rest
+            | Keyword "var" :: rest -> parseVarDeclaration rest
             | LeftBrace :: rest -> parseBlock rest
             | Identifier id :: Operator "=" :: rest ->
                 match parseExpression rest with
@@ -140,6 +144,28 @@ let parse (tokens: Token list) : Result<Program, ParseError> =
                     | Semicolon :: rest -> Ok (ReturnStatement (Some expr), rest)
                     | _ -> Ok (ReturnStatement (Some expr), remaining)
                 | Error err -> Error err
+        
+        and parseLetDeclaration (tokens: Token list) : Result<Statement * Token list, ParseError> =
+            match tokens with
+            | Identifier name :: Operator "=" :: rest ->
+                match parseExpression rest with
+                | Ok (expr, remaining) ->
+                    match remaining with
+                    | Semicolon :: rest -> Ok (LetDeclaration (name, expr), rest)
+                    | _ -> Ok (LetDeclaration (name, expr), remaining)
+                | Error err -> Error err
+            | _ -> Error (UnexpectedToken (List.head tokens, 0))
+        
+        and parseVarDeclaration (tokens: Token list) : Result<Statement * Token list, ParseError> =
+            match tokens with
+            | Identifier name :: Operator "=" :: rest ->
+                match parseExpression rest with
+                | Ok (expr, remaining) ->
+                    match remaining with
+                    | Semicolon :: rest -> Ok (VarDeclaration (name, expr), rest)
+                    | _ -> Ok (VarDeclaration (name, expr), remaining)
+                | Error err -> Error err
+            | _ -> Error (UnexpectedToken (List.head tokens, 0))
         
         and parseBlock (tokens: Token list) : Result<Statement * Token list, ParseError> =
             match parseStatements tokens [] with
