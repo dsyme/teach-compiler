@@ -1,0 +1,10 @@
+// Hello World Program
+// This is the traditional first program in any programming language
+// It demonstrates the basic syntax and structure of a Teach program
+
+function main() {
+    print("Hello, World!");
+}
+
+// Call the main function to execute the program
+main();
