@@ -28,6 +28,8 @@ tools:
         update_issue,
         add_issue_comment,
       ]
+  bash:
+    allowed: ["*"]
 ---
 
 # Agentic Coder 1

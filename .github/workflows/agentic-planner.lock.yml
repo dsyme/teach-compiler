@@ -49,7 +49,7 @@ jobs:
           
           ### Output Report implemented via GitHub Issue
           
-          You will share one "output issue" with all other developers entitled "Team Status". If this issue doesn't exist, create it with content describing what it's for.
+          You will share one "output issue" with all other developers entitled "Team Status DATE" where DATE is the date, UTC time, UK date format. If an open issue with this title doesn't exist, create it with content describing what it's for. Ignore closed issues with this title.
           
           You and other team members will add comments to this issue as you progress. The comments will be used as the "output report" for the workflow.
           
@@ -91,7 +91,7 @@ jobs:
         uses: anthropics/claude-code-base-action@beta
         with:
           prompt_file: /tmp/nlact-prompts/prompt.txt
-          allowed_tools: "mcp__github__add_issue_comment,mcp__github__create_issue,mcp__github__create_issue_comment,mcp__github__create_pull_request,mcp__github__get_file_contents,mcp__github__get_issue,mcp__github__get_issue_comments,mcp__github__get_pull_request,mcp__github__list_files,mcp__github__list_issues,mcp__github__list_pull_requests,mcp__github__search_code,mcp__github__search_issues,mcp__github__update_issue"
+          allowed_tools: "Bash(gh:*),mcp__github__add_issue_comment,mcp__github__create_issue,mcp__github__create_issue_comment,mcp__github__create_pull_request,mcp__github__get_file_contents,mcp__github__get_issue,mcp__github__get_issue_comments,mcp__github__get_pull_request,mcp__github__list_files,mcp__github__list_issues,mcp__github__list_pull_requests,mcp__github__search_code,mcp__github__search_issues,mcp__github__update_issue"
           timeout_minutes: 10
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           mcp_config: /tmp/mcp-config/mcp-servers.json

@@ -30,6 +30,8 @@ tools:
         list_pull_requests,
         get_pull_request,
       ]
+  bash:
+    allowed: [gh:*]
 ---
 
 # Agentic Planner

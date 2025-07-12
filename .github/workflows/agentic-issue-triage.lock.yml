@@ -43,6 +43,7 @@ jobs:
           # Agentic Issue Triage
           
           You're an issue triage assistant for GitHub issues. Your task is to analyze issue #${{ github.event.issue.number }} and perform some initial tasks
+          
           1. Select appropriate labels from the provided list.
           2. Write notes, ideas, nudges, resource links, debugging strategies and/or reproduction steps for the team to consider.
           
@@ -73,6 +74,7 @@ jobs:
           2. Create the output report
           
           3. Next, use the GitHub tools to get the issue details
+          
           - Fetch the list of labels available in this repository. Use 'gh label list' bash command to fetch the labels. This will give you the labels you can use for triaging issues.
           - Retrieve the issue content using the `get_issue`
           - Fetch any comments on the issue using the `get_issue_comments` tool
@@ -81,6 +83,7 @@ jobs:
           - Before each tool use, update the output report
           
           4. Analyze the issue content, considering:
+          
           - The issue title and description
           - The type of issue (bug report, feature request, question, etc.)
           - Technical areas mentioned
@@ -89,6 +92,7 @@ jobs:
           - Components affected
           
           5. Select appropriate labels from the available labels list provided above:
+          
           - Choose labels that accurately reflect the issue's nature
           - Be specific but comprehensive
           - Select priority labels if you can determine urgency (high-priority, med-priority, or low-priority)
@@ -98,6 +102,7 @@ jobs:
           - It's okay to not add any labels if none are clearly applicable
           
           6. Apply the selected labels:
+          
           - Before each tool use, update the output report
           - Use the `update_issue` tool to apply the labels to the issue
           - DO NOT communicate directly with users
