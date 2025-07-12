@@ -16,6 +16,18 @@ tools:
       [get_issue, get_issue_comments, update_issue, search_issues, list_issues]
   bash:
     allowed: [gh label list:*]
+  Task:
+  Glob:
+  Grep:
+  LS:
+  Read:
+  Edit:
+  MultiEdit:
+  Write:
+  NotebookRead:
+  NotebookEdit:
+  WebFetch:
+  WebSearch:
 ---
 
 # Agentic Issue Triage

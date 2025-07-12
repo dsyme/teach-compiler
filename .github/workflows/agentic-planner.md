@@ -32,6 +32,18 @@ tools:
       ]
   bash:
     allowed: [gh:*]
+  Task:
+  Glob:
+  Grep:
+  LS:
+  Read:
+  Edit:
+  MultiEdit:
+  Write:
+  NotebookRead:
+  NotebookEdit:
+  WebFetch:
+  WebSearch:
 ---
 
 # Agentic Planner
