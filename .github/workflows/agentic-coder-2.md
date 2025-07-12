@@ -12,6 +12,7 @@ permissions:
   models: read
   issues: write
   pull-requests: write
+  discussions: write
   actions: read
   checks: read
   statuses: read
