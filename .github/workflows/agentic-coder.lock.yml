@@ -20,18 +20,6 @@ jobs:
           cat > /tmp/mcp-config/mcp-servers.json << 'EOF'
           {
             "mcpServers": {
-              "Edit": {},
-              "Glob": {},
-              "Grep": {},
-              "LS": {},
-              "MultiEdit": {},
-              "NotebookEdit": {},
-              "NotebookRead": {},
-              "Read": {},
-              "Task": {},
-              "WebFetch": {},
-              "WebSearch": {},
-              "Write": {},
               "github": {
                 "command": "docker",
                 "args": [
