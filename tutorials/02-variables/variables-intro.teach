@@ -1,0 +1,26 @@
+// Variables in Teach
+// Variables are used to store data that can be used and changed throughout your program
+
+function main() {
+    // Declaring and initializing variables
+    var name = "Alice";
+    var age = 25;
+    var height = 5.6;
+    var isStudent = true;
+    
+    // Using variables in print statements
+    print("Name: " + name);
+    print("Age: " + age);
+    print("Height: " + height + " feet");
+    print("Is student: " + isStudent);
+    
+    // Changing variable values
+    age = 26;
+    isStudent = false;
+    
+    print("After one year:");
+    print("Age: " + age);
+    print("Is student: " + isStudent);
+}
+
+main();

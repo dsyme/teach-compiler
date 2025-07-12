@@ -1,0 +1,28 @@
+// Math Operations with Variables
+// This example shows how to perform mathematical operations with variables
+
+function main() {
+    var a = 10;
+    var b = 3;
+    
+    print("a = " + a);
+    print("b = " + b);
+    print("");
+    
+    // Basic arithmetic operations
+    var sum = a + b;
+    var difference = a - b;
+    var product = a * b;
+    var quotient = a / b;
+    
+    print("Addition: " + a + " + " + b + " = " + sum);
+    print("Subtraction: " + a + " - " + b + " = " + difference);
+    print("Multiplication: " + a + " * " + b + " = " + product);
+    print("Division: " + a + " / " + b + " = " + quotient);
+    
+    // More complex expressions
+    var result = (a + b) * 2;
+    print("Complex: (" + a + " + " + b + ") * 2 = " + result);
+}
+
+main();
