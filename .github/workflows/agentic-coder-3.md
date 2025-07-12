@@ -33,7 +33,7 @@ tools:
         get_pull_request,
       ]
   bash:
-    allowed: ["*"]
+    allowed: ["git:*", "gh:*"]
   Task:
   Glob:
   Grep:
