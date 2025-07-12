@@ -55,7 +55,7 @@ let ``handle undefined variable`` () =
     let result = interpret program
     
     match result with
-    | Error (UndefinedVariable "undefined") -> ()
+    | Error (UndefinedVariable ("undefined", _)) -> ()
     | _ -> failwith "Expected undefined variable error"
 
 [<Fact>]
@@ -78,3 +78,39 @@ let ``interpret string built-ins`` () =
     let result = interpret program
     
     result |> should equal (Ok None)
+
+[<Fact>]
+let ``handle builtin function with wrong arguments`` () =
+    let program = [Expression (FunctionCall ("print", [NumberLiteral 1.0; NumberLiteral 2.0]))]
+    let result = interpret program
+    
+    match result with
+    | Error (InvalidArguments ("print", _)) -> ()
+    | _ -> failwith "Expected invalid arguments error"
+
+[<Fact>]
+let ``handle sqrt with negative number`` () =
+    let program = [Expression (FunctionCall ("sqrt", [NumberLiteral -1.0]))]
+    let result = interpret program
+    
+    match result with
+    | Error (InvalidArguments ("sqrt", _)) -> ()
+    | _ -> failwith "Expected invalid arguments error for negative sqrt"
+
+[<Fact>]
+let ``handle invalid number conversion`` () =
+    let program = [Expression (FunctionCall ("toNumber", [StringLiteral "not a number"]))]
+    let result = interpret program
+    
+    match result with
+    | Error (InvalidNumberFormat _) -> ()
+    | _ -> failwith "Expected invalid number format error"
+
+[<Fact>]
+let ``handle substring out of bounds`` () =
+    let program = [Expression (FunctionCall ("substring", [StringLiteral "hello"; NumberLiteral 10.0; NumberLiteral 5.0]))]
+    let result = interpret program
+    
+    match result with
+    | Error (IndexOutOfRange _) -> ()
+    | _ -> failwith "Expected index out of range error"
