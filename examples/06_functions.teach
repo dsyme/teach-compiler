@@ -1,0 +1,107 @@
+// Functions: Definition and Calling
+// Learning Objective: Understand how to create and use functions
+// This program demonstrates function definition, parameters, and return values
+
+// Function with no parameters
+function greet() {
+    print("Hello from a function!");
+}
+
+// Function with parameters
+function greetPerson(name) {
+    print("Hello, " + name + "!");
+}
+
+// Function that returns a value
+function add(a, b) {
+    return a + b;
+}
+
+// Function with multiple parameters and return value
+function calculateArea(length, width) {
+    var area = length * width;
+    return area;
+}
+
+// Function that calls other functions
+function demonstrateCalculations() {
+    var result1 = add(5, 3);
+    var result2 = add(10, 20);
+    
+    print("5 + 3 = " + result1);
+    print("10 + 20 = " + result2);
+    
+    var area = calculateArea(5, 4);
+    print("Area of 5x4 rectangle = " + area);
+}
+
+// Function with conditional logic
+function checkEven(number) {
+    if (number % 2 == 0) {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+// Main function that uses all other functions
+function main() {
+    print("=== Function Examples ===");
+    
+    // Call function with no parameters
+    greet();
+    
+    // Call function with parameters
+    greetPerson("Alice");
+    greetPerson("Bob");
+    
+    print("");
+    
+    // Use functions that return values
+    var sum = add(15, 25);
+    print("15 + 25 = " + sum);
+    
+    var rectangleArea = calculateArea(8, 6);
+    print("Area of 8x6 rectangle = " + rectangleArea);
+    
+    print("");
+    
+    // Call function that calls other functions
+    demonstrateCalculations();
+    
+    print("");
+    
+    // Test conditional function
+    var testNumbers = [2, 5, 8, 11];
+    for (var i = 0; i < 4; i = i + 1) {
+        var num = testNumbers[i];
+        var isEven = checkEven(num);
+        print(num + " is even: " + isEven);
+    }
+}
+
+main();
+
+// Expected Output:
+// === Function Examples ===
+// Hello from a function!
+// Hello, Alice!
+// Hello, Bob!
+// 
+// 15 + 25 = 40
+// Area of 8x6 rectangle = 48
+// 
+// 5 + 3 = 8
+// 10 + 20 = 30
+// Area of 5x4 rectangle = 20
+// 
+// 2 is even: true
+// 5 is even: false
+// 8 is even: true
+// 11 is even: false
+
+// Variations to try:
+// - Create a function to calculate circle area
+// - Write a function to find the maximum of two numbers
+// - Create a function that prints a pattern
+// - Write a function to convert temperature units

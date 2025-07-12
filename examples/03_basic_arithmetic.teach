@@ -1,0 +1,57 @@
+// Basic Arithmetic Operations
+// Learning Objective: Understand mathematical operations and expressions
+// This program demonstrates basic arithmetic operations and calculations
+
+function main() {
+    // Simple arithmetic operations
+    var a = 10;
+    var b = 3;
+    
+    print("a = " + a);
+    print("b = " + b);
+    print("");
+    
+    // Addition
+    var sum = a + b;
+    print("Addition: " + a + " + " + b + " = " + sum);
+    
+    // Subtraction
+    var difference = a - b;
+    print("Subtraction: " + a + " - " + b + " = " + difference);
+    
+    // Multiplication
+    var product = a * b;
+    print("Multiplication: " + a + " * " + b + " = " + product);
+    
+    // Division
+    var quotient = a / b;
+    print("Division: " + a + " / " + b + " = " + quotient);
+    
+    // More complex calculations
+    var result = (a + b) * 2;
+    print("Complex: (" + a + " + " + b + ") * 2 = " + result);
+    
+    // Calculator example
+    var x = 15;
+    var y = 4;
+    var calculator_result = (x + y) * 2 - 5;
+    print("Calculator: (" + x + " + " + y + ") * 2 - 5 = " + calculator_result);
+}
+
+main();
+
+// Expected Output:
+// a = 10
+// b = 3
+// 
+// Addition: 10 + 3 = 13
+// Subtraction: 10 - 3 = 7
+// Multiplication: 10 * 3 = 30
+// Division: 10 / 3 = 3.333...
+// Complex: (10 + 3) * 2 = 26
+// Calculator: (15 + 4) * 2 - 5 = 33
+
+// Variations to try:
+// - Try different numbers
+// - Add more complex expressions
+// - Calculate area of shapes (rectangle, circle)

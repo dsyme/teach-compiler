@@ -1,0 +1,115 @@
+// Input/Output: Interactive Programs
+// Learning Objective: Understand how to interact with users through input and output
+// This program demonstrates reading user input and producing output
+
+function main() {
+    print("=== Interactive Program Examples ===");
+    
+    // Basic input and output
+    print("Welcome to the Interactive Calculator!");
+    print("Please enter your name:");
+    var name = input();
+    print("Hello, " + name + "!");
+    
+    print("");
+    
+    // Number input and calculation
+    print("Let's do some math!");
+    print("Enter the first number:");
+    var num1 = input();
+    print("Enter the second number:");
+    var num2 = input();
+    
+    // Convert strings to numbers (assuming the language supports this)
+    var firstNumber = toNumber(num1);
+    var secondNumber = toNumber(num2);
+    
+    var sum = firstNumber + secondNumber;
+    var product = firstNumber * secondNumber;
+    
+    print("Results:");
+    print(num1 + " + " + num2 + " = " + sum);
+    print(num1 + " * " + num2 + " = " + product);
+    
+    print("");
+    
+    // Age calculator
+    print("=== Age Calculator ===");
+    print("What year were you born?");
+    var birthYear = input();
+    var birthYearNumber = toNumber(birthYear);
+    var currentYear = 2024;
+    var age = currentYear - birthYearNumber;
+    
+    print("You are approximately " + age + " years old!");
+    
+    print("");
+    
+    // Simple quiz
+    print("=== Quick Quiz ===");
+    print("What is 7 + 5?");
+    var answer = input();
+    var answerNumber = toNumber(answer);
+    
+    if (answerNumber == 12) {
+        print("Correct! Great job!");
+    } else {
+        print("Sorry, the correct answer is 12.");
+        print("You answered: " + answer);
+    }
+    
+    print("");
+    
+    // Temperature converter
+    print("=== Temperature Converter ===");
+    print("Enter temperature in Celsius:");
+    var celsius = input();
+    var celsiusNumber = toNumber(celsius);
+    var fahrenheit = (celsiusNumber * 9/5) + 32;
+    
+    print(celsius + "°C = " + fahrenheit + "°F");
+    
+    print("");
+    print("Thank you for using the interactive programs, " + name + "!");
+}
+
+main();
+
+// Expected Output (interactive):
+// === Interactive Program Examples ===
+// Welcome to the Interactive Calculator!
+// Please enter your name:
+// [User enters: Alice]
+// Hello, Alice!
+// 
+// Let's do some math!
+// Enter the first number:
+// [User enters: 8]
+// Enter the second number:
+// [User enters: 3]
+// Results:
+// 8 + 3 = 11
+// 8 * 3 = 24
+// 
+// === Age Calculator ===
+// What year were you born?
+// [User enters: 1990]
+// You are approximately 34 years old!
+// 
+// === Quick Quiz ===
+// What is 7 + 5?
+// [User enters: 12]
+// Correct! Great job!
+// 
+// === Temperature Converter ===
+// Enter temperature in Celsius:
+// [User enters: 25]
+// 25°C = 77°F
+// 
+// Thank you for using the interactive programs, Alice!
+
+// Variations to try:
+// - Create a guessing game
+// - Build a simple menu system
+// - Make a unit converter (distance, weight, etc.)
+// - Create a personal information collector

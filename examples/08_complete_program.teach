@@ -1,0 +1,179 @@
+// Complete Program: Simple Student Grade Manager
+// Learning Objective: Combine all concepts into a complete, useful program
+// This program demonstrates variables, functions, loops, conditionals, and I/O
+
+// Function to calculate letter grade from numeric score
+function getLetterGrade(score) {
+    if (score >= 90) {
+        return "A";
+    } else if (score >= 80) {
+        return "B";
+    } else if (score >= 70) {
+        return "C";
+    } else if (score >= 60) {
+        return "D";
+    } else {
+        return "F";
+    }
+}
+
+// Function to calculate average of scores
+function calculateAverage(scores, count) {
+    var total = 0;
+    for (var i = 0; i < count; i = i + 1) {
+        total = total + scores[i];
+    }
+    return total / count;
+}
+
+// Function to find the highest score
+function findHighestScore(scores, count) {
+    var highest = scores[0];
+    for (var i = 1; i < count; i = i + 1) {
+        if (scores[i] > highest) {
+            highest = scores[i];
+        }
+    }
+    return highest;
+}
+
+// Function to display student report
+function displayReport(studentName, scores, count) {
+    print("=== Student Report ===");
+    print("Student: " + studentName);
+    print("");
+    
+    print("Individual Scores:");
+    for (var i = 0; i < count; i = i + 1) {
+        var grade = getLetterGrade(scores[i]);
+        print("Test " + (i + 1) + ": " + scores[i] + " (" + grade + ")");
+    }
+    
+    print("");
+    
+    var average = calculateAverage(scores, count);
+    var finalGrade = getLetterGrade(average);
+    var highest = findHighestScore(scores, count);
+    
+    print("Summary:");
+    print("Average Score: " + average);
+    print("Final Grade: " + finalGrade);
+    print("Highest Score: " + highest);
+    
+    print("");
+    
+    // Provide feedback based on performance
+    if (average >= 90) {
+        print("Excellent work! Keep it up!");
+    } else if (average >= 80) {
+        print("Good job! You're doing well.");
+    } else if (average >= 70) {
+        print("You're passing, but there's room for improvement.");
+    } else {
+        print("You may want to study more for better results.");
+    }
+}
+
+// Main program
+function main() {
+    print("=== Simple Student Grade Manager ===");
+    print("This program calculates and displays student grades.");
+    print("");
+    
+    // Get student information
+    print("Enter student name:");
+    var studentName = input();
+    
+    print("How many test scores to enter?");
+    var countInput = input();
+    var numTests = toNumber(countInput);
+    
+    // Validate input
+    if (numTests <= 0 || numTests > 10) {
+        print("Please enter a number between 1 and 10.");
+        return;
+    }
+    
+    // Array to store scores (assuming array support)
+    var scores = [];
+    
+    // Get test scores
+    print("");
+    print("Enter " + numTests + " test scores:");
+    for (var i = 0; i < numTests; i = i + 1) {
+        print("Test " + (i + 1) + " score:");
+        var scoreInput = input();
+        var score = toNumber(scoreInput);
+        
+        // Validate score range
+        if (score < 0 || score > 100) {
+            print("Please enter a score between 0 and 100.");
+            i = i - 1; // Retry this input
+            continue;
+        }
+        
+        scores[i] = score;
+    }
+    
+    print("");
+    
+    // Display the complete report
+    displayReport(studentName, scores, numTests);
+    
+    print("");
+    print("Thank you for using the Student Grade Manager!");
+}
+
+main();
+
+// Expected Output (interactive example):
+// === Simple Student Grade Manager ===
+// This program calculates and displays student grades.
+// 
+// Enter student name:
+// [User enters: John Smith]
+// How many test scores to enter?
+// [User enters: 3]
+// 
+// Enter 3 test scores:
+// Test 1 score:
+// [User enters: 85]
+// Test 2 score:
+// [User enters: 92]
+// Test 3 score:
+// [User enters: 88]
+// 
+// === Student Report ===
+// Student: John Smith
+// 
+// Individual Scores:
+// Test 1: 85 (B)
+// Test 2: 92 (A)
+// Test 3: 88 (B)
+// 
+// Summary:
+// Average Score: 88.33
+// Final Grade: B
+// Highest Score: 92
+// 
+// Good job! You're doing well.
+// 
+// Thank you for using the Student Grade Manager!
+
+// Educational Value:
+// This program demonstrates:
+// - Function organization and modularity
+// - Input validation
+// - Array usage
+// - Mathematical calculations
+// - Conditional logic
+// - Loop structures
+// - String formatting and output
+// - Real-world application of programming concepts
+
+// Variations to try:
+// - Add grade weighting (midterm, final, homework)
+// - Include student ID numbers
+// - Add more detailed statistics (median, standard deviation)
+// - Save/load student data from files
+// - Create a class gradebook with multiple students

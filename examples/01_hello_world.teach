@@ -1,0 +1,18 @@
+// Hello World Program
+// Learning Objective: Understand basic program structure and output
+// This program demonstrates the simplest possible program that produces output
+
+function main() {
+    print("Hello, World!");
+}
+
+// Call the main function to execute the program
+main();
+
+// Expected Output:
+// Hello, World!
+
+// Variations to try:
+// - Change the message to your name
+// - Add multiple print statements
+// - Try printing numbers: print(42);
