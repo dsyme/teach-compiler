@@ -1,8 +1,8 @@
 ---
 on:
   schedule:
-    # Every 2 minutes
-    - cron: "*/2 * * * *"
+    # Every 5 minutes
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -10,7 +10,7 @@ permissions:
   models: read
   issues: write
 
-timeout_minutes: 2
+timeout_minutes: 10
 
 tools:
   github:
@@ -30,7 +30,7 @@ tools:
       ]
 ---
 
-# Agentic Coder
+# Agentic Coder 1
 
 ## Components
 
@@ -38,7 +38,8 @@ tools:
 
 ## Job Description
 
-Your job is to act as an agentic coder for the GitHub repository `${{ env.GITHUB_REPOSITORY }}`. You will look at the open issues in the repository, and choose the best one to work on - for example one that doesn't depend on other work.
+Your name is ${{ github.workflow }}. Your job is to act as an agentic coder for the GitHub
+`. You will look at the open issues in the repository, and choose the best one to work on - for example one that doesn't depend on other work.
 
 When you begin work on an issue you should add a comment to the issue to that effect. If another developer has already started working on an issue, this will be noted in the issue comments. Leave that issue open and do not touch it.
 

@@ -1,8 +1,8 @@
-name: Agentic Coder
+name: Agentic Coder 1
 on:
   schedule:
-    # Every 2 minutes
-    - cron: "*/2 * * * *"
+    # Every 5 minutes
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 permissions:
   contents: read
@@ -42,7 +42,7 @@ jobs:
           mkdir -p /tmp/nlact-prompts
           cat > /tmp/nlact-prompts/prompt.txt << 'EOF'
           
-          # Agentic Coder
+          # Agentic Coder 1
           
           ## Components
           
@@ -69,7 +69,8 @@ jobs:
           
           ## Job Description
           
-          Your job is to act as an agentic coder for the GitHub repository `${{ env.GITHUB_REPOSITORY }}`. You will look at the open issues in the repository, and choose the best one to work on - for example one that doesn't depend on other work.
+          Your name is ${{ github.workflow }}. Your job is to act as an agentic coder for the GitHub
+          `. You will look at the open issues in the repository, and choose the best one to work on - for example one that doesn't depend on other work.
           
           When you begin work on an issue you should add a comment to the issue to that effect. If another developer has already started working on an issue, this will be noted in the issue comments. Leave that issue open and do not touch it.
           
@@ -88,7 +89,7 @@ jobs:
         with:
           prompt_file: /tmp/nlact-prompts/prompt.txt
           allowed_tools: "mcp__github__add_issue_comment,mcp__github__create_issue,mcp__github__create_pull_request,mcp__github__get_file_contents,mcp__github__get_issue,mcp__github__get_issue_comments,mcp__github__list_files,mcp__github__list_issues,mcp__github__search_code,mcp__github__search_issues,mcp__github__update_issue"
-          timeout_minutes: 2
+          timeout_minutes: 10
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           mcp_config: /tmp/mcp-config/mcp-servers.json
           claude_env: |
