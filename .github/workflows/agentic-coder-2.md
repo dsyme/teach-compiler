@@ -22,4 +22,4 @@ permissions:
 
 ## Job Description
 
-@include ../shared/coder.md
+@include @lib/coder.md
