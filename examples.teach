@@ -1,0 +1,60 @@
+// Example programs for the Teach programming language
+
+// Function with parameters and return value
+function add(a, b) {
+    return a + b;
+}
+
+// Function demonstrating variables and arithmetic
+function calculate() {
+    x = 10;
+    y = 5;
+    sum = add(x, y);
+    product = x * y;
+    
+    print("x =", x);
+    print("y =", y);
+    print("sum =", sum);
+    print("product =", product);
+    
+    return sum;
+}
+
+// Function demonstrating control flow
+function demo_control() {
+    print("Testing control structures:");
+    
+    // If statement
+    score = 85;
+    if (score >= 90) {
+        print("Grade: A");
+    } else if (score >= 80) {
+        print("Grade: B");
+    } else {
+        print("Grade: C or below");
+    }
+    
+    // While loop
+    print("Counting from 1 to 5:");
+    i = 1;
+    while (i <= 5) {
+        print("Count:", i);
+        i = i + 1;
+    }
+}
+
+// Main program
+function main() {
+    print("Welcome to the Teach Programming Language!");
+    print("========================================");
+    
+    result = calculate();
+    print("Calculate function returned:", result);
+    
+    demo_control();
+    
+    print("Program completed successfully!");
+}
+
+// Run the main function
+main();

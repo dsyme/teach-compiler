@@ -1,0 +1,5 @@
+// This is a simple program that prints "Hello, World!" to the console
+function main() {
+    print("Hello, World!");
+}
+main(); // Call the main function to execute the program
