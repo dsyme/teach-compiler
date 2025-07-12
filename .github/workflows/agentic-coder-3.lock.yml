@@ -75,7 +75,7 @@ jobs:
           
           Your name is ${{ github.workflow }}. Your job is to act as an agentic coder for the GitHub repository `${{ env.GITHUB_REPOSITORY }}`. You will look at the open issues in the repository, and choose the best one to work on - for example one that doesn't depend on other work.
           
-          When you begin work on an issue you should add a comment to the issue to that effect with exactly "CLAIMED BY ${{ github.workflow }}". If another developer has already started working on an issue, this will be noted in the issue comments, in which case leave that issue open and do not touch it.
+          When you begin work on an issue you should add a comment to the issue with exactly "STATUS: CLAIMED BY ${{ github.workflow }} FOR 10 MINUTES". If another developer has already started working on an issue, this will be noted in the issue comments, in which case leave that issue open and do not touch it.
           
           If you can't find any suitable issues to work on, just exit.
           
@@ -83,7 +83,7 @@ jobs:
           
           > NOTE: If changes need to be made to .github/workflows, you won't be able to do that directly. Instead, put the new versions of the files under .github/workflows-new (leave the old ones unchanged) and mention this very clearly in your pull request.
           
-          When you are done with your work always delete the "CLAIMED BY ${{ github.workflow }}" comment you added earlier, even if you didn't make any changes to the code or hit an error of some kind.
+          If you succeed with your work, add a new comment to the issue with exactly "STATUS: SUCCESS BY ${{ github.workflow }}". If you don't succeed in solving the issue, or hit an error, add a new comment with exactly "STATUS: CLAIM RELEASED BY ${{ github.workflow }}".
           
           Include a link like this at the end of each new issue created or issue comment made:
           
@@ -96,7 +96,7 @@ jobs:
         with:
           prompt_file: /tmp/nlact-prompts/prompt.txt
           allowed_tools: "Bash(:*),Edit,Glob,Grep,LS,MultiEdit,NotebookEdit,NotebookRead,Read,Task,WebFetch,WebSearch,Write,mcp__github__add_issue_comment,mcp__github__create_branch,mcp__github__create_issue,mcp__github__create_or_update_file,mcp__github__create_pull_request,mcp__github__delete_file,mcp__github__get_commit,mcp__github__get_file_contents,mcp__github__get_issue,mcp__github__get_issue_comments,mcp__github__get_pull_request,mcp__github__get_pull_request_diff,mcp__github__get_pull_request_files,mcp__github__get_pull_request_status,mcp__github__list_branches,mcp__github__list_commits,mcp__github__list_files,mcp__github__list_issues,mcp__github__list_pull_requests,mcp__github__push_files,mcp__github__search_code,mcp__github__search_issues,mcp__github__update_issue"
-          timeout_minutes: 10
+          timeout_minutes: 15
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           mcp_config: /tmp/mcp-config/mcp-servers.json
           claude_env: |
