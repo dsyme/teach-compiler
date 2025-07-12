@@ -1,0 +1,78 @@
+// Error Handling Demo Program
+// This program demonstrates various errors and how the enhanced error handling helps beginners
+
+// Example 1: Division by zero error
+function divideByZero() {
+    x = 10;
+    y = 0;
+    result = x / y;  // This will cause a division by zero error
+    print("Result: ");
+    print(result);
+}
+
+// Example 2: Undefined variable error
+function undefinedVariable() {
+    print("The value of z is: ");
+    print(z);  // z is not defined - this will cause an error
+}
+
+// Example 3: Type error
+function typeError() {
+    text = "Hello";
+    number = 42;
+    result = text * number;  // Cannot multiply text by number
+    print(result);
+}
+
+// Example 4: Undefined function error
+function undefinedFunction() {
+    result = calculateSomething(5, 10);  // This function doesn't exist
+    print(result);
+}
+
+// Example 5: Good code that works
+function goodCode() {
+    print("=== Good Code Example ===");
+    x = 10;
+    y = 5;
+    
+    // Check before dividing
+    if (y != 0) {
+        result = x / y;
+        print("Division result: ");
+        print(result);
+    } else {
+        print("Cannot divide by zero!");
+    }
+    
+    // Use defined variables
+    message = "Hello, World!";
+    print(message);
+}
+
+// Main function
+function main() {
+    print("=== Error Handling Demo ===");
+    print("This program shows different types of errors");
+    print("Run with --explain to see detailed error explanations");
+    print("");
+    
+    // Uncomment one of these to see different error types:
+    // divideByZero();
+    // undefinedVariable();
+    // typeError();
+    // undefinedFunction();
+    
+    // This one should work fine:
+    goodCode();
+    
+    print("");
+    print("=== Tips for Error-Free Code ===");
+    print("1. Always check if variables are defined before using them");
+    print("2. Check for division by zero before dividing");
+    print("3. Make sure function names are spelled correctly");
+    print("4. Use compatible types in operations");
+    print("5. Close all quotes, parentheses, and braces");
+}
+
+main();
