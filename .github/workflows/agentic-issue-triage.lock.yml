@@ -6,8 +6,9 @@ permissions:
   contents: read
   models: read
   issues: write
-group: "nlact-.github/workflows/agentic-issue-triage"
-cancel-in-progress: true
+concurrency:
+  group: "nlact-.github/workflows/agentic-issue-triage"
+  cancel-in-progress: true
 jobs:
   main:
     runs-on: ubuntu-latest
