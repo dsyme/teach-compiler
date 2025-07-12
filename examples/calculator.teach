@@ -1,0 +1,39 @@
+// A simple calculator program in Teach
+function add(a, b) {
+    return a + b;
+}
+
+function subtract(a, b) {
+    return a - b;
+}
+
+function multiply(a, b) {
+    return a * b;
+}
+
+function divide(a, b) {
+    if (b == 0) {
+        print("Error: Division by zero!");
+        return 0;
+    }
+    return a / b;
+}
+
+function main() {
+    x = 10;
+    y = 5;
+    
+    print("x + y = ");
+    print(add(x, y));
+    
+    print("x - y = ");
+    print(subtract(x, y));
+    
+    print("x * y = ");
+    print(multiply(x, y));
+    
+    print("x / y = ");
+    print(divide(x, y));
+}
+
+main();
