@@ -1,0 +1,27 @@
+// Test program to verify specification alignment
+function greet(name) {
+    return "Hello, " + name + "!";
+}
+
+function main() {
+    x = 10;
+    y = 5;
+    
+    // Test arithmetic
+    sum = x + y;
+    print("Sum: ");
+    print(sum);
+    
+    // Test function call
+    message = greet("Teach");
+    print(message);
+    
+    // Test conditional
+    if (x > y) {
+        print("x is greater than y");
+    } else {
+        print("x is not greater than y");
+    }
+}
+
+main();
