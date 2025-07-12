@@ -10,6 +10,7 @@
     <Compile Include="tests/LexerTests.fs" />
     <Compile Include="tests/ParserTests.fs" />
     <Compile Include="tests/InterpreterTests.fs" />
+    <Compile Include="tests/ExampleTests.fs" />
     <Compile Include="tests/Program.fs" />
   </ItemGroup>
 
