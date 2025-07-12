@@ -75,6 +75,60 @@ This directory contains a comprehensive test suite for the Teach programming lan
 - **Scoping Issues**: Variable and function scoping correctness
 - **Type Handling**: Proper type conversions and error detection
 
+### Example Tests
+- **ExampleTests.fs**: Automated testing and validation of example programs
+
+## Example Testing
+
+The `ExampleTests.fs` file provides comprehensive automated testing of all example programs in the `examples/` directory. This ensures that:
+
+1. **Compilation Testing**: All `.teach` files parse successfully
+2. **Execution Testing**: All examples run without runtime errors
+3. **Output Validation**: Examples with expected output are verified
+4. **Feature Coverage**: Examples demonstrate all implemented features
+5. **Educational Progression**: Examples build on each other logically
+
+### Expected Output Files
+
+The `expected-outputs/` directory contains expected output files for examples that produce specific output:
+
+- `hello.teach.expected` - Expected output for hello.teach
+- `01-hello-world.teach.expected` - Expected output for 01-hello-world.teach
+- `calculator.teach.expected` - Expected output for calculator.teach
+- `02-variables.teach.expected` - Expected output for 02-variables.teach
+- `03-arithmetic.teach.expected` - Expected output for 03-arithmetic.teach
+
+### Test Types
+
+#### Compilation Tests
+- Verify all examples parse without syntax errors
+- Check that examples use valid language constructs
+
+#### Execution Tests
+- Run all examples and verify they complete without runtime errors
+- Validate that examples produce expected output when applicable
+
+#### Feature Coverage Tests
+- Ensure examples demonstrate all major language features:
+  - Functions
+  - Variables
+  - Conditionals
+  - Arithmetic operations
+  - Print statements
+
+#### Educational Quality Tests
+- Verify examples follow a logical learning progression
+- Check that examples are well-commented and educational
+- Ensure basic examples are simpler than advanced ones
+
+#### Performance Tests
+- Validate that examples execute within reasonable time limits
+- Ensure examples are suitable for educational use
+
+#### Regression Tests
+- Prevent breaking changes to example programs
+- Maintain stability across language updates
+
 ## Running Tests
 
 ### Prerequisites
