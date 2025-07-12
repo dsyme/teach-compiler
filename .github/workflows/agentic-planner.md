@@ -29,6 +29,7 @@ tools:
         create_issue_comment,
         list_pull_requests,
         get_pull_request,
+        create_or_update_file,
       ]
   bash:
     allowed: [gh:*]

@@ -27,6 +27,7 @@ tools:
         create_pull_request,
         update_issue,
         add_issue_comment,
+        create_or_update_file,
       ]
   bash:
     allowed: ["*"]
