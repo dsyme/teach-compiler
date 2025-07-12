@@ -1,0 +1,8 @@
+// Your first program in Teach!
+// This program prints "Hello, World!" to the screen
+
+function main() {
+    print("Hello, World!");
+}
+
+main();
