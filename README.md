@@ -21,6 +21,9 @@ main(); // Call the main function to execute the program
 
 ## TOOD
 
+- [ ] Write the language vision
+- [ ] Write the language teaching goals
+- [ ] Write the language specification
 - [ ] Add more examples
 - [ ] Implement error handling
 - [ ] Create a comprehensive tutorial
