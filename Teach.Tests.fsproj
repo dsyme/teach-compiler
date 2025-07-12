@@ -8,8 +8,15 @@
 
   <ItemGroup>
     <Compile Include="tests/LexerTests.fs" />
+    <Compile Include="tests/ComprehensiveLexerTests.fs" />
     <Compile Include="tests/ParserTests.fs" />
+    <Compile Include="tests/ComprehensiveParserTests.fs" />
     <Compile Include="tests/InterpreterTests.fs" />
+    <Compile Include="tests/ComprehensiveInterpreterTests.fs" />
+    <Compile Include="tests/IntegrationTests.fs" />
+    <Compile Include="tests/CLITests.fs" />
+    <Compile Include="tests/PerformanceTests.fs" />
+    <Compile Include="tests/RegressionTests.fs" />
     <Compile Include="tests/Program.fs" />
   </ItemGroup>
 
