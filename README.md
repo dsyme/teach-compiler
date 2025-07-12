@@ -9,6 +9,39 @@ The concepts in Teach are
 - **Control Structures**: Includes loops and conditionals to control the flow of the program.
 - **Input/Output**: Mechanisms to interact with users.
 
+## Implementation Status
+
+✅ **Core Language**: Fully implemented with F#
+✅ **Lexer**: Complete tokenization with comprehensive token support
+✅ **Parser**: Complete AST generation with expression precedence
+✅ **Interpreter**: Working execution engine with proper scoping
+✅ **CLI**: Command-line interface with REPL and file execution
+✅ **Tests**: Comprehensive test suite covering all components
+✅ **Examples**: Working example programs demonstrating language features
+
+## Quick Start
+
+### Prerequisites
+- [.NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) or later
+
+### Building
+```bash
+dotnet build Teach.sln
+```
+
+### Running Example Programs
+```bash
+dotnet run --project Teach.fsproj -- examples/hello.teach
+dotnet run --project Teach.fsproj -- examples/calculator.teach
+```
+
+### Interactive REPL
+```bash
+dotnet run --project Teach.fsproj -- --interactive
+```
+
+For complete build and usage instructions, see [BUILD.md](BUILD.md).
+
 ## Example Code
 
 ```teach
@@ -19,10 +52,49 @@ function main() {
 main(); // Call the main function to execute the program
 ```
 
-## TODO
+*This example works with the current implementation! Try it by running:*
+```bash
+dotnet run --project Teach.fsproj -- examples/hello.teach
+```
 
-- [ ] Write the language vision, teaching goals, specification etc.
-- [ ] Use the F# language to implement the Teach language
+## Language Features
+
+- **Variables**: Dynamic typing with assignment (`x = 10`)
+- **Functions**: Function definitions with parameters and return values
+- **Control Structures**: 
+  - If/else statements with boolean conditions
+  - While loops for iteration
+  - Block scoping with `{}`
+- **Data Types**: Numbers, strings, booleans
+- **Operators**: Arithmetic (`+`, `-`, `*`, `/`), comparison (`==`, `!=`, `<`, `>`, `<=`, `>=`), logical (`&&`, `||`, `!`)
+- **Built-in Functions**: `print()` for output, `input()` for user input
+- **Comments**: Single-line comments with `//`
+
+## Project Structure
+
+- [`src/`](src/) - Source code
+  - [`Lexer.fs`](src/Lexer.fs) - Tokenizer implementation
+  - [`Parser.fs`](src/Parser.fs) - Parser and AST definitions
+  - [`Interpreter.fs`](src/Interpreter.fs) - Interpreter implementation
+  - [`CLI.fs`](src/CLI.fs) - Command-line interface
+  - [`Program.fs`](src/Program.fs) - Main entry point
+- [`tests/`](tests/) - Test suite
+- [`examples/`](examples/) - Example Teach programs
+- [`BUILD.md`](BUILD.md) - Build and development instructions
+
+## Development Status
+
+**Current State**: The Teach language is fully implemented and functional!
+
+**Remaining Work**: See [open issues](https://github.com/githubnext/dsyme-swarm2/issues) for planned enhancements:
+- Additional language features (for-loops, enhanced built-ins)
+- Better error handling and debugging tools
+- Educational examples and tutorials
+- Documentation and packaging
+
+## Contributing
+
+Contributions are welcome! Please see the [open issues](https://github.com/githubnext/dsyme-swarm2/issues) for areas where help is needed.
 
 ## Natural Language Actions
 
