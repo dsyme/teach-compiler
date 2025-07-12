@@ -1,0 +1,55 @@
+// Simple Calculator
+// This example demonstrates functions by creating a simple calculator
+
+function add(a, b) {
+    return a + b;
+}
+
+function subtract(a, b) {
+    return a - b;
+}
+
+function multiply(a, b) {
+    return a * b;
+}
+
+function divide(a, b) {
+    if (b == 0) {
+        print("Error: Cannot divide by zero!");
+        return 0;
+    }
+    return a / b;
+}
+
+function displayResult(operation, a, b, result) {
+    print(a + " " + operation + " " + b + " = " + result);
+}
+
+function main() {
+    var x = 12;
+    var y = 4;
+    
+    print("Simple Calculator");
+    print("================");
+    print("Working with numbers: " + x + " and " + y);
+    print("");
+    
+    // Perform calculations
+    var sum = add(x, y);
+    var difference = subtract(x, y);
+    var product = multiply(x, y);
+    var quotient = divide(x, y);
+    
+    // Display results
+    displayResult("+", x, y, sum);
+    displayResult("-", x, y, difference);
+    displayResult("*", x, y, product);
+    displayResult("/", x, y, quotient);
+    
+    // Test division by zero
+    print("");
+    print("Testing division by zero:");
+    var zero_result = divide(x, 0);
+}
+
+main();
