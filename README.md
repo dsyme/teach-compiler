@@ -1,5 +1,10 @@
 # Teach - a simple programming language for teaching
 
+[![CI](https://github.com/githubnext/dsyme-swarm2/actions/workflows/ci.yml/badge.svg)](https://github.com/githubnext/dsyme-swarm2/actions/workflows/ci.yml)
+[![Quality](https://github.com/githubnext/dsyme-swarm2/actions/workflows/quality.yml/badge.svg)](https://github.com/githubnext/dsyme-swarm2/actions/workflows/quality.yml)
+[![Release](https://github.com/githubnext/dsyme-swarm2/actions/workflows/release.yml/badge.svg)](https://github.com/githubnext/dsyme-swarm2/actions/workflows/release.yml)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Teach is a simple programming language designed for educational purposes. It aims to introduce programming concepts in an easy-to-understand manner, making it suitable for beginners.
 
 The concepts in Teach are
@@ -21,6 +26,7 @@ The concepts in Teach are
 ✅ **Example Testing**: Automated testing and validation of all example programs
 ✅ **Control Structures**: If/else, while loops, and for loops
 ✅ **Enhanced Built-ins**: Mathematical, string, and type conversion functions
+✅ **CI/CD Pipeline**: Automated testing, building, and release management
 
 ## Quick Start
 
@@ -101,6 +107,34 @@ dotnet run --project Teach.fsproj -- examples/hello.teach
 - [`tests/`](tests/) - Test suite with automated example testing
 - [`examples/`](examples/) - Example Teach programs (automatically tested)
 - [`BUILD.md`](BUILD.md) - Build and development instructions
+
+## CI/CD Pipeline
+
+The project uses GitHub Actions for continuous integration and deployment:
+
+### 🔄 **Continuous Integration**
+- **Multi-platform testing**: Runs on Ubuntu, Windows, and macOS
+- **Automated testing**: Runs full test suite on every commit
+- **Example validation**: Ensures all example programs work correctly
+- **Coverage reporting**: Tracks test coverage and uploads to Codecov
+
+### 📦 **Release Management**
+- **Automated releases**: Creates releases when version tags are pushed
+- **Cross-platform binaries**: Builds for Windows, Linux, and macOS (x64 and ARM64)
+- **Self-contained executables**: No .NET runtime required for end users
+- **Checksums**: Generates SHA256 checksums for all release artifacts
+
+### 🔍 **Quality Assurance**
+- **Code formatting**: Ensures consistent code style
+- **Security scanning**: Checks for vulnerabilities in dependencies
+- **Coverage thresholds**: Maintains minimum test coverage requirements
+- **Dependency updates**: Automated dependency management with Dependabot
+
+### 🚀 **Getting Started with CI/CD**
+1. Fork the repository
+2. Make your changes
+3. Create a pull request - CI will automatically run tests
+4. After merge, create a version tag (e.g., `v1.0.0`) to trigger a release
 
 ## Development Status
 
