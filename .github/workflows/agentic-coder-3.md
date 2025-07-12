@@ -12,6 +12,9 @@ permissions:
   models: read
   issues: write
   pull-requests: write
+  actions: read
+  checks: read
+  statuses: read
 ---
 
 # Agentic Coder 3 (Zeke)

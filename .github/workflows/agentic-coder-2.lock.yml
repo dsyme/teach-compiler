@@ -9,6 +9,9 @@ permissions:
   models: read
   issues: write
   pull-requests: write
+  actions: read
+  checks: read
+  statuses: read
 concurrency:
   group: "nlact-.github/workflows/agentic-coder-2"
 jobs:
