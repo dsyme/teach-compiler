@@ -1,0 +1,51 @@
+module Teach.Tests.ParserTests
+
+open Xunit
+open FsUnit.Xunit
+open Teach.Lexer
+open Teach.Parser
+
+[<Fact>]
+let ``parse simple assignment`` () =
+    let tokens = [Identifier "x"; Operator "="; Number 5.0; EOF]
+    let result = parse tokens
+    
+    match result with
+    | Ok [Assignment ("x", NumberLiteral 5.0)] -> ()
+    | _ -> failwith "Expected assignment statement"
+
+[<Fact>]
+let ``parse function call`` () =
+    let tokens = [Identifier "print"; LeftParen; String "Hello"; RightParen; EOF]
+    let result = parse tokens
+    
+    match result with
+    | Ok [Expression (FunctionCall ("print", [StringLiteral "Hello"]))] -> ()
+    | _ -> failwith "Expected function call expression"
+
+[<Fact>]
+let ``parse binary expression`` () =
+    let tokens = [Number 5.0; Operator "+"; Number 3.0; EOF]
+    let result = parse tokens
+    
+    match result with
+    | Ok [Expression (BinaryOp (NumberLiteral 5.0, "+", NumberLiteral 3.0))] -> ()
+    | _ -> failwith "Expected binary operation"
+
+[<Fact>]
+let ``parse if statement`` () =
+    let tokens = [Keyword "if"; LeftParen; Keyword "true"; RightParen; Identifier "x"; Operator "="; Number 1.0; EOF]
+    let result = parse tokens
+    
+    match result with
+    | Ok [IfStatement (BooleanLiteral true, [Assignment ("x", NumberLiteral 1.0)], None)] -> ()
+    | _ -> failwith "Expected if statement"
+
+[<Fact>]
+let ``parse function definition`` () =
+    let tokens = [Keyword "function"; Identifier "test"; LeftParen; RightParen; LeftBrace; Keyword "return"; Number 42.0; RightBrace; EOF]
+    let result = parse tokens
+    
+    match result with
+    | Ok [FunctionDef ("test", [], [ReturnStatement (Some (NumberLiteral 42.0))])] -> ()
+    | _ -> failwith "Expected function definition"
