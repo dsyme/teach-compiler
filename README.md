@@ -19,7 +19,7 @@ function main() {
 main(); // Call the main function to execute the program
 ```
 
-## TOOD
+## TODO
 
 - [ ] Write the language vision
 - [ ] Write the language teaching goals
