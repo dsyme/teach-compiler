@@ -27,8 +27,9 @@ main(); // Call the main function to execute the program
 ## Natural Language Actions
 
 ```
-gh repo fork https://github.com/githubnext/continuous-ai-swarm --fork-name dsyme-swarm1 --org githubnext --clone
-cd dsyme-swarm-1
+FORK=<enter a unique name>
+gh repo fork https://github.com/githubnext/continuous-ai-swarm --fork-name $FORK --org githubnext --clone
+cd $FORK
 ../gh-nlact/gh-nlact compile && git add .github/ && git commit -a -m "update files" && git push origin main
 ```
 

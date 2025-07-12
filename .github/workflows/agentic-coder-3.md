@@ -14,7 +14,7 @@ permissions:
   pull-requests: write
 ---
 
-# Agentic Coder 1 (Zeke)
+# Agentic Coder 3 (Zeke)
 
 ## Components
 

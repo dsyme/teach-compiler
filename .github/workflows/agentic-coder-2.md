@@ -14,7 +14,7 @@ permissions:
   pull-requests: write
 ---
 
-# Agentic Coder 1 (Mindy)
+# Agentic Coder 2 (Mindy)
 
 ## Components
 
