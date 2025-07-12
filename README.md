@@ -44,5 +44,5 @@ gh nlact compile
 Or with parallel checkout of `gh-nlact`:
 
 ```bash
-../gh-nlact/gh-nlact compile && git commit -a -m "update files" && git push origin main
+../gh-nlact/gh-nlact compile && git add .github/ && git commit -a -m "update files" && git push origin main
 ```

@@ -76,6 +76,8 @@ git branch -m "$old_branch"
 git push -f origin "$old_branch"
 
 git checkout "$old_branch"
+git reset --hard origin/"$old_branch"
+
 echo "✅ Git history has been reset using an orphan branch. Current state is preserved."
 
 echo "Cleanup complete."
