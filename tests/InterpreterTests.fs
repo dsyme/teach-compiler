@@ -114,3 +114,31 @@ let ``handle substring out of bounds`` () =
     match result with
     | Error (IndexOutOfRange _) -> ()
     | _ -> failwith "Expected index out of range error"
+
+[<Fact>]
+let ``interpret let declaration`` () =
+    let program = [LetDeclaration ("x", NumberLiteral 42.0)]
+    let result = interpret program
+    
+    result |> should equal (Ok None)
+
+[<Fact>]
+let ``interpret var declaration`` () =
+    let program = [VarDeclaration ("y", StringLiteral "hello")]
+    let result = interpret program
+    
+    result |> should equal (Ok None)
+
+[<Fact>]
+let ``interpret let declaration and use`` () =
+    let program = [LetDeclaration ("x", NumberLiteral 42.0); Expression (Identifier "x")]
+    let result = interpret program
+    
+    result |> should equal (Ok None)
+
+[<Fact>]
+let ``interpret var declaration and use`` () =
+    let program = [VarDeclaration ("y", StringLiteral "hello"); Expression (Identifier "y")]
+    let result = interpret program
+    
+    result |> should equal (Ok None)
