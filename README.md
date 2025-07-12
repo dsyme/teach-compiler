@@ -26,6 +26,12 @@ main(); // Call the main function to execute the program
 
 ## Natural Language Actions
 
+```
+gh repo fork https://github.com/githubnext/continuous-ai-swarm --fork-name dsyme-swarm1 --org githubnext --clone
+cd dsyme-swarm-1
+../gh-nlact/gh-nlact compile && git add .github/ && git commit -a -m "update files" && git push origin main
+```
+
 This repo uses GitHub Natural Language Actions.
 
 ```bash
