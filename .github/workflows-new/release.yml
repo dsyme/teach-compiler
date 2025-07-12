@@ -1,0 +1,116 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+jobs:
+  build:
+    name: Build Release
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '8.0.x'
+    
+    - name: Get version from tag
+      id: version
+      run: |
+        VERSION=${GITHUB_REF#refs/tags/v}
+        echo "VERSION=$VERSION" >> $GITHUB_OUTPUT
+        echo "TAG_NAME=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+    
+    - name: Restore dependencies
+      run: dotnet restore
+    
+    - name: Build and publish Windows x64
+      run: |
+        dotnet publish --configuration Release --runtime win-x64 --self-contained true \
+          -p:PublishSingleFile=true -p:PublishTrimmed=true \
+          -p:Version=${{ steps.version.outputs.VERSION }} \
+          --output ./publish/win-x64
+    
+    - name: Build and publish Linux x64
+      run: |
+        dotnet publish --configuration Release --runtime linux-x64 --self-contained true \
+          -p:PublishSingleFile=true -p:PublishTrimmed=true \
+          -p:Version=${{ steps.version.outputs.VERSION }} \
+          --output ./publish/linux-x64
+    
+    - name: Build and publish macOS x64
+      run: |
+        dotnet publish --configuration Release --runtime osx-x64 --self-contained true \
+          -p:PublishSingleFile=true -p:PublishTrimmed=true \
+          -p:Version=${{ steps.version.outputs.VERSION }} \
+          --output ./publish/osx-x64
+    
+    - name: Build and publish macOS ARM64
+      run: |
+        dotnet publish --configuration Release --runtime osx-arm64 --self-contained true \
+          -p:PublishSingleFile=true -p:PublishTrimmed=true \
+          -p:Version=${{ steps.version.outputs.VERSION }} \
+          --output ./publish/osx-arm64
+    
+    - name: Create release archives
+      run: |
+        mkdir -p ./release
+        
+        # Windows
+        cd ./publish/win-x64
+        zip -r ../../release/teach-${{ steps.version.outputs.VERSION }}-win-x64.zip .
+        cd ../..
+        
+        # Linux
+        cd ./publish/linux-x64
+        tar -czf ../../release/teach-${{ steps.version.outputs.VERSION }}-linux-x64.tar.gz *
+        cd ../..
+        
+        # macOS x64
+        cd ./publish/osx-x64
+        tar -czf ../../release/teach-${{ steps.version.outputs.VERSION }}-macos-x64.tar.gz *
+        cd ../..
+        
+        # macOS ARM64
+        cd ./publish/osx-arm64
+        tar -czf ../../release/teach-${{ steps.version.outputs.VERSION }}-macos-arm64.tar.gz *
+        cd ../..
+    
+    - name: Generate checksums
+      run: |
+        cd ./release
+        sha256sum * > checksums.txt
+        cd ..
+    
+    - name: Create Release
+      uses: softprops/action-gh-release@v1
+      with:
+        name: Release ${{ steps.version.outputs.TAG_NAME }}
+        body: |
+          ## Release ${{ steps.version.outputs.TAG_NAME }}
+          
+          ### Downloads
+          - **Windows**: `teach-${{ steps.version.outputs.VERSION }}-win-x64.zip`
+          - **Linux**: `teach-${{ steps.version.outputs.VERSION }}-linux-x64.tar.gz`
+          - **macOS Intel**: `teach-${{ steps.version.outputs.VERSION }}-macos-x64.tar.gz`
+          - **macOS Apple Silicon**: `teach-${{ steps.version.outputs.VERSION }}-macos-arm64.tar.gz`
+          
+          ### Installation
+          1. Download the appropriate file for your platform
+          2. Extract the archive
+          3. Run the `Teach` executable
+          
+          ### Checksums
+          See `checksums.txt` for SHA256 checksums of all release files.
+          
+          🤖 Generated with GitHub Actions
+        files: |
+          release/*
+        draft: false
+        prerelease: false
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
