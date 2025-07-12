@@ -49,3 +49,12 @@ let ``parse function definition`` () =
     match result with
     | Ok [FunctionDef ("test", [], [ReturnStatement (Some (NumberLiteral 42.0))])] -> ()
     | _ -> failwith "Expected function definition"
+
+[<Fact>]
+let ``parse for loop`` () =
+    let tokens = [Keyword "for"; LeftParen; Identifier "i"; Operator "="; Number 1.0; Semicolon; Number 5.0; RightParen; Identifier "x"; Operator "="; Identifier "i"; EOF]
+    let result = parse tokens
+    
+    match result with
+    | Ok [ForStatement ("i", NumberLiteral 1.0, NumberLiteral 5.0, [Assignment ("x", Identifier "i")])] -> ()
+    | _ -> failwith "Expected for loop statement"

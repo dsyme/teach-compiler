@@ -63,18 +63,17 @@ let tokenize (input: string) : Result<Token list, LexerError> =
         | '"' :: rest ->
             let rec readString chars acc =
                 match chars with
-                | '"' :: rest -> (String.concat "" (List.rev acc), rest)
+                | '"' :: rest -> Ok (String.concat "" (List.rev acc), rest)
                 | '\\' :: 'n' :: rest -> readString rest ("\n" :: acc)
                 | '\\' :: 't' :: rest -> readString rest ("\t" :: acc)
                 | '\\' :: '\\' :: rest -> readString rest ("\\" :: acc)
                 | '\\' :: '"' :: rest -> readString rest ("\"" :: acc)
-                | [] -> failwith "Unterminated string"
+                | [] -> Error (UnterminatedString (line, col))
                 | c :: rest -> readString rest (string c :: acc)
-            try
-                let (str, remaining) = readString rest []
+            match readString rest [] with
+            | Ok (str, remaining) -> 
                 tokenizeHelper remaining line (col + str.Length + 2) (String str :: acc)
-            with
-            | _ -> Error (UnterminatedString (line, col))
+            | Error err -> Error err
         | c :: rest when System.Char.IsDigit(c) ->
             let rec readNumber chars acc =
                 match chars with
