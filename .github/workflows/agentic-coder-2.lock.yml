@@ -8,7 +8,6 @@ permissions:
   contents: write
   models: read
   issues: write
-  pull-requests: write
 jobs:
   main:
     runs-on: ubuntu-latest
@@ -77,7 +76,7 @@ jobs:
         with:
           prompt_file: /tmp/nlact-prompts/prompt.txt
           allowed_tools: "mcp__github__search_issues,mcp__github__get_issue,mcp__github__get_issue_comments,mcp__github__add_issue_comment"
-          timeout_minutes: "5"
+          timeout_minutes: 10
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           mcp_config: /tmp/mcp-config/mcp-servers.json
           claude_env: |

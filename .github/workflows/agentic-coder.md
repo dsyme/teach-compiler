@@ -5,13 +5,12 @@ on:
     - cron: "*/5 * * * *"
   workflow_dispatch:
 
+timeout_minutes: 10
 permissions:
   contents: write
   models: read
   issues: write
   pull-requests: write
-
-timeout_minutes: 10
 ---
 
 # Agentic Coder 1 (Mork)
