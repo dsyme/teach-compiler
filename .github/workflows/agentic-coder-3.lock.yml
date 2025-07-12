@@ -5,9 +5,10 @@ on:
     - cron: "*/5 * * * *"
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   models: read
   issues: write
+  pulls: write
 jobs:
   main:
     runs-on: ubuntu-latest

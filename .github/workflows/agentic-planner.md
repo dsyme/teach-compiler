@@ -1,14 +1,15 @@
 ---
 on:
   schedule:
-    # Every 10 minutes
-    - cron: "*/10 * * * *"
+    # Every 20 minutes
+    - cron: "*/20 * * * *"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   models: read
   issues: write
+  pulls: write
 
 timeout_minutes: 10
 

@@ -6,10 +6,10 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   models: read
   issues: write
-
+  pulls: write
 timeout_minutes: 10
 
 tools:
