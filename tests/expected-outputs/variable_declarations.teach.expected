@@ -1,0 +1,15 @@
+=== Variable Declarations Demo ===
+x (let) = 10
+y (var) = 20
+
+=== Scoping Demo ===
+Inside block - blockVar = 300
+Inside block - functionVar = 200
+Outside block - blockVar = 100
+Outside block - functionVar = 200
+Inside function - localLet = 400
+Inside function - localVar = 500
+
+=== Complex Example ===
+Circle with radius 5
+Area = 78.53975

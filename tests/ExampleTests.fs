@@ -209,7 +209,9 @@ let ``examples demonstrate core language features`` () =
     let mutable hasPrintStatements = false
 
     for filename in exampleFiles do
-        let content = File.ReadAllText(filename)
+        let repoRoot = findRepoRoot()
+        let fullPath = Path.Combine(repoRoot, filename)
+        let content = File.ReadAllText(fullPath)
 
         // Check for language features
         if content.Contains("function") then
@@ -255,7 +257,9 @@ let ``examples follow learning progression`` () =
 
     // Basic examples should be shorter and simpler
     for basicFile in basicExamples do
-        let basicContent = File.ReadAllText(basicFile)
+        let repoRoot = findRepoRoot()
+        let fullPath = Path.Combine(repoRoot, basicFile)
+        let basicContent = File.ReadAllText(fullPath)
         let basicLines = basicContent.Split('\n').Length
 
         // Basic examples should be relatively short
@@ -279,7 +283,9 @@ let ``examples are well-commented and educational`` () =
           "examples/1-basics/03-arithmetic.teach" ]
 
     for filename in exampleFiles do
-        let content = File.ReadAllText(filename)
+        let repoRoot = findRepoRoot()
+        let fullPath = Path.Combine(repoRoot, filename)
+        let content = File.ReadAllText(fullPath)
 
         // Check that examples have comments
         content |> should contain "//"
