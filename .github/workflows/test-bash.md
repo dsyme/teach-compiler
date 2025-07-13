@@ -58,7 +58,7 @@ tools:
   WebSearch:
 ---
 
-# Agentic Coder 1 (Mork)
+# Test Bash Command
 
 ## Job Description
 
