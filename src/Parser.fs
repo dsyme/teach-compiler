@@ -13,7 +13,6 @@ type Expression =
 
 type Statement =
     | Expression of Expression
-    | Assignment of string * Expression
     | LetDeclaration of string * Expression
     | VarDeclaration of string * Expression
     | FunctionDef of string * string list * Statement list
@@ -51,13 +50,6 @@ let parse (tokens: Token list) : Result<Program, ParseError> =
             | Keyword "let" :: rest -> parseLetDeclaration rest
             | Keyword "var" :: rest -> parseVarDeclaration rest
             | LeftBrace :: rest -> parseBlock rest
-            | Identifier id :: Operator "=" :: rest ->
-                match parseExpression rest with
-                | Ok (expr, remaining) -> 
-                    match remaining with
-                    | Semicolon :: rest -> Ok (Assignment (id, expr), rest)
-                    | _ -> Ok (Assignment (id, expr), remaining)
-                | Error err -> Error err
             | _ ->
                 match parseExpression tokens with
                 | Ok (expr, remaining) ->
