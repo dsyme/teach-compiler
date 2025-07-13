@@ -1,0 +1,203 @@
+name: Educational Content Validation
+
+on:
+  push:
+    branches: [ main, develop ]
+    paths: 
+      - 'tutorials/**'
+      - 'examples/**'
+      - 'tests/TutorialValidationTests.fs'
+      - 'scripts/validate-educational-content.sh'
+  pull_request:
+    branches: [ main, develop ]
+    paths: 
+      - 'tutorials/**'
+      - 'examples/**'
+      - 'tests/TutorialValidationTests.fs'
+      - 'scripts/validate-educational-content.sh'
+
+jobs:
+  validate-educational-content:
+    runs-on: ubuntu-latest
+    name: Validate Educational Content
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '8.0.x'
+    
+    - name: Install dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y bc
+    
+    - name: Restore dependencies
+      run: |
+        dotnet restore src/Teach.fsproj
+        dotnet restore tests/Teach.Tests.fsproj
+    
+    - name: Build project
+      run: |
+        dotnet build src/Teach.fsproj --no-restore
+        dotnet build tests/Teach.Tests.fsproj --no-restore
+    
+    - name: Run educational content validation script
+      run: ./scripts/validate-educational-content.sh
+    
+    - name: Run tutorial validation tests
+      run: dotnet test tests/Teach.Tests.fsproj --filter "FullyQualifiedName~TutorialValidationTests" --logger "trx;LogFileName=tutorial-validation-results.trx"
+    
+    - name: Upload test results
+      uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: tutorial-validation-results
+        path: TestResults/tutorial-validation-results.trx
+    
+    - name: Generate tutorial validation report
+      if: always()
+      run: |
+        echo "# Educational Content Validation Report" > educational-validation-report.md
+        echo "" >> educational-validation-report.md
+        echo "## Summary" >> educational-validation-report.md
+        echo "- **Date**: $(date)" >> educational-validation-report.md
+        echo "- **Branch**: ${{ github.ref_name }}" >> educational-validation-report.md
+        echo "- **Commit**: ${{ github.sha }}" >> educational-validation-report.md
+        echo "" >> educational-validation-report.md
+        echo "## Tutorial Files Validated" >> educational-validation-report.md
+        echo "\`\`\`" >> educational-validation-report.md
+        find tutorials -name "*.teach" | wc -l | xargs echo "Total .teach files:"
+        find tutorials -name "*.teach" | wc -l >> educational-validation-report.md
+        echo "\`\`\`" >> educational-validation-report.md
+        echo "" >> educational-validation-report.md
+        echo "## Directory Structure" >> educational-validation-report.md
+        echo "\`\`\`" >> educational-validation-report.md
+        tree tutorials/ -I "__pycache__|*.pyc" || ls -la tutorials/ >> educational-validation-report.md
+        echo "\`\`\`" >> educational-validation-report.md
+    
+    - name: Upload validation report
+      uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: educational-validation-report
+        path: educational-validation-report.md
+
+  validate-examples:
+    runs-on: ubuntu-latest
+    name: Validate Examples
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '8.0.x'
+    
+    - name: Restore dependencies
+      run: |
+        dotnet restore src/Teach.fsproj
+        dotnet restore tests/Teach.Tests.fsproj
+    
+    - name: Build project
+      run: |
+        dotnet build src/Teach.fsproj --no-restore
+        dotnet build tests/Teach.Tests.fsproj --no-restore
+    
+    - name: Run example validation script
+      run: ./validate-examples.sh
+    
+    - name: Run example tests
+      run: ./run-example-tests.sh
+    
+    - name: Test all examples individually
+      run: |
+        echo "Testing individual examples..."
+        exit_code=0
+        find examples -name "*.teach" -type f | while read -r file; do
+          echo "Testing $file..."
+          if ! timeout 10s dotnet run --project src/Teach.fsproj -- "$file" > /dev/null 2>&1; then
+            echo "❌ Failed: $file"
+            exit_code=1
+          else
+            echo "✅ Passed: $file"
+          fi
+        done
+        exit $exit_code
+
+  validate-cross-references:
+    runs-on: ubuntu-latest
+    name: Validate Cross-References
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Check tutorial cross-references
+      run: |
+        echo "Checking for broken cross-references in tutorials..."
+        
+        # Find all references to other tutorials or examples
+        find tutorials -name "*.md" -o -name "*.teach" | while read -r file; do
+          # Look for references like "tutorial-01" or "example-01"
+          grep -n "tutorial-[0-9]" "$file" || true
+          grep -n "example-[0-9]" "$file" || true
+        done > cross-references.txt
+        
+        # Display findings
+        if [ -s cross-references.txt ]; then
+          echo "Cross-references found:"
+          cat cross-references.txt
+        else
+          echo "No cross-references found."
+        fi
+    
+    - name: Upload cross-reference report
+      uses: actions/upload-artifact@v4
+      with:
+        name: cross-reference-report
+        path: cross-references.txt
+
+  validate-accessibility:
+    runs-on: ubuntu-latest
+    name: Validate Accessibility
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Check line lengths for accessibility
+      run: |
+        echo "Checking line lengths for accessibility..."
+        exit_code=0
+        find tutorials -name "*.teach" -o -name "*.md" | while read -r file; do
+          long_lines=$(awk 'length > 120 { print NR ": " $0 }' "$file")
+          if [ -n "$long_lines" ]; then
+            echo "❌ Long lines in $file:"
+            echo "$long_lines"
+            exit_code=1
+          fi
+        done
+        exit $exit_code
+    
+    - name: Check for clear language in comments
+      run: |
+        echo "Checking for clear language in educational comments..."
+        find tutorials -name "*.teach" | while read -r file; do
+          # Look for very long comments without spaces (potential accessibility issue)
+          grep -n "^[[:space:]]*//[^[:space:]]\{50,\}" "$file" || true
+        done > unclear-comments.txt
+        
+        if [ -s unclear-comments.txt ]; then
+          echo "Potential unclear comments found:"
+          cat unclear-comments.txt
+        else
+          echo "No unclear comments detected."
+        fi
+    
+    - name: Upload accessibility report
+      uses: actions/upload-artifact@v4
+      with:
+        name: accessibility-report
+        path: unclear-comments.txt
