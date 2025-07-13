@@ -1,0 +1,24 @@
+// Learning about variables
+// Variables store values that can be used later
+
+function main() {
+    // Creating variables with different types
+    let name = "Alice";
+    var age = 25;
+    let isStudent = true;
+    
+    // Using variables in print statements
+    print("Name: ");
+    print(name);
+    print("Age: ");
+    print(age);
+    print("Is student: ");
+    print(isStudent);
+    
+    // Changing variable values
+    age = 26;
+    print("New age: ");
+    print(age);
+}
+
+main();

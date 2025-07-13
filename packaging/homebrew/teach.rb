@@ -10,14 +10,14 @@ class Teach < Formula
   if OS.mac?
     if Hardware::CPU.intel?
       url "https://github.com/githubnext/dsyme-swarm2/releases/download/v1.0.0/Teach-1.0.0-macos-x64.tar.gz"
-      sha256 "TBD" # Update with actual SHA256
+      sha256 "ece0ed4b934cf029576779d4e031ea4eb54ba79bd6a01417e134053d219ffd76"
     else
       url "https://github.com/githubnext/dsyme-swarm2/releases/download/v1.0.0/Teach-1.0.0-macos-arm64.tar.gz"
-      sha256 "TBD" # Update with actual SHA256
+      sha256 "c89061634479b98f2f01f6e2acf98b86649d231504ffec4a674301d032664fc7"
     end
   elsif OS.linux?
     url "https://github.com/githubnext/dsyme-swarm2/releases/download/v1.0.0/Teach-1.0.0-linux-x64.tar.gz"
-    sha256 "TBD" # Update with actual SHA256
+    sha256 "38b9a0bcc506e689204a82e0cd1833b533d3207cbbe9712118d4e5957ef0b76c"
   end
   
   license "MIT" # Update with actual license

@@ -1,0 +1,43 @@
+// Basic arithmetic operations
+// Learn how to do math with numbers
+
+function main() {
+    // Basic arithmetic
+    let a = 10;
+    let b = 3;
+    
+    print("a = ");
+    print(a);
+    print("b = ");
+    print(b);
+    print("");
+    
+    // Addition
+    let sum = a + b;
+    print("a + b = ");
+    print(sum);
+    
+    // Subtraction
+    let difference = a - b;
+    print("a - b = ");
+    print(difference);
+    
+    // Multiplication
+    let product = a * b;
+    print("a * b = ");
+    print(product);
+    
+    // Division
+    let quotient = a / b;
+    print("a / b = ");
+    print(quotient);
+    
+    // Working with decimals
+    let pi = 3.14159;
+    let radius = 5;
+    let area = pi * radius * radius;
+    print("Area of circle with radius 5: ");
+    print(area);
+}
+
+main();
