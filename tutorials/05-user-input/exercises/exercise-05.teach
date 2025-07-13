@@ -1,0 +1,29 @@
+// Exercise 5: Custom Mad Libs Creator
+// Create your own unique Mad Libs story
+
+// TODO: Create a program that:
+// 1. Introduces your custom Mad Libs theme
+// 2. Asks for at least 8 different types of words:
+//    - At least 2 nouns
+//    - At least 2 adjectives  
+//    - At least 2 verbs
+//    - At least 1 number
+//    - At least 1 color or other specific word type
+// 3. Creates an original story (not from the examples)
+// 4. Makes the story at least 5-7 sentences long
+// 5. Asks if they want to hear a "behind the scenes" fact about their story
+// 6. If yes, create a fun fact using their input
+
+function main() {
+    print("🎨 Custom Mad Libs Creator 🎨");
+    print("Let's create a unique story together!");
+    print("");
+    
+    // Your code goes here!
+    // Create your own original story template
+    // Make it creative and fun!
+    
+    print("Thanks for creating an amazing story!");
+}
+
+main();

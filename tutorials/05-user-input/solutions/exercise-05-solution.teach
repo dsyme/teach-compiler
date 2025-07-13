@@ -1,0 +1,76 @@
+// Exercise 5 Solution: Custom Mad Libs Creator
+
+function main() {
+    print("🎨 Custom Mad Libs Creator 🎨");
+    print("Theme: The Wacky School Day Adventure!");
+    print("Let's create a unique story together!");
+    print("");
+    
+    // Collect words for our custom story
+    let studentName = input("Give me a student's name: ");
+    let adjective1 = input("Give me an adjective (like funny, scary, or gigantic): ");
+    let school_subject = input("What's a school subject? ");
+    let verb1 = input("Give me a verb (action word): ");
+    let silly_noun = input("Give me a silly noun (thing): ");
+    let number = toNumber(input("Give me a number between 1 and 100: "));
+    let color = input("What's your favorite color? ");
+    let adjective2 = input("Give me another adjective: ");
+    let animal = input("What's an animal? ");
+    let verb2 = input("Give me another verb: ");
+    let food = input("What's a type of food? ");
+    
+    print("");
+    print("Perfect! Now for your custom story...");
+    print("");
+    
+    // Create our unique story
+    print("🏫 THE " + adjective1 + " SCHOOL DAY OF " + studentName + " 🏫");
+    print("");
+    print("It was a " + adjective1 + " Monday morning when " + studentName + " woke up for school.");
+    print("After breakfast, " + studentName + " grabbed their backpack and headed to " + school_subject + " class.");
+    print("");
+    print("But this wasn't going to be an ordinary day! As soon as " + studentName);
+    print("walked into the classroom, they noticed their teacher was trying to " + verb1 + "!");
+    print("");
+    print("'Help!' cried the teacher. 'A magical " + silly_noun + " has appeared in our classroom!'");
+    print("The " + silly_noun + " was " + toString(number) + " feet tall and glowing " + color + "!");
+    print("");
+    print(studentName + " felt " + adjective2 + " but decided to be brave.");
+    print("Suddenly, a " + color + " " + animal + " jumped through the window!");
+    print("The " + animal + " knew exactly what to do - it began to " + verb2 + " around the " + silly_noun + "!");
+    print("");
+    print("As if by magic, the " + silly_noun + " transformed into " + toString(number * 3) + " pieces of delicious " + food + "!");
+    print("The whole class cheered! " + studentName + " had helped save the day!");
+    print("");
+    print("From that day forward, " + studentName + " was known as the most " + adjective2 + " student in the school,");
+    print("and every " + school_subject + " class was an amazing adventure!");
+    print("");
+    print("The teacher gave everyone an A+ and they all celebrated by learning to " + verb1 + " together!");
+    print("");
+    print("🎉 THE END 🎉");
+    
+    print("");
+    
+    // Offer behind-the-scenes fact
+    let wantFact = input("Would you like to hear a 'behind the scenes' fact about your story? (yes/no) ");
+    
+    if (wantFact == "yes") {
+        print("");
+        print("🎬 Behind the Scenes Fact:");
+        print("Your story contains exactly " + toString(number) + " magical elements!");
+        print("The " + color + " " + animal + " was actually inspired by your choice of " + adjective1 + "!");
+        print("And did you know? If " + studentName + " ate all " + toString(number * 3) + " pieces of " + food + ",");
+        print("they would be " + adjective2 + " for exactly " + toString(number + 7) + " minutes!");
+        print("");
+        print("Also, the word '" + verb1 + "' appears in " + toString(2) + " different forms in your story!");
+    } else {
+        print("");
+        print("No problem! The magic of the story speaks for itself!");
+    }
+    
+    print("");
+    print("Thanks for creating an amazing " + adjective2 + " story about " + studentName + "!");
+    print("Come back anytime to create another " + adjective1 + " adventure!");
+}
+
+main();

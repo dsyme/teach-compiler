@@ -1,0 +1,29 @@
+// Exercise 4: Adventure Choice Game
+// Create an interactive text adventure with multiple choices
+
+// TODO: Create a program that:
+// 1. Asks for the player's name
+// 2. Sets up an adventure scenario (you choose the theme!)
+// 3. Presents the player with at least 3 different choice points
+// 4. Each choice leads to different outcomes
+// 5. Use nested if statements for branching storylines
+// 6. Include at least one choice that asks for specific input (like a number or word)
+// 7. Give the player a satisfying ending based on their choices
+
+function main() {
+    print("🗡️ Welcome to the Interactive Adventure! 🗡️");
+    print("");
+    
+    // Your code goes here!
+    // Create an engaging story with meaningful choices
+    // Suggestion: Adventure themes could be:
+    // - Fantasy quest with dragons and treasure
+    // - Space exploration with alien encounters  
+    // - Mystery solving in a haunted house
+    // - Time travel adventure
+    // - Underwater exploration
+    
+    print("Thanks for playing the adventure!");
+}
+
+main();

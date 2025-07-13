@@ -1,0 +1,23 @@
+// Exercise 1: Personal Information Collector
+// Create a program that collects and displays personal information
+
+// TODO: Create a program that:
+// 1. Asks for the user's first name
+// 2. Asks for the user's last name  
+// 3. Asks for their age
+// 4. Asks for their favorite color
+// 5. Asks for their favorite hobby
+// 6. Displays all the information in a nice format
+// 7. Tells them how many years until they turn 100
+
+function main() {
+    print("=== Personal Information Collector ===");
+    print("");
+    
+    // Your code goes here!
+    // Follow the TODO list above
+    
+    print("Thank you for sharing your information!");
+}
+
+main();

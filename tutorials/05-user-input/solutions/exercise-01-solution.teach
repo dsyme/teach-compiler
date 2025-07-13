@@ -1,0 +1,46 @@
+// Exercise 1 Solution: Personal Information Collector
+
+function main() {
+    print("=== Personal Information Collector ===");
+    print("");
+    
+    // Collect personal information
+    let firstName = input("What is your first name? ");
+    let lastName = input("What is your last name? ");
+    let age = toNumber(input("How old are you? "));
+    let favoriteColor = input("What is your favorite color? ");
+    let hobby = input("What is your favorite hobby? ");
+    
+    print("");
+    print("=== Your Information ===");
+    print("Full Name: " + firstName + " " + lastName);
+    print("Age: " + toString(age) + " years old");
+    print("Favorite Color: " + favoriteColor);
+    print("Favorite Hobby: " + hobby);
+    
+    // Calculate years until 100
+    let yearsUntil100 = 100 - age;
+    
+    if (yearsUntil100 > 0) {
+        print("Years until 100: " + toString(yearsUntil100) + " years");
+        
+        if (yearsUntil100 > 50) {
+            print("You have many wonderful years ahead of you!");
+        } else if (yearsUntil100 > 20) {
+            print("You're living life to the fullest!");
+        } else {
+            print("You have incredible life experience!");
+        }
+    } else {
+        print("Wow! You're already 100 or older - congratulations!");
+    }
+    
+    print("");
+    print("It's great to meet you, " + firstName + "!");
+    print("I hope you get to enjoy lots of " + hobby + " in your life!");
+    
+    print("");
+    print("Thank you for sharing your information!");
+}
+
+main();

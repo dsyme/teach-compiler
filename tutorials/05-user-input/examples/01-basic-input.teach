@@ -1,0 +1,31 @@
+// Example 1: Basic User Input
+// Learn the fundamentals of getting input from users
+
+function main() {
+    print("=== Basic Input Example ===");
+    print("");
+    
+    // Getting user's name
+    let name = input("What is your name? ");
+    print("Hello, " + name + "!");
+    
+    // Getting user's age
+    let age = toNumber(input("How old are you? "));
+    print("You are " + toString(age) + " years old.");
+    
+    // Calculating years until milestone
+    if (age < 18) {
+        let yearsUntil18 = 18 - age;
+        print("You have " + toString(yearsUntil18) + " years until you turn 18!");
+    } else if (age < 21) {
+        let yearsUntil21 = 21 - age;
+        print("You have " + toString(yearsUntil21) + " years until you turn 21!");
+    } else {
+        print("You are an adult!");
+    }
+    
+    print("");
+    print("Nice to meet you, " + name + "!");
+}
+
+main();

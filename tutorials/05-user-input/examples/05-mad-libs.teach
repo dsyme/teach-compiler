@@ -1,0 +1,63 @@
+// Example 5: Mad Libs Story Generator
+// Fun text input program that creates silly stories
+
+function main() {
+    print("🎭 Welcome to Mad Libs Story Generator! 🎭");
+    print("Help me create a funny story by providing some words.");
+    print("Don't think too hard - the sillier, the better!");
+    print("");
+    
+    // Collect words for the story
+    let heroName = input("Give me a name for our hero: ");
+    let adjective1 = input("Give me an adjective (describing word like 'silly' or 'huge'): ");
+    let animal = input("Give me an animal: ");
+    let place = input("Give me a place (like 'school' or 'Mars'): ");
+    let verb1 = input("Give me a verb (action word like 'dance' or 'fly'): ");
+    let food = input("Give me a type of food: ");
+    let number = toNumber(input("Give me a number: "));
+    let adjective2 = input("Give me another adjective: ");
+    let color = input("Give me a color: ");
+    let verb2 = input("Give me another verb: ");
+    
+    print("");
+    print("Perfect! Now let me tell you the story...");
+    print("");
+    
+    // Create the story
+    print("🌟 THE AMAZING ADVENTURE OF " + heroName + " 🌟");
+    print("");
+    print("Once upon a time, there was a " + adjective1 + " hero named " + heroName + ".");
+    print("Unlike other heroes, " + heroName + " had the amazing ability to talk to every " + animal + " in " + place + ".");
+    print("");
+    print("One day, while " + heroName + " was trying to " + verb1 + ", a magical " + animal + " appeared!");
+    print("The " + animal + " said, 'Help! Someone has stolen all the " + food + " in the kingdom!'");
+    print("");
+    print(heroName + " gasped. 'That's terrible! How much " + food + " was stolen?'");
+    print("'Exactly " + toString(number) + " pounds of " + food + "!' cried the " + adjective2 + " " + animal + ".");
+    print("");
+    print("Without hesitation, " + heroName + " jumped on a " + color + " " + animal + " and began to " + verb2 + " towards the villain's hideout.");
+    print("After an epic battle involving lots of " + verb1 + "ing and " + verb2 + "ing, " + heroName + " defeated the villain!");
+    print("");
+    print("All the " + food + " was returned to the kingdom, and everyone celebrated by learning to " + verb1 + ".");
+    print("The " + adjective1 + " hero " + heroName + " was declared the most " + adjective2 + " hero in all of " + place + "!");
+    print("");
+    print("And they all lived " + adjective1 + "ly ever after!");
+    print("");
+    print("🎉 THE END 🎉");
+    print("");
+    print("Thanks for helping create this " + adjective2 + " story!");
+    
+    // Ask if they want to hear a fun fact about their story
+    let wantFact = input("Would you like to hear a fun fact about your story? (yes/no) ");
+    if (wantFact == "yes") {
+        print("");
+        print("Fun Fact: Your story has " + toString(number) + " different types of " + animal + "s,");
+        print("and the word '" + adjective1 + "' appears in the story multiple times!");
+        print("You created a story that's " + toString(number * 10) + "% awesome!");
+    }
+    
+    print("");
+    print("Come back anytime to create another silly story!");
+}
+
+main();

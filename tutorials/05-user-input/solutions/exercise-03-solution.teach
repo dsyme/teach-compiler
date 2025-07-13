@@ -1,0 +1,87 @@
+// Exercise 3 Solution: Interactive Grade Calculator
+
+function main() {
+    print("📊 Grade Calculator and Analyzer 📊");
+    print("");
+    
+    // Get student information
+    let studentName = input("What is your name? ");
+    print("Hello " + studentName + "! Let's calculate your grades.");
+    print("");
+    
+    // Get three test grades
+    let test1 = toNumber(input("Enter your grade for Test 1 (0-100): "));
+    let test2 = toNumber(input("Enter your grade for Test 2 (0-100): "));
+    let test3 = toNumber(input("Enter your grade for Test 3 (0-100): "));
+    
+    // Calculate average
+    let average = (test1 + test2 + test3) / 3;
+    
+    print("");
+    print("=== Grade Analysis for " + studentName + " ===");
+    print("Test 1: " + toString(test1));
+    print("Test 2: " + toString(test2));
+    print("Test 3: " + toString(test3));
+    print("Average: " + toString(average));
+    
+    // Determine letter grade and feedback
+    let letterGrade = "";
+    let feedback = "";
+    
+    if (average >= 90) {
+        letterGrade = "A";
+        feedback = "Outstanding work! You're excelling in this subject!";
+    } else if (average >= 80) {
+        letterGrade = "B";
+        feedback = "Great job! You have a solid understanding of the material.";
+    } else if (average >= 70) {
+        letterGrade = "C";
+        feedback = "Good work! You're doing well and meeting expectations.";
+    } else if (average >= 60) {
+        letterGrade = "D";
+        feedback = "You're passing, but there's room for improvement. Keep studying!";
+    } else {
+        letterGrade = "F";
+        feedback = "Don't give up! Consider getting extra help to improve your understanding.";
+    }
+    
+    print("Letter Grade: " + letterGrade);
+    print("");
+    print("Feedback: " + feedback);
+    print("");
+    
+    // Ask about next grade level
+    let wantNextLevel = input("Would you like to see how many points you need for the next letter grade? (yes/no) ");
+    
+    if (wantNextLevel == "yes") {
+        print("");
+        
+        if (average >= 90) {
+            print("You already have the highest grade! Keep up the excellent work!");
+        } else if (average >= 80) {
+            let pointsNeeded = 90 - average;
+            print("You need " + toString(pointsNeeded) + " more points on average to reach an A.");
+            print("That means scoring " + toString(90 + pointsNeeded) + " or higher on your next test!");
+        } else if (average >= 70) {
+            let pointsNeeded = 80 - average;
+            print("You need " + toString(pointsNeeded) + " more points on average to reach a B.");
+            print("Focus on studying the areas where you struggled most.");
+        } else if (average >= 60) {
+            let pointsNeeded = 70 - average;
+            print("You need " + toString(pointsNeeded) + " more points on average to reach a C.");
+            print("Consider forming a study group or asking your teacher for help.");
+        } else {
+            let pointsNeeded = 60 - average;
+            print("You need " + toString(pointsNeeded) + " more points on average to reach a D (passing).");
+            print("I strongly recommend meeting with your teacher for extra support.");
+        }
+    }
+    
+    print("");
+    print("Remember, " + studentName + ", grades are just one measure of learning.");
+    print("What matters most is that you keep trying and growing!");
+    print("");
+    print("Keep up the great work with your studies!");
+}
+
+main();
