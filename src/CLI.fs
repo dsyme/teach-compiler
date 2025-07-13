@@ -7,10 +7,9 @@ open Teach.Parser
 open Teach.Interpreter
 
 type Arguments =
-    | [<MainCommand; ExactlyOnce; Last>] File of string
-    | [<AltCommandLine("-i"); AltCommandLine("--interactive")>] Interactive
-    | [<AltCommandLine("-v"); AltCommandLine("--verbose")>] Verbose
-    | [<AltCommandLine("-h"); AltCommandLine("--help")>] Help
+    | [<MainCommand; Last>] File of string
+    | [<AltCommandLine("-i")>] Interactive
+    | [<AltCommandLine("-v")>] Verbose
     
     interface IArgParserTemplate with
         member s.Usage =
@@ -18,7 +17,6 @@ type Arguments =
             | File _ -> "specify a Teach program file to execute"
             | Interactive -> "run in interactive REPL mode"
             | Verbose -> "enable verbose output"
-            | Help -> "show this help message"
 
 let printError (error: string) =
     eprintfn "Error: %s" error
@@ -162,10 +160,7 @@ let run (args: string array) =
     try
         let results = parser.Parse(args)
         
-        if results.Contains Help then
-            printfn "%s" (parser.PrintUsage())
-            0
-        elif results.Contains Interactive then
+        if results.Contains Interactive then
             repl ()
         elif results.Contains File then
             let filename = results.GetResult File
