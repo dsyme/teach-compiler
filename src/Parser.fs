@@ -211,7 +211,7 @@ let parse (tokens: Token list) : Result<Program, ParseError> =
         and parseComparisonExpression (tokens: Token list) : Result<Expression * Token list, ParseError> =
             match parseAddExpression tokens with
             | Ok(left, Operator op :: rest) when op = "<" || op = ">" || op = "<=" || op = ">=" ->
-                match parseComparisonExpression rest with
+                match parseAddExpression rest with
                 | Ok(right, remaining) -> Ok(BinaryOp(left, op, right), remaining)
                 | Error err -> Error err
             | Ok(expr, remaining) -> Ok(expr, remaining)
