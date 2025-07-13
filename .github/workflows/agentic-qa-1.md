@@ -2,7 +2,7 @@
 on:
   schedule:
     # Every 10 minutes, starting top of the hour
-    - cron: "0/10 * * * *"
+    - cron: "0/10 * * * * disabled"
   workflow_dispatch:
 
 timeout_minutes: 15
