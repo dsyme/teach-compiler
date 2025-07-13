@@ -35,6 +35,32 @@ Imagine you're organizing a party:
 
 Each function has a specific job, and you can call them in any order you need.
 
+## Examples
+
+Here are some practical examples of functions you'll learn to create:
+
+### Simple Function
+```teach
+function sayHello() {
+    print("Hello from my function!");
+}
+```
+
+### Function with Parameters
+```teach
+function greetPerson(name) {
+    print("Hello, " + name + "!");
+}
+```
+
+### Function with Return Value
+```teach
+function calculateSquare(number) {
+    let result = number * number;
+    return result;
+}
+```
+
 ## Basic Function Syntax
 
 Here's the basic structure of a function in Teach:
