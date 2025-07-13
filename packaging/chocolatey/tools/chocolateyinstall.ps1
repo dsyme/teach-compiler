@@ -5,7 +5,7 @@ $ErrorActionPreference = 'Stop'
 $packageName = 'teach'
 $toolsDir = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
 $url64 = 'https://github.com/githubnext/dsyme-swarm2/releases/download/v1.0.0/Teach-1.0.0-windows-x64.zip'
-$checksum64 = 'TBD' # Update with actual SHA256
+$checksum64 = 'a4cae2d87cce4f19f7858b308a361c99e223cbee014eb7c9f33323bdcc25ddd9'
 $checksumType64 = 'sha256'
 
 $packageArgs = @{

@@ -1,0 +1,36 @@
+#!/bin/bash
+
+# Teach Language - Debian Post-Install Script
+
+set -e
+
+# Configuration
+INSTALL_DIR="/usr/local/bin"
+DOC_DIR="/usr/share/doc/teach"
+EXAMPLES_DIR="/usr/share/teach/examples"
+
+# Make sure the binary is executable
+chmod +x "$INSTALL_DIR/teach"
+
+# Create symlink for easier access
+if [ ! -L "/usr/bin/teach" ]; then
+    ln -s "$INSTALL_DIR/teach" "/usr/bin/teach"
+fi
+
+# Update man database if manpages are installed
+if [ -d "/usr/share/man/man1" ]; then
+    mandb -q || true
+fi
+
+# Print success message
+echo "Teach programming language has been installed successfully!"
+echo ""
+echo "To get started:"
+echo "  1. Run an example: teach $EXAMPLES_DIR/hello.teach"
+echo "  2. Start interactive mode: teach --interactive"
+echo "  3. View help: teach --help"
+echo ""
+echo "Documentation is available at: $DOC_DIR"
+echo "Examples are available at: $EXAMPLES_DIR"
+
+exit 0

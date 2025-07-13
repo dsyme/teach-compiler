@@ -1,0 +1,12 @@
+#!/bin/bash
+
+# Teach Language - Debian Pre-Remove Script
+
+set -e
+
+# Remove symlink
+if [ -L "/usr/bin/teach" ]; then
+    rm -f "/usr/bin/teach"
+fi
+
+exit 0

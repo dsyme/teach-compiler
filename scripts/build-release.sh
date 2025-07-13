@@ -7,7 +7,7 @@ set -e
 
 # Configuration
 PROJECT_NAME="Teach"
-PROJECT_FILE="Teach.fsproj"
+PROJECT_FILE="src/Teach.fsproj"
 OUTPUT_DIR="release"
 VERSION=${1:-"1.0.0"}
 

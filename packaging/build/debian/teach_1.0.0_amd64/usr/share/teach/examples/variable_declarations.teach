@@ -1,0 +1,44 @@
+// Example demonstrating let and var declarations
+print("=== Variable Declarations Demo ===");
+
+// Using let declarations (block-scoped)
+let x = 10;
+print("x (let) = " + toString(x));
+
+// Using var declarations (function-scoped)
+var y = 20;
+print("y (var) = " + toString(y));
+
+// Demonstrating scoping differences
+print("\n=== Scoping Demo ===");
+let blockVar = 100;
+var functionVar = 200;
+
+{
+    let blockVar = 300;  // New block-scoped variable
+    print("Inside block - blockVar = " + toString(blockVar));
+    print("Inside block - functionVar = " + toString(functionVar));
+}
+
+print("Outside block - blockVar = " + toString(blockVar));
+print("Outside block - functionVar = " + toString(functionVar));
+
+// Function demonstration
+function testScoping() {
+    let localLet = 400;
+    var localVar = 500;
+    
+    print("Inside function - localLet = " + toString(localLet));
+    print("Inside function - localVar = " + toString(localVar));
+}
+
+testScoping();
+
+print("\n=== Complex Example ===");
+// Mathematical calculations with different declaration styles
+let radius = 5;
+var pi = 3.14159;
+let area = pi * radius * radius;
+
+print("Circle with radius " + toString(radius));
+print("Area = " + toString(area));

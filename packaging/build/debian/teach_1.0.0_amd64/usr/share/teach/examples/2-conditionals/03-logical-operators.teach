@@ -1,0 +1,59 @@
+// Logical operators: AND, OR, NOT
+// Learn how to combine conditions
+
+function main() {
+    // AND operator (&&)
+    let age = 25;
+    let hasLicense = true;
+    
+    if (age >= 18 && hasLicense) {
+        print("You can drive!");
+    } else {
+        print("You cannot drive.");
+    }
+    
+    // OR operator (||)
+    let isWeekend = true;
+    let isVacation = false;
+    
+    if (isWeekend || isVacation) {
+        print("Time to relax!");
+    } else {
+        print("Time to work.");
+    }
+    
+    // NOT operator (!)
+    let isRaining = false;
+    
+    if (!isRaining) {
+        print("It's not raining - good day for a walk!");
+    } else {
+        print("It's raining - stay inside!");
+    }
+    
+    // Combining multiple operators
+    let temperature = 22;
+    let sunny = true;
+    let windy = false;
+    
+    if (temperature > 20 && sunny && !windy) {
+        print("Perfect day for outdoor activities!");
+    } else if (temperature > 15 && (sunny || !windy)) {
+        print("Good day to go outside!");
+    } else {
+        print("Maybe stay inside today.");
+    }
+    
+    // Using parentheses for complex conditions
+    let score = 75;
+    let extraCredit = 10;
+    let passThreshold = 70;
+    
+    if ((score + extraCredit) >= passThreshold && score >= 60) {
+        print("You passed the test!");
+    } else {
+        print("You need to retake the test.");
+    }
+}
+
+main();
