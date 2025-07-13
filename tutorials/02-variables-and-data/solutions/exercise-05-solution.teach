@@ -1,0 +1,49 @@
+// Exercise 5 Solution: Score Tracker
+
+function main() {
+    print("=== Game Score Tracker ===");
+    
+    // Starting game state
+    let playerName = "Alex";
+    let currentScore = 0;
+    let level = 1;
+    let livesRemaining = 3;
+    
+    print("Game started!");
+    print("Player: " + playerName);
+    print("Score: " + toString(currentScore));
+    print("Level: " + toString(level));
+    print("Lives: " + toString(livesRemaining));
+    print("");
+    
+    // Event 1: Player scores 150 points
+    print("Event 1: Collected power-up for 150 points!");
+    currentScore = currentScore + 150;
+    print("New score: " + toString(currentScore));
+    print("");
+    
+    // Event 2: Player completes level and gets bonus
+    print("Event 2: Level completed! Bonus points awarded.");
+    currentScore = currentScore + 300;
+    level = level + 1;
+    print("New score: " + toString(currentScore));
+    print("New level: " + toString(level));
+    print("");
+    
+    // Event 3: Player loses a life but gets some points
+    print("Event 3: Hit obstacle! Lost a life but gained 50 points.");
+    livesRemaining = livesRemaining - 1;
+    currentScore = currentScore + 50;
+    print("Lives remaining: " + toString(livesRemaining));
+    print("New score: " + toString(currentScore));
+    print("");
+    
+    // Final status
+    print("=== Final Game Status ===");
+    print("Player: " + playerName);
+    print("Final Score: " + toString(currentScore));
+    print("Level: " + toString(level));
+    print("Lives Remaining: " + toString(livesRemaining));
+}
+
+main();

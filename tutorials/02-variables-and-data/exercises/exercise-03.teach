@@ -1,0 +1,31 @@
+// Exercise 3: String Building Challenge
+// TODO: Build sentences using string concatenation
+
+function main() {
+    // Given word variables
+    let adjective1 = "amazing";
+    let adjective2 = "difficult";  
+    let noun1 = "programming";
+    let noun2 = "student";
+    let verb = "learns";
+    
+    // TODO: Use these variables to create and print the following sentences:
+    // 1. "Programming is amazing!"
+    // 2. "The student learns programming."
+    // 3. "Amazing programming is difficult."
+    // 4. Create your own sentence using at least 3 of the variables
+    
+    print("=== String Building Challenge ===");
+    
+    // TODO: Build and print your sentences here
+    // Sentence 1:
+    
+    // Sentence 2:
+    
+    // Sentence 3:
+    
+    // Your own sentence:
+    
+}
+
+main();

@@ -1,0 +1,19 @@
+// Example 1: Basic Variable Declarations
+// This example shows how to create and use basic variables
+
+function main() {
+    // Creating variables with different data types
+    let name = "Alice";         // String variable
+    let age = 16;              // Number variable
+    let isStudent = true;      // Boolean variable
+    let height = 5.4;          // Decimal number
+    
+    // Display the variables
+    print("=== Student Information ===");
+    print("Name: " + name);
+    print("Age: " + toString(age));
+    print("Height: " + toString(height) + " feet");
+    print("Is student: " + toString(isStudent));
+}
+
+main();

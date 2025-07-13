@@ -1,0 +1,19 @@
+// Exercise 1 Solution: Create Your Personal Profile
+
+function main() {
+    // Create variables for personal information
+    let firstName = "Sarah";
+    let lastName = "Johnson";
+    let age = 16;
+    let favoriteColor = "Purple";
+    let likesProgramming = true;
+    
+    // Print out information in a nice format
+    print("=== My Profile ===");
+    print("Name: " + firstName + " " + lastName);
+    print("Age: " + toString(age));
+    print("Favorite color: " + favoriteColor);
+    print("Likes programming: " + toString(likesProgramming));
+}
+
+main();

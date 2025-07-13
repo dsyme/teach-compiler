@@ -1,0 +1,28 @@
+// Exercise 2 Solution: Math Practice
+
+function main() {
+    // Given values
+    let x = 15;
+    let y = 4;
+    
+    print("Given: x = " + toString(x) + ", y = " + toString(y));
+    print("");
+    
+    // Calculate and store results
+    let sum = x + y;
+    let difference = x - y;
+    let product = x * y;
+    let quotient = x / y;
+    let doubleX = x * 2;
+    let halfY = y / 2;
+    
+    // Print each result with descriptive message
+    print("Sum: " + toString(x) + " + " + toString(y) + " = " + toString(sum));
+    print("Difference: " + toString(x) + " - " + toString(y) + " = " + toString(difference));
+    print("Product: " + toString(x) + " × " + toString(y) + " = " + toString(product));
+    print("Quotient: " + toString(x) + " ÷ " + toString(y) + " = " + toString(quotient));
+    print("Double x: " + toString(x) + " × 2 = " + toString(doubleX));
+    print("Half y: " + toString(y) + " ÷ 2 = " + toString(halfY));
+}
+
+main();

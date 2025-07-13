@@ -1,0 +1,58 @@
+// Example 5: Practical Calculator
+// This example creates a simple calculator using variables
+
+function main() {
+    print("=== Simple Calculator ===");
+    
+    // Define the numbers to calculate with
+    let num1 = 25;
+    let num2 = 4;
+    
+    print("Calculating with numbers: " + toString(num1) + " and " + toString(num2));
+    print("");
+    
+    // Perform all basic operations
+    let addition = num1 + num2;
+    let subtraction = num1 - num2;
+    let multiplication = num1 * num2;
+    let division = num1 / num2;
+    
+    // Display results in a formatted way
+    print("Results:");
+    print("--------");
+    print(toString(num1) + " + " + toString(num2) + " = " + toString(addition));
+    print(toString(num1) + " - " + toString(num2) + " = " + toString(subtraction));
+    print(toString(num1) + " × " + toString(num2) + " = " + toString(multiplication));
+    print(toString(num1) + " ÷ " + toString(num2) + " = " + toString(division));
+    
+    // More complex calculations
+    print("");
+    print("=== Advanced Calculations ===");
+    
+    // Calculate area and perimeter of a rectangle
+    let length = 8;
+    let width = 5;
+    let area = length * width;
+    let perimeter = 2 * (length + width);
+    
+    print("Rectangle with length " + toString(length) + " and width " + toString(width) + ":");
+    print("Area: " + toString(area) + " square units");
+    print("Perimeter: " + toString(perimeter) + " units");
+    
+    // Calculate compound interest (simplified)
+    let principal = 1000.0;
+    let rate = 0.05;  // 5% interest rate
+    let years = 3;
+    let simpleInterest = principal * rate * years;
+    let total = principal + simpleInterest;
+    
+    print("");
+    print("Investment calculation:");
+    print("Principal: $" + toString(principal));
+    print("Interest rate: " + toString(rate * 100) + "%");
+    print("Years: " + toString(years));
+    print("Simple interest: $" + toString(simpleInterest));
+    print("Total amount: $" + toString(total));
+}
+
+main();

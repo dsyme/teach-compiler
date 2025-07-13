@@ -1,0 +1,38 @@
+// Example 3: Arithmetic Operations with Variables
+// This example demonstrates math operations using variables
+
+function main() {
+    // Create two number variables
+    let firstNumber = 12;
+    let secondNumber = 4;
+    
+    print("=== Arithmetic Operations ===");
+    print("First number: " + toString(firstNumber));
+    print("Second number: " + toString(secondNumber));
+    print("");
+    
+    // Perform different operations
+    let sum = firstNumber + secondNumber;
+    let difference = firstNumber - secondNumber;
+    let product = firstNumber * secondNumber;
+    let quotient = firstNumber / secondNumber;
+    
+    // Display results
+    print("Addition: " + toString(firstNumber) + " + " + toString(secondNumber) + " = " + toString(sum));
+    print("Subtraction: " + toString(firstNumber) + " - " + toString(secondNumber) + " = " + toString(difference));
+    print("Multiplication: " + toString(firstNumber) + " × " + toString(secondNumber) + " = " + toString(product));
+    print("Division: " + toString(firstNumber) + " ÷ " + toString(secondNumber) + " = " + toString(quotient));
+    
+    // Working with decimals
+    print("");
+    print("=== Working with Decimals ===");
+    let pi = 3.14159;
+    let radius = 5.0;
+    let area = pi * radius * radius;
+    
+    print("Circle radius: " + toString(radius));
+    print("Pi value: " + toString(pi));
+    print("Circle area: " + toString(area));
+}
+
+main();

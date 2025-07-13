@@ -1,0 +1,39 @@
+// Example 4: String Operations
+// This example shows how to work with string variables
+
+function main() {
+    // Basic string variables
+    let firstName = "Maria";
+    let lastName = "Rodriguez";
+    let age = 17;
+    
+    print("=== String Concatenation ===");
+    
+    // Combining strings
+    let fullName = firstName + " " + lastName;
+    print("Full name: " + fullName);
+    
+    // Combining strings with numbers
+    let introduction = "Hi, I'm " + firstName + " and I'm " + toString(age) + " years old.";
+    print(introduction);
+    
+    // Building more complex messages
+    let greeting = "Hello";
+    let punctuation = "!";
+    let message = greeting + ", " + fullName + punctuation;
+    print(message);
+    
+    // Working with empty strings
+    let emptyString = "";
+    let notEmpty = emptyString + "Now I have content!";
+    print("Empty string result: '" + notEmpty + "'");
+    
+    // Multiple concatenations
+    let part1 = "Programming";
+    let part2 = "is";
+    let part3 = "fun";
+    let sentence = part1 + " " + part2 + " " + part3 + "!";
+    print(sentence);
+}
+
+main();
