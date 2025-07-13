@@ -1,0 +1,104 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '8.0.x'
+    
+    - name: Restore dependencies
+      run: dotnet restore
+    
+    - name: Build
+      run: dotnet build --no-restore --configuration Release
+    
+    - name: Test
+      run: dotnet test --no-build --configuration Release --verbosity normal
+    
+    - name: Create release builds
+      run: |
+        # Create self-contained releases for different platforms
+        dotnet publish -c Release -r linux-x64 --self-contained -o release/teach-linux-x64
+        dotnet publish -c Release -r win-x64 --self-contained -o release/teach-win-x64
+        dotnet publish -c Release -r osx-x64 --self-contained -o release/teach-osx-x64
+        
+        # Create portable releases (require .NET runtime)
+        dotnet publish -c Release -r linux-x64 --no-self-contained -o release/teach-linux-x64-portable
+        dotnet publish -c Release -r win-x64 --no-self-contained -o release/teach-win-x64-portable
+        dotnet publish -c Release -r osx-x64 --no-self-contained -o release/teach-osx-x64-portable
+    
+    - name: Package releases
+      run: |
+        cd release
+        
+        # Package self-contained releases
+        tar -czf teach-linux-x64.tar.gz teach-linux-x64/
+        zip -r teach-win-x64.zip teach-win-x64/
+        tar -czf teach-osx-x64.tar.gz teach-osx-x64/
+        
+        # Package portable releases
+        tar -czf teach-linux-x64-portable.tar.gz teach-linux-x64-portable/
+        zip -r teach-win-x64-portable.zip teach-win-x64-portable/
+        tar -czf teach-osx-x64-portable.tar.gz teach-osx-x64-portable/
+    
+    - name: Extract version
+      id: version
+      run: echo "version=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+    
+    - name: Generate release notes
+      id: release_notes
+      run: |
+        VERSION="${{ steps.version.outputs.version }}"
+        echo "## Teach Programming Language ${VERSION}" > release_notes.md
+        echo "" >> release_notes.md
+        echo "### Downloads" >> release_notes.md
+        echo "- **Linux (Self-contained)**: teach-linux-x64.tar.gz" >> release_notes.md
+        echo "- **Windows (Self-contained)**: teach-win-x64.zip" >> release_notes.md
+        echo "- **macOS (Self-contained)**: teach-osx-x64.tar.gz" >> release_notes.md
+        echo "- **Linux (Portable)**: teach-linux-x64-portable.tar.gz" >> release_notes.md
+        echo "- **Windows (Portable)**: teach-win-x64-portable.zip" >> release_notes.md
+        echo "- **macOS (Portable)**: teach-osx-x64-portable.tar.gz" >> release_notes.md
+        echo "" >> release_notes.md
+        echo "### Installation" >> release_notes.md
+        echo "Self-contained releases include the .NET runtime and can run without additional dependencies." >> release_notes.md
+        echo "Portable releases require the .NET 8.0 runtime to be installed separately." >> release_notes.md
+        echo "" >> release_notes.md
+        echo "### Quick Start" >> release_notes.md
+        echo "\`\`\`bash" >> release_notes.md
+        echo "# Run a program" >> release_notes.md
+        echo "./teach examples/hello.teach" >> release_notes.md
+        echo "" >> release_notes.md
+        echo "# Start interactive mode" >> release_notes.md
+        echo "./teach --interactive" >> release_notes.md
+        echo "\`\`\`" >> release_notes.md
+        
+        echo "notes_file=release_notes.md" >> $GITHUB_OUTPUT
+    
+    - name: Create GitHub Release
+      uses: softprops/action-gh-release@v1
+      with:
+        tag_name: ${{ steps.version.outputs.version }}
+        name: Teach ${{ steps.version.outputs.version }}
+        body_path: ${{ steps.release_notes.outputs.notes_file }}
+        draft: false
+        prerelease: false
+        files: |
+          ./release/teach-linux-x64.tar.gz
+          ./release/teach-win-x64.zip
+          ./release/teach-osx-x64.tar.gz
+          ./release/teach-linux-x64-portable.tar.gz
+          ./release/teach-win-x64-portable.zip
+          ./release/teach-osx-x64-portable.tar.gz
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
