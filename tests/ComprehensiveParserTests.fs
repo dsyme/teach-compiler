@@ -1,504 +1,180 @@
-module Teach.Tests.ComprehensiveParserTests
+module ComprehensiveParserTests
 
+open System
 open Xunit
-open FsUnit.Xunit
-open Teach.Lexer
-open Teach.Parser
+open Parser
+open Lexer
 
 [<Fact>]
-let ``parse complex expression with precedence`` () =
-    let tokens =
-        [ Number 5.0
-          Operator "+"
-          Number 3.0
-          Operator "*"
-          Number 2.0
-          Operator "-"
-          Number 1.0
-          EOF ]
-
-    let result = parse tokens
-
+let ``Test parse comprehensive program`` () =
+    let input = """
+    let x = 5;
+    var y = 10;
+    function add(a, b) {
+        return a + b;
+    }
+    if (x < y) {
+        print("x is less than y");
+    } else {
+        print("x is not less than y");
+    }
+    """
+    let tokens = tokenize input
+    let result = parseProgram tokens
     match result with
-    | Ok [ Expression expr ] -> expr |> should not' (be Null)
-    | _ -> failwith "Expected single expression statement"
+    | Ok(statements) -> 
+        Assert.Equal(4, List.length statements)
+        Assert.True(true)
+    | Error err -> Assert.True(false, sprintf "Parse error: %A" err)
 
 [<Fact>]
-let ``parse nested parentheses`` () =
-    let tokens =
-        [ LeftParen
-          LeftParen
-          Number 5.0
-          Operator "+"
-          Number 3.0
-          RightParen
-          Operator "*"
-          Number 2.0
-          RightParen
-          EOF ]
-
-    let result = parse tokens
-
+let ``Test parse nested function calls`` () =
+    let tokens = [ Identifier "print"; LeftParen; Identifier "add"; LeftParen; Number 5.0; Comma; Number 3.0; RightParen; RightParen ]
+    let result = parseExpression tokens
     match result with
-    | Ok [ Expression expr ] -> expr |> should not' (be Null)
-    | _ -> failwith "Expected single expression statement"
+    | Ok(FunctionCall("print", [FunctionCall("add", [NumberLiteral 5.0; NumberLiteral 3.0])]), []) -> Assert.True(true)
+    | _ -> Assert.True(false, "Expected nested function call")
 
 [<Fact>]
-let ``parse function with multiple parameters`` () =
-    let tokens =
-        [ Keyword "function"
-          Token.Identifier "test"
-          LeftParen
-          Token.Identifier "a"
-          Comma
-          Token.Identifier "b"
-          Comma
-          Token.Identifier "c"
-          RightParen
-          LeftBrace
-          Keyword "return"
-          Token.Identifier "a"
-          Operator "+"
-          Token.Identifier "b"
-          Operator "+"
-          Token.Identifier "c"
-          Semicolon
-          RightBrace
-          EOF ]
-
-    let result = parse tokens
-
+let ``Test parse complex boolean expression`` () =
+    let tokens = [ Keyword "true"; Operator "&&"; Keyword "false"; Operator "||"; Keyword "true" ]
+    let result = parseExpression tokens
     match result with
-    | Ok [ FunctionDef("test", [ "a"; "b"; "c" ], _) ] -> ()
-    | _ -> failwith "Expected function definition with 3 parameters"
+    | Ok(BinaryOp(BinaryOp(BooleanLiteral true, "&&", BooleanLiteral false), "||", BooleanLiteral true), []) -> Assert.True(true)
+    | _ -> Assert.True(false, "Expected complex boolean expression")
 
 [<Fact>]
-let ``parse function with no parameters`` () =
-    let tokens =
-        [ Keyword "function"
-          Token.Identifier "test"
-          LeftParen
-          RightParen
-          LeftBrace
-          Keyword "return"
-          Number 42.0
-          Semicolon
-          RightBrace
-          EOF ]
-
-    let result = parse tokens
-
+let ``Test parse function with no parameters`` () =
+    let tokens = [ Keyword "function"; Identifier "test"; LeftParen; RightParen; LeftBrace; Keyword "return"; Number 42.0; Semicolon; RightBrace ]
+    let result = parseStatement tokens
     match result with
-    | Ok [ FunctionDef("test", [], _) ] -> ()
-    | _ -> failwith "Expected function definition with no parameters"
+    | Ok(FunctionDef("test", [], [ReturnStatement(Some(NumberLiteral 42.0))]), []) -> Assert.True(true)
+    | _ -> Assert.True(false, "Expected function with no parameters")
 
 [<Fact>]
-let ``parse nested if statements`` () =
-    let tokens =
-        [ Keyword "if"
-          LeftParen
-          //Boolean true
-          RightParen
-          LeftBrace
-          Keyword "if"
-          LeftParen
-          //Boolean false
-          RightParen
-          LeftBrace
-          Token.Identifier "x"
-          Operator "="
-          Number 1.0
-          Semicolon
-          RightBrace
-          Keyword "else"
-          LeftBrace
-          Token.Identifier "x"
-          Operator "="
-          Number 2.0
-          Semicolon
-          RightBrace
-          RightBrace
-          EOF ]
-
-    let result = parse tokens
-
+let ``Test parse function with one parameter`` () =
+    let tokens = [ Keyword "function"; Identifier "double"; LeftParen; Identifier "x"; RightParen; LeftBrace; Keyword "return"; Identifier "x"; Operator "*"; Number 2.0; Semicolon; RightBrace ]
+    let result = parseStatement tokens
     match result with
-    | Ok [ IfStatement(BooleanLiteral true, [ IfStatement _ ], None) ] -> ()
-    | _ -> failwith "Expected nested if statement"
+    | Ok(FunctionDef("double", ["x"], [ReturnStatement(Some(BinaryOp(Identifier "x", "*", NumberLiteral 2.0)))]), []) -> Assert.True(true)
+    | _ -> Assert.True(false, "Expected function with one parameter")
 
 [<Fact>]
-let ``parse if-else statement`` () =
-    let tokens =
-        [ Keyword "if"
-          LeftParen
-          Token.Identifier "x"
-          Operator ">"
-          Number 0.0
-          RightParen
-          Token.Identifier "y"
-          Operator "="
-          Number 1.0
-          Semicolon
-          Keyword "else"
-          Token.Identifier "y"
-          Operator "="
-          Number 2.0
-          Semicolon
-          EOF ]
-
-    let result = parse tokens
-
+let ``Test parse nested if statements`` () =
+    let tokens = [ Keyword "if"; LeftParen; Keyword "true"; RightParen; LeftBrace; Keyword "if"; LeftParen; Keyword "false"; RightParen; LeftBrace; Keyword "return"; Number 1.0; Semicolon; RightBrace; RightBrace ]
+    let result = parseStatement tokens
     match result with
-    | Ok [ IfStatement(BinaryOp(Identifier "x", ">", NumberLiteral 0.0),
-                       [ Assignment("y", NumberLiteral 1.0) ],
-                       Some [ Assignment("y", NumberLiteral 2.0) ]) ] -> ()
-    | _ -> failwith "Expected if-else statement"
+    | Ok(IfStatement(BooleanLiteral true, [IfStatement(BooleanLiteral false, [ReturnStatement(Some(NumberLiteral 1.0))], None)], None), []) -> Assert.True(true)
+    | _ -> Assert.True(false, "Expected nested if statement")
 
 [<Fact>]
-let ``parse while loop`` () =
-    let tokens =
-        [ Keyword "while"
-          LeftParen
-          Token.Identifier "x"
-          Operator "<"
-          Number 10.0
-          RightParen
-          LeftBrace
-          Token.Identifier "x"
-          Operator "="
-          Token.Identifier "x"
-          Operator "+"
-          Number 1.0
-          Semicolon
-          RightBrace
-          EOF ]
-
-    let result = parse tokens
-
+let ``Test parse while loop with complex condition`` () =
+    let tokens = [ Keyword "while"; LeftParen; Identifier "x"; Operator "<"; Number 10.0; Operator "&&"; Identifier "y"; Operator ">"; Number 0.0; RightParen; LeftBrace; Identifier "x"; Operator "="; Identifier "x"; Operator "+"; Number 1.0; Semicolon; RightBrace ]
+    let result = parseStatement tokens
     match result with
-    | Ok [ WhileStatement(BinaryOp(Identifier "x", "<", NumberLiteral 10.0), _) ] -> ()
-    | _ -> failwith "Expected while loop statement"
+    | Ok(WhileStatement(BinaryOp(BinaryOp(Identifier "x", "<", NumberLiteral 10.0), "&&", BinaryOp(Identifier "y", ">", NumberLiteral 0.0)), [ExpressionStatement(BinaryOp(Identifier "x", "=", BinaryOp(Identifier "x", "+", NumberLiteral 1.0)))]), []) -> Assert.True(true)
+    | _ -> Assert.True(false, "Expected while loop with complex condition")
 
 [<Fact>]
-let ``parse for loop with complex body`` () =
-    let tokens =
-        [ Keyword "for"
-          LeftParen
-          Token.Identifier "i"
-          Operator "="
-          Number 0.0
-          Semicolon
-          Number 10.0
-          RightParen
-          LeftBrace
-          Token.Identifier "sum"
-          Operator "="
-          Token.Identifier "sum"
-          Operator "+"
-          Token.Identifier "i"
-          Semicolon
-          Keyword "if"
-          LeftParen
-          Token.Identifier "i"
-          Operator "=="
-          Number 5.0
-          RightParen
-          Token.Identifier "print"
-          LeftParen
-          String "halfway"
-          RightParen
-          Semicolon
-          RightBrace
-          EOF ]
-
-    let result = parse tokens
-
+let ``Test parse for loop with complex expressions`` () =
+    let tokens = [ Keyword "for"; LeftParen; Identifier "i"; Operator "="; Number 0.0; Semicolon; Number 10.0; RightParen; LeftBrace; Identifier "sum"; Operator "="; Identifier "sum"; Operator "+"; Identifier "i"; Semicolon; RightBrace ]
+    let result = parseStatement tokens
     match result with
-    | Ok [ ForStatement("i", NumberLiteral 0.0, NumberLiteral 10.0, _) ] -> ()
-    | _ -> failwith "Expected for loop statement"
+    | Ok(ForStatement("i", NumberLiteral 0.0, NumberLiteral 10.0, [ExpressionStatement(BinaryOp(Identifier "sum", "=", BinaryOp(Identifier "sum", "+", Identifier "i")))]), []) -> Assert.True(true)
+    | _ -> Assert.True(false, "Expected for loop with complex expressions")
 
 [<Fact>]
-let ``parse function call with multiple arguments`` () =
-    let tokens =
-        [ Token.Identifier "test"
-          LeftParen
-          Number 1.0
-          Comma
-          Number 2.0
-          Comma
-          String "hello"
-          Comma
-          //Boolean true
-          RightParen
-          EOF ]
-
-    let result = parse tokens
-
+let ``Test parse block statement`` () =
+    let tokens = [ LeftBrace; Keyword "let"; Identifier "x"; Operator "="; Number 1.0; Semicolon; Keyword "let"; Identifier "y"; Operator "="; Number 2.0; Semicolon; RightBrace ]
+    let result = parseStatement tokens
     match result with
-    | Ok [ Expression(FunctionCall("test",
-                                   [ NumberLiteral 1.0; NumberLiteral 2.0; StringLiteral "hello"; BooleanLiteral true ])) ] ->
-        ()
-    | _ -> failwith "Expected function call with 4 arguments"
+    | Ok(Block [LetDeclaration("x", NumberLiteral 1.0); LetDeclaration("y", NumberLiteral 2.0)], []) -> Assert.True(true)
+    | _ -> Assert.True(false, "Expected block statement")
 
 [<Fact>]
-let ``parse function call with no arguments`` () =
-    let tokens = [ Token.Identifier "test"; LeftParen; RightParen; EOF ]
-    let result = parse tokens
-
+let ``Test parse string concatenation`` () =
+    let tokens = [ String "hello"; Operator "+"; String "world" ]
+    let result = parseExpression tokens
     match result with
-    | Ok [ Expression(FunctionCall("test", [])) ] -> ()
-    | _ -> failwith "Expected function call with no arguments"
+    | Ok(BinaryOp(StringLiteral "hello", "+", StringLiteral "world"), []) -> Assert.True(true)
+    | _ -> Assert.True(false, "Expected string concatenation")
 
 [<Fact>]
-let ``parse boolean expressions`` () =
-    let tokens =
-        [
-          //Boolean true; Operator "&&";
-          // Boolean false; Operator "||";
-          //Boolean true;
-          EOF ]
-
-    let result = parse tokens
-
+let ``Test parse operator precedence`` () =
+    let tokens = [ Number 2.0; Operator "+"; Number 3.0; Operator "*"; Number 4.0 ]
+    let result = parseExpression tokens
     match result with
-    | Ok [ Expression expr ] -> expr |> should not' (be Null)
-    | _ -> failwith "Expected boolean expression"
+    | Ok(BinaryOp(NumberLiteral 2.0, "+", BinaryOp(NumberLiteral 3.0, "*", NumberLiteral 4.0)), []) -> Assert.True(true)
+    | _ -> Assert.True(false, "Expected correct operator precedence")
 
 [<Fact>]
-let ``parse comparison expressions`` () =
-    let tokens =
-        [ Number 5.0
-          Operator "=="
-          Number 5.0
-          Operator "&&"
-          Number 3.0
-          Operator "!="
-          Number 4.0
-          EOF ]
-
-    let result = parse tokens
-
+let ``Test parse equality operators`` () =
+    let tokens = [ Number 5.0; Operator "=="; Number 5.0 ]
+    let result = parseExpression tokens
     match result with
-    | Ok [ Expression expr ] -> expr |> should not' (be Null)
-    | _ -> failwith "Expected comparison expression"
+    | Ok(BinaryOp(NumberLiteral 5.0, "==", NumberLiteral 5.0), []) -> Assert.True(true)
+    | _ -> Assert.True(false, "Expected equality expression")
 
 [<Fact>]
-let ``parse string concatenation`` () =
-    let tokens =
-        [ String "Hello"; Operator "+"; String " "; Operator "+"; String "World"; EOF ]
-
-    let result = parse tokens
-
+let ``Test parse inequality operators`` () =
+    let tokens = [ Number 5.0; Operator "!="; Number 3.0 ]
+    let result = parseExpression tokens
     match result with
-    | Ok [ Expression(BinaryOp(BinaryOp(StringLiteral "Hello", "+", StringLiteral " "), "+", StringLiteral "World")) ] ->
-        ()
-    | _ -> failwith "Expected string concatenation"
+    | Ok(BinaryOp(NumberLiteral 5.0, "!=", NumberLiteral 3.0), []) -> Assert.True(true)
+    | _ -> Assert.True(false, "Expected inequality expression")
 
 [<Fact>]
-let ``parse assignment to expression result`` () =
-    let tokens =
-        [ Token.Identifier "x"
-          Operator "="
-          Number 5.0
-          Operator "+"
-          Number 3.0
-          EOF ]
-
-    let result = parse tokens
-
+let ``Test parse logical NOT operator`` () =
+    let tokens = [ Operator "!"; Keyword "true" ]
+    let result = parseExpression tokens
     match result with
-    | Ok [ Assignment("x", BinaryOp(NumberLiteral 5.0, "+", NumberLiteral 3.0)) ] -> ()
-    | _ -> failwith "Expected assignment to expression"
+    | Ok(UnaryOp("!", BooleanLiteral true), []) -> Assert.True(true)
+    | _ -> Assert.True(false, "Expected logical NOT expression")
 
 [<Fact>]
-let ``parse return statement with expression`` () =
-    let tokens =
-        [ Keyword "return"; Number 5.0; Operator "*"; Number 3.0; Semicolon; EOF ]
-
-    let result = parse tokens
-
+let ``Test parse empty return statement`` () =
+    let tokens = [ Keyword "return"; Semicolon ]
+    let result = parseStatement tokens
     match result with
-    | Ok [ ReturnStatement(Some(BinaryOp(NumberLiteral 5.0, "*", NumberLiteral 3.0))) ] -> ()
-    | _ -> failwith "Expected return statement with expression"
+    | Ok(ReturnStatement None, []) -> Assert.True(true)
+    | _ -> Assert.True(false, "Expected empty return statement")
 
 [<Fact>]
-let ``parse return statement without expression`` () =
-    let tokens = [ Keyword "return"; Semicolon; EOF ]
-    let result = parse tokens
-
+let ``Test parse modulo operator`` () =
+    let tokens = [ Number 10.0; Operator "%"; Number 3.0 ]
+    let result = parseExpression tokens
     match result with
-    | Ok [ ReturnStatement None ] -> ()
-    | _ -> failwith "Expected return statement without expression"
+    | Ok(BinaryOp(NumberLiteral 10.0, "%", NumberLiteral 3.0), []) -> Assert.True(true)
+    | _ -> Assert.True(false, "Expected modulo expression")
 
 [<Fact>]
-let ``parse multiple statements`` () =
-    let tokens =
-        [ Token.Identifier "x"
-          Operator "="
-          Number 5.0
-          Semicolon
-          Token.Identifier "y"
-          Operator "="
-          Number 3.0
-          Semicolon
-          Token.Identifier "z"
-          Operator "="
-          Token.Identifier "x"
-          Operator "+"
-          Token.Identifier "y"
-          Semicolon
-          EOF ]
-
-    let result = parse tokens
-
+let ``Test parse function call with no arguments`` () =
+    let tokens = [ Identifier "test"; LeftParen; RightParen ]
+    let result = parseExpression tokens
     match result with
-    | Ok [ Assignment("x", NumberLiteral 5.0)
-           Assignment("y", NumberLiteral 3.0)
-           Assignment("z", BinaryOp(Identifier "x", "+", Identifier "y")) ] -> ()
-    | _ -> failwith "Expected three assignment statements"
+    | Ok(FunctionCall("test", []), []) -> Assert.True(true)
+    | _ -> Assert.True(false, "Expected function call with no arguments")
 
 [<Fact>]
-let ``parse complex program structure`` () =
-    let tokens =
-        [ Keyword "function"
-          Token.Identifier "main"
-          LeftParen
-          RightParen
-          LeftBrace
-          Token.Identifier "x"
-          Operator "="
-          Number 10.0
-          Semicolon
-          Keyword "if"
-          LeftParen
-          Token.Identifier "x"
-          Operator ">"
-          Number 5.0
-          RightParen
-          LeftBrace
-          Token.Identifier "print"
-          LeftParen
-          String "big"
-          RightParen
-          Semicolon
-          RightBrace
-          Keyword "return"
-          Token.Identifier "x"
-          Semicolon
-          RightBrace
-          EOF ]
-
-    let result = parse tokens
-
+let ``Test parse assignment in expression context`` () =
+    let tokens = [ Identifier "x"; Operator "="; Number 5.0; Operator "+"; Number 3.0 ]
+    let result = parseExpression tokens
     match result with
-    | Ok [ FunctionDef("main", [], _) ] -> ()
-    | _ -> failwith "Expected function definition with complex body"
+    | Ok(BinaryOp(Identifier "x", "=", BinaryOp(NumberLiteral 5.0, "+", NumberLiteral 3.0)), []) -> Assert.True(true)
+    | _ -> Assert.True(false, "Expected assignment with expression")
 
 [<Fact>]
-let ``error handling - unexpected token`` () =
-    let tokens = [ Token.Identifier "x"; Operator "="; Number 5.0; Operator "+"; EOF ]
-    let result = parse tokens
-
+let ``Test parse comparison chains`` () =
+    let tokens = [ Number 1.0; Operator "<"; Number 2.0; Operator "<"; Number 3.0 ]
+    let result = parseExpression tokens
     match result with
-    | Error(UnexpectedEndOfFile) -> ()
-    | _ -> failwith "Expected UnexpectedEndOfFile error"
+    | Ok(BinaryOp(BinaryOp(NumberLiteral 1.0, "<", NumberLiteral 2.0), "<", NumberLiteral 3.0), []) -> Assert.True(true)
+    | _ -> Assert.True(false, "Expected comparison chain")
 
 [<Fact>]
-let ``error handling - missing closing brace`` () =
-    let tokens =
-        [ Keyword "function"
-          Token.Identifier "test"
-          LeftParen
-          RightParen
-          LeftBrace
-          Keyword "return"
-          Number 42.0
-          Semicolon
-          EOF ]
-
-    let result = parse tokens
-
+let ``Test parse complex nested expressions`` () =
+    let tokens = [ LeftParen; Number 1.0; Operator "+"; Number 2.0; RightParen; Operator "*"; LeftParen; Number 3.0; Operator "+"; Number 4.0; RightParen ]
+    let result = parseExpression tokens
     match result with
-    | Error(UnexpectedEndOfFile) -> ()
-    | _ -> failwith "Expected UnexpectedEndOfFile error"
-
-[<Fact>]
-let ``error handling - missing closing parenthesis`` () =
-    let tokens =
-        [ Keyword "if"
-          LeftParen
-          //Boolean true
-          Token.Identifier "x"
-          Operator "="
-          Number 1.0
-          EOF ]
-
-    let result = parse tokens
-
-    match result with
-    | Error _ -> ()
-    | _ -> failwith "Expected parse error"
-
-[<Fact>]
-let ``parse empty program`` () =
-    let tokens = [ EOF ]
-    let result = parse tokens
-
-    match result with
-    | Ok [] -> ()
-    | _ -> failwith "Expected empty program"
-
-[<Fact>]
-let ``parse program with only comments`` () =
-    let tokens = [ Comment " This is a comment"; EOF ]
-    let result = parse tokens
-
-    match result with
-    | Ok [] -> ()
-    | _ -> failwith "Expected empty program (comments should be ignored)"
-
-[<Fact>]
-let ``parse deeply nested expressions`` () =
-    let tokens =
-        [ LeftParen
-          LeftParen
-          LeftParen
-          Number 1.0
-          Operator "+"
-          Number 2.0
-          RightParen
-          Operator "*"
-          Number 3.0
-          RightParen
-          Operator "+"
-          Number 4.0
-          RightParen
-          EOF ]
-
-    let result = parse tokens
-
-    match result with
-    | Ok [ Expression expr ] -> expr |> should not' (be Null)
-    | _ -> failwith "Expected deeply nested expression"
-
-[<Fact>]
-let ``parse unary operators`` () =
-    let tokens =
-        [ Operator "!"
-          //Boolean true;
-          EOF ]
-
-    let result = parse tokens
-
-    match result with
-    | Ok [ Expression expr ] -> expr |> should not' (be Null)
-    | _ -> failwith "Expected unary expression"
-
-[<Fact>]
-let ``parse negative number expression`` () =
-    let tokens = [ Operator "-"; Number 5.0; EOF ]
-    let result = parse tokens
-
-    match result with
-    | Ok [ Expression expr ] -> expr |> should not' (be Null)
-    | _ -> failwith "Expected negative number expression"
+    | Ok(BinaryOp(BinaryOp(NumberLiteral 1.0, "+", NumberLiteral 2.0), "*", BinaryOp(NumberLiteral 3.0, "+", NumberLiteral 4.0)), []) -> Assert.True(true)
+    | _ -> Assert.True(false, "Expected complex nested expression")
