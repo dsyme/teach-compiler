@@ -4,12 +4,6 @@ on:
     # Every 10 minutes, starting 6 minutes past the hour
     - cron: "6/10 * * * *"
   workflow_dispatch:
-  # Also trigger when an issue is labelled with "${{ github.workflow }}"
-  # Write the GitHub Actions trigger below
-  issues:
-    types: [labeled]
-
-if: github.event.label.name == '${{ github.workflow }}'
 
 timeout_minutes: 15
 
