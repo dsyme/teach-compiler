@@ -5,7 +5,7 @@ on:
     - cron: "*/10 * * * *"
   workflow_dispatch:
 
-timeout_minutes: 15
+timeout_minutes: 10
 
 permissions:
   contents: write
@@ -22,8 +22,8 @@ permissions:
 
 ## Components
 
-@include @lib/shared-team-issue-output-report.md
+@include @lib/output-channels/shared-team-issue.md
 
 ## Job Description
 
-@include @lib/coder.md
+@include @lib/sample-jobs/coder.md

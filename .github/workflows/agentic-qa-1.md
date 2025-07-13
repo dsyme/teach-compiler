@@ -22,8 +22,8 @@ permissions:
 
 ## Components
 
-@include @lib/shared-team-issue-output-report.md
+@include @lib/output-channels/shared-team-issue.md
 
 ## Job Description
 
-@include @lib/qa-engineer.md
+@include @lib/sample-jobs/qa-engineer.md
