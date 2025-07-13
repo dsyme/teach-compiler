@@ -10,6 +10,7 @@ type Expression =
     | BinaryOp of Expression * string * Expression
     | UnaryOp of string * Expression
     | FunctionCall of string * Expression list
+    | ArrayLiteral of Expression list
 
 type Statement =
     | Expression of Expression
@@ -45,6 +46,7 @@ let parse (tokens: Token list) : Result<Program, ParseError> =
 
         and parseStatement (tokens: Token list) : Result<Statement * Token list, ParseError> =
             match tokens with
+            | Comment _ :: rest -> parseStatement rest
             | Keyword "function" :: rest -> parseFunctionDef rest
             | Keyword "if" :: rest -> parseIfStatement rest
             | Keyword "while" :: rest -> parseWhileStatement rest
@@ -235,6 +237,7 @@ let parse (tokens: Token list) : Result<Program, ParseError> =
 
         and parseUnaryExpression (tokens: Token list) : Result<Expression * Token list, ParseError> =
             match tokens with
+            | Comment _ :: rest -> parseUnaryExpression rest
             | Operator op :: rest when op = "!" || op = "-" ->
                 match parseUnaryExpression rest with
                 | Ok(expr, remaining) -> Ok(UnaryOp(op, expr), remaining)
@@ -247,6 +250,7 @@ let parse (tokens: Token list) : Result<Program, ParseError> =
             | String s :: rest -> Ok(StringLiteral s, rest)
             | Keyword "true" :: rest -> Ok(BooleanLiteral true, rest)
             | Keyword "false" :: rest -> Ok(BooleanLiteral false, rest)
+            | LeftBracket :: rest -> parseArrayLiteral rest
             | Token.Identifier id :: LeftParen :: rest ->
                 let rec parseArgs (tokens: Token list) (acc: Expression list) =
                     match tokens with
@@ -269,6 +273,22 @@ let parse (tokens: Token list) : Result<Program, ParseError> =
                 | Error err -> Error err
             | [] -> Error UnexpectedEndOfFile
             | token :: _ -> Error(UnexpectedToken(token, 0))
+
+        and parseArrayLiteral (tokens: Token list) : Result<Expression * Token list, ParseError> =
+            let rec parseArrayElements (tokens: Token list) (acc: Expression list) =
+                match tokens with
+                | RightBracket :: rest -> Ok(List.rev acc, rest)
+                | _ ->
+                    match parseExpression tokens with
+                    | Ok(expr, Comma :: rest) -> parseArrayElements rest (expr :: acc)
+                    | Ok(expr, RightBracket :: rest) -> Ok(List.rev (expr :: acc), rest)
+                    | Ok(expr, rest) -> Ok(List.rev (expr :: acc), rest)
+                    | Error err -> Error err
+
+            match parseArrayElements tokens [] with
+            | Ok(elements, remaining) -> Ok(ArrayLiteral elements, remaining)
+            | Error err -> Error err
+
 
         parseStatements tokens []
 
