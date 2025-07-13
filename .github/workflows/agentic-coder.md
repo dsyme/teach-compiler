@@ -1,0 +1,30 @@
+---
+on:
+  # Trigger when an issue is labelled with "${{ github.workflow }}"
+  issues:
+    types: [labeled]
+
+if: github.event.label.name == '${{ github.workflow }}'
+
+timeout_minutes: 15
+
+permissions:
+  contents: write
+  models: read
+  issues: write
+  pull-requests: write
+  discussions: write
+  actions: read
+  checks: read
+  statuses: read
+---
+
+# Agentic Coder (for issues)
+
+## Components
+
+@include @lib/output-channels/shared-team-issue.md
+
+## Job Description
+
+@include @lib/sample-jobs/coder.md
