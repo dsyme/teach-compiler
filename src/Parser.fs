@@ -33,6 +33,12 @@ type ParseError =
 
 let parse (tokens: Token list) : Result<Program, ParseError> =
     let rec parseTokens (tokens: Token list) (index: int) : Result<Program * Token list, ParseError> =
+        let rec skipCommentsAndNewlines (tokens: Token list) =
+            match tokens with
+            | Comment _ :: rest -> skipCommentsAndNewlines rest
+            | Newline :: rest -> skipCommentsAndNewlines rest
+            | _ -> tokens
+        
         let rec parseStatements (tokens: Token list) (acc: Statement list) =
             match tokens with
             | EOF :: _ -> Ok(List.rev acc, tokens)
@@ -184,6 +190,7 @@ let parse (tokens: Token list) : Result<Program, ParseError> =
         and parseOrExpression (tokens: Token list) : Result<Expression * Token list, ParseError> =
             match parseAndExpression tokens with
             | Ok(left, Operator "||" :: rest) ->
+                let rest = skipCommentsAndNewlines rest
                 match parseOrExpression rest with
                 | Ok(right, remaining) -> Ok(BinaryOp(left, "||", right), remaining)
                 | Error err -> Error err
@@ -193,6 +200,7 @@ let parse (tokens: Token list) : Result<Program, ParseError> =
         and parseAndExpression (tokens: Token list) : Result<Expression * Token list, ParseError> =
             match parseEqualityExpression tokens with
             | Ok(left, Operator "&&" :: rest) ->
+                let rest = skipCommentsAndNewlines rest
                 match parseAndExpression rest with
                 | Ok(right, remaining) -> Ok(BinaryOp(left, "&&", right), remaining)
                 | Error err -> Error err
@@ -202,6 +210,7 @@ let parse (tokens: Token list) : Result<Program, ParseError> =
         and parseEqualityExpression (tokens: Token list) : Result<Expression * Token list, ParseError> =
             match parseComparisonExpression tokens with
             | Ok(left, Operator op :: rest) when op = "==" || op = "!=" ->
+                let rest = skipCommentsAndNewlines rest
                 match parseEqualityExpression rest with
                 | Ok(right, remaining) -> Ok(BinaryOp(left, op, right), remaining)
                 | Error err -> Error err
@@ -211,6 +220,7 @@ let parse (tokens: Token list) : Result<Program, ParseError> =
         and parseComparisonExpression (tokens: Token list) : Result<Expression * Token list, ParseError> =
             match parseAddExpression tokens with
             | Ok(left, Operator op :: rest) when op = "<" || op = ">" || op = "<=" || op = ">=" ->
+                let rest = skipCommentsAndNewlines rest
                 match parseAddExpression rest with
                 | Ok(right, remaining) -> Ok(BinaryOp(left, op, right), remaining)
                 | Error err -> Error err
@@ -220,6 +230,7 @@ let parse (tokens: Token list) : Result<Program, ParseError> =
         and parseAddExpression (tokens: Token list) : Result<Expression * Token list, ParseError> =
             match parseMultExpression tokens with
             | Ok(left, Operator op :: rest) when op = "+" || op = "-" ->
+                let rest = skipCommentsAndNewlines rest
                 match parseAddExpression rest with
                 | Ok(right, remaining) -> Ok(BinaryOp(left, op, right), remaining)
                 | Error err -> Error err
@@ -229,6 +240,7 @@ let parse (tokens: Token list) : Result<Program, ParseError> =
         and parseMultExpression (tokens: Token list) : Result<Expression * Token list, ParseError> =
             match parseUnaryExpression tokens with
             | Ok(left, Operator op :: rest) when op = "*" || op = "/" || op = "%" ->
+                let rest = skipCommentsAndNewlines rest
                 match parseMultExpression rest with
                 | Ok(right, remaining) -> Ok(BinaryOp(left, op, right), remaining)
                 | Error err -> Error err
@@ -236,8 +248,8 @@ let parse (tokens: Token list) : Result<Program, ParseError> =
             | Error err -> Error err
 
         and parseUnaryExpression (tokens: Token list) : Result<Expression * Token list, ParseError> =
+            let tokens = skipCommentsAndNewlines tokens
             match tokens with
-            | Comment _ :: rest -> parseUnaryExpression rest
             | Operator op :: rest when op = "!" || op = "-" ->
                 match parseUnaryExpression rest with
                 | Ok(expr, remaining) -> Ok(UnaryOp(op, expr), remaining)
@@ -245,6 +257,7 @@ let parse (tokens: Token list) : Result<Program, ParseError> =
             | _ -> parsePrimaryExpression tokens
 
         and parsePrimaryExpression (tokens: Token list) : Result<Expression * Token list, ParseError> =
+            let tokens = skipCommentsAndNewlines tokens
             match tokens with
             | Number n :: rest -> Ok(NumberLiteral n, rest)
             | String s :: rest -> Ok(StringLiteral s, rest)
