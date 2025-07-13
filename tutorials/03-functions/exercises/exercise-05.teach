@@ -1,0 +1,31 @@
+// Exercise 5: Mini Calculator
+// Create a set of functions that work together to form a calculator
+
+// TODO: Create functions for basic operations:
+// - add(a, b): returns a + b
+// - subtract(a, b): returns a - b
+// - multiply(a, b): returns a * b
+// - divide(a, b): returns a / b
+
+// TODO: Create a function called 'displayOperation' that takes three parameters:
+// - operation (string): the operation name (like "Addition")
+// - a (number): first number
+// - b (number): second number
+// - result (number): the result of the operation
+// This function should print something like "Addition: 5 + 3 = 8"
+
+// TODO: Create a function called 'runCalculator' that demonstrates all operations
+// with the same two numbers
+
+function main() {
+    // TODO: Test your calculator functions
+    // Example:
+    // runCalculator(12, 4);
+    // runCalculator(7, 3);
+    
+    // You can also test individual operations:
+    // let sum = add(10, 5);
+    // displayOperation("Addition", 10, 5, sum);
+}
+
+main();

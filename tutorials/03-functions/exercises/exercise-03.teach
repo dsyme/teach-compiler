@@ -1,0 +1,27 @@
+// Exercise 3: Number Analyzer
+// Write functions that analyze numbers in different ways
+
+// TODO: Create a function called 'isPositive' that takes a number
+// and returns true if it's positive, false otherwise
+
+// TODO: Create a function called 'absolute' that takes a number
+// and returns its absolute value (positive version)
+
+// TODO: Create a function called 'analyzeNumber' that takes a number
+// and prints information about it (positive/negative, absolute value, etc.)
+
+function main() {
+    // TODO: Test your functions with different numbers
+    // Example:
+    // let positive = isPositive(5);
+    // print("Is 5 positive? " + toString(positive));
+    // 
+    // let absValue = absolute(-8);
+    // print("Absolute value of -8: " + toString(absValue));
+    // 
+    // analyzeNumber(10);
+    // analyzeNumber(-15);
+    // analyzeNumber(0);
+}
+
+main();

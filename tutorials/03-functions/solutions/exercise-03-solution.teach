@@ -1,0 +1,54 @@
+// Solution to Exercise 3: Number Analyzer
+
+function isPositive(number) {
+    return number > 0;
+}
+
+function absolute(number) {
+    if (number < 0) {
+        return -number;
+    } else {
+        return number;
+    }
+}
+
+function analyzeNumber(number) {
+    print("Analyzing number: " + toString(number));
+    
+    if (isPositive(number)) {
+        print("  This number is positive");
+    } else {
+        if (number == 0) {
+            print("  This number is zero");
+        } else {
+            print("  This number is negative");
+        }
+    }
+    
+    let absValue = absolute(number);
+    print("  Absolute value: " + toString(absValue));
+    print("");
+}
+
+function main() {
+    // Test individual functions
+    let positive = isPositive(5);
+    print("Is 5 positive? " + toString(positive));
+    
+    let negative = isPositive(-3);
+    print("Is -3 positive? " + toString(negative));
+    
+    let absValue = absolute(-8);
+    print("Absolute value of -8: " + toString(absValue));
+    
+    print("");
+    
+    // Test the analysis function
+    analyzeNumber(10);
+    analyzeNumber(-15);
+    analyzeNumber(0);
+    analyzeNumber(7);
+    analyzeNumber(-2);
+}
+
+main();

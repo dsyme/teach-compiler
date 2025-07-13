@@ -1,0 +1,19 @@
+// Example 1: Basic Function
+// This example shows how to create and call a simple function
+
+function greet(name) {
+    return "Hello, " + name + "!";
+}
+
+function main() {
+    // Call the function with different arguments
+    let message1 = greet("Alice");
+    let message2 = greet("Bob");
+    let message3 = greet("Charlie");
+    
+    print(message1);
+    print(message2);
+    print(message3);
+}
+
+main();

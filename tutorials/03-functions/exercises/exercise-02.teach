@@ -1,0 +1,22 @@
+// Exercise 2: Rectangle Area Calculator
+// Write a function that calculates the area of a rectangle
+
+// TODO: Create a function called 'calculateRectangleArea' that takes two parameters:
+// - width (number): The width of the rectangle
+// - height (number): The height of the rectangle
+// The function should return the area (width * height)
+
+// TODO: Create a function called 'displayRectangleInfo' that takes width and height
+// and prints both the dimensions and the calculated area
+
+function main() {
+    // TODO: Test your functions with different rectangles
+    // Example:
+    // let area1 = calculateRectangleArea(5, 3);
+    // print("Rectangle area: " + toString(area1));
+    // 
+    // displayRectangleInfo(10, 7);
+    // displayRectangleInfo(4, 4);
+}
+
+main();

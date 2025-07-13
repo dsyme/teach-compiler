@@ -1,0 +1,29 @@
+// Solution to Exercise 2: Rectangle Area Calculator
+
+function calculateRectangleArea(width, height) {
+    return width * height;
+}
+
+function displayRectangleInfo(width, height) {
+    let area = calculateRectangleArea(width, height);
+    print("Rectangle " + toString(width) + " × " + toString(height) + " has area: " + toString(area));
+}
+
+function main() {
+    // Test individual area calculations
+    let area1 = calculateRectangleArea(5, 3);
+    print("Rectangle area: " + toString(area1));
+    
+    let area2 = calculateRectangleArea(8, 6);
+    print("Rectangle area: " + toString(area2));
+    
+    print("");
+    
+    // Test the display function
+    displayRectangleInfo(10, 7);
+    displayRectangleInfo(4, 4);
+    displayRectangleInfo(12, 3);
+    displayRectangleInfo(15, 2);
+}
+
+main();

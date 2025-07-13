@@ -1,0 +1,20 @@
+// Solution to Exercise 1: Personal Greeting Function
+
+function createGreeting(name, age) {
+    return "Hello, " + name + "! You are " + toString(age) + " years old.";
+}
+
+function main() {
+    let message1 = createGreeting("Alice", 16);
+    let message2 = createGreeting("Bob", 14);
+    let message3 = createGreeting("Charlie", 17);
+    
+    print(message1);
+    print(message2);
+    print(message3);
+    
+    // Alternative approach - directly using the function result
+    print(createGreeting("Diana", 15));
+}
+
+main();

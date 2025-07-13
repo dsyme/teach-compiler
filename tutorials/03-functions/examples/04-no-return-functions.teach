@@ -1,0 +1,34 @@
+// Example 4: Functions without Return Values
+// This example shows functions that perform actions but don't return values
+
+function displayWelcome() {
+    print("=== Welcome to the Teach Programming Language! ===");
+    print("Functions help you organize your code!");
+    print("Let's learn together.");
+}
+
+function displaySeparator() {
+    print("----------------------------------------");
+}
+
+function displayStudentInfo(name, age, grade) {
+    print("Student Information:");
+    print("Name: " + name);
+    print("Age: " + toString(age));
+    print("Grade: " + toString(grade));
+}
+
+function main() {
+    displayWelcome();
+    displaySeparator();
+    
+    displayStudentInfo("Alice", 16, 10);
+    displaySeparator();
+    
+    displayStudentInfo("Bob", 15, 9);
+    displaySeparator();
+    
+    print("Thanks for learning functions!");
+}
+
+main();

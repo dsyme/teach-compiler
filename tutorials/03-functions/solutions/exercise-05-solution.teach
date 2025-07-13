@@ -1,0 +1,68 @@
+// Solution to Exercise 5: Mini Calculator
+
+function add(a, b) {
+    return a + b;
+}
+
+function subtract(a, b) {
+    return a - b;
+}
+
+function multiply(a, b) {
+    return a * b;
+}
+
+function divide(a, b) {
+    return a / b;
+}
+
+function displayOperation(operation, a, b, result) {
+    let operatorSymbol = "";
+    
+    if (operation == "Addition") {
+        operatorSymbol = "+";
+    } else if (operation == "Subtraction") {
+        operatorSymbol = "-";
+    } else if (operation == "Multiplication") {
+        operatorSymbol = "*";
+    } else if (operation == "Division") {
+        operatorSymbol = "/";
+    }
+    
+    print(operation + ": " + toString(a) + " " + operatorSymbol + " " + toString(b) + " = " + toString(result));
+}
+
+function runCalculator(a, b) {
+    print("=== Calculator Results for " + toString(a) + " and " + toString(b) + " ===");
+    
+    let sum = add(a, b);
+    displayOperation("Addition", a, b, sum);
+    
+    let difference = subtract(a, b);
+    displayOperation("Subtraction", a, b, difference);
+    
+    let product = multiply(a, b);
+    displayOperation("Multiplication", a, b, product);
+    
+    let quotient = divide(a, b);
+    displayOperation("Division", a, b, quotient);
+    
+    print("");
+}
+
+function main() {
+    // Test the calculator with different numbers
+    runCalculator(12, 4);
+    runCalculator(7, 3);
+    runCalculator(20, 5);
+    
+    // Test individual operations
+    print("=== Individual Operation Tests ===");
+    let sum = add(10, 5);
+    displayOperation("Addition", 10, 5, sum);
+    
+    let product = multiply(6, 7);
+    displayOperation("Multiplication", 6, 7, product);
+}
+
+main();

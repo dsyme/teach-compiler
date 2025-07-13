@@ -1,0 +1,18 @@
+// Exercise 1: Personal Greeting Function
+// Write a function that creates a personalized greeting message
+
+// TODO: Create a function called 'createGreeting' that takes two parameters:
+// - name (string): The person's name
+// - age (number): The person's age
+// The function should return a string like "Hello, [name]! You are [age] years old."
+
+function main() {
+    // TODO: Test your function with different names and ages
+    // Example calls:
+    // let message1 = createGreeting("Alice", 16);
+    // let message2 = createGreeting("Bob", 14);
+    // print(message1);
+    // print(message2);
+}
+
+main();

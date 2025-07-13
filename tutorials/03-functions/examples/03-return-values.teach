@@ -1,0 +1,37 @@
+// Example 3: Functions with Return Values
+// This example demonstrates how functions can return different types of values
+
+function calculateCircleArea(radius) {
+    let pi = 3.14159;
+    return pi * radius * radius;
+}
+
+function createFullName(firstName, lastName) {
+    return firstName + " " + lastName;
+}
+
+function isEven(number) {
+    return (number % 2) == 0;
+}
+
+function main() {
+    // Function returning a number
+    let radius = 5;
+    let area = calculateCircleArea(radius);
+    print("Circle with radius " + toString(radius) + " has area: " + toString(area));
+    
+    // Function returning a string
+    let fullName = createFullName("John", "Smith");
+    print("Full name: " + fullName);
+    
+    // Function returning a boolean
+    let number = 8;
+    let even = isEven(number);
+    print("Is " + toString(number) + " even? " + toString(even));
+    
+    number = 7;
+    even = isEven(number);
+    print("Is " + toString(number) + " even? " + toString(even));
+}
+
+main();

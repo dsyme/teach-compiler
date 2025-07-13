@@ -1,0 +1,35 @@
+// Example 2: Math Functions
+// This example shows functions that perform mathematical operations
+
+function add(a, b) {
+    return a + b;
+}
+
+function subtract(a, b) {
+    return a - b;
+}
+
+function multiply(a, b) {
+    return a * b;
+}
+
+function divide(a, b) {
+    return a / b;
+}
+
+function main() {
+    let x = 15;
+    let y = 4;
+    
+    print("=== Math Operations ===");
+    print("x = " + toString(x));
+    print("y = " + toString(y));
+    print("");
+    
+    print("Addition: " + toString(x) + " + " + toString(y) + " = " + toString(add(x, y)));
+    print("Subtraction: " + toString(x) + " - " + toString(y) + " = " + toString(subtract(x, y)));
+    print("Multiplication: " + toString(x) + " * " + toString(y) + " = " + toString(multiply(x, y)));
+    print("Division: " + toString(x) + " / " + toString(y) + " = " + toString(divide(x, y)));
+}
+
+main();

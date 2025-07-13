@@ -1,0 +1,26 @@
+// Exercise 4: String Utilities
+// Write functions that work with strings
+
+// TODO: Create a function called 'repeatString' that takes a string and a number
+// and returns the string repeated that many times
+
+// TODO: Create a function called 'createInitials' that takes a first name and last name
+// and returns the initials (first letter of each name)
+
+// TODO: Create a function called 'stringLength' that takes a string
+// and returns an approximation of its length (you can be creative here!)
+
+function main() {
+    // TODO: Test your functions with different strings
+    // Example:
+    // let repeated = repeatString("Hello! ", 3);
+    // print("Repeated: " + repeated);
+    // 
+    // let initials = createInitials("John", "Smith");
+    // print("Initials: " + initials);
+    // 
+    // let length = stringLength("Programming");
+    // print("Length: " + toString(length));
+}
+
+main();
