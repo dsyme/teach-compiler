@@ -1,0 +1,27 @@
+// Exercise 4: Countdown Timer
+// Write a program that creates a countdown timer from any starting number to 0
+
+// Your task:
+// 1. Ask the user for a starting number
+// 2. Use a while loop to count down from that number to 0
+// 3. Display each number with a message
+// 4. When you reach 0, display "Time's up!"
+// 5. Make sure to handle negative numbers appropriately
+
+// Example output:
+// Enter starting number for countdown: 5
+// Starting countdown:
+// 5
+// 4
+// 3
+// 2
+// 1
+// 0
+// Time's up!
+
+// TODO: Write your solution here
+function main() {
+    // Your code goes here
+}
+
+main();

@@ -1,0 +1,52 @@
+// Basic while loops - introduction to repetition
+// This example shows the fundamental structure of while loops
+
+function main() {
+    print("=== Basic While Loop Examples ===");
+    print("");
+    
+    // Example 1: Simple counting loop
+    print("1. Counting from 1 to 5:");
+    let count = 1;
+    while (count <= 5) {
+        print("Count: " + toString(count));
+        count = count + 1;
+    }
+    print("");
+    
+    // Example 2: Countdown
+    print("2. Countdown from 5 to 1:");
+    let countdown = 5;
+    while (countdown >= 1) {
+        print("T-minus " + toString(countdown));
+        countdown = countdown - 1;
+    }
+    print("Blast off! 🚀");
+    print("");
+    
+    // Example 3: Counting by different amounts
+    print("3. Counting by 2s from 2 to 10:");
+    let even = 2;
+    while (even <= 10) {
+        print("Even number: " + toString(even));
+        even = even + 2;
+    }
+    print("");
+    
+    // Example 4: Using loops with conditions
+    print("4. Loop with conditional logic:");
+    let number = 1;
+    while (number <= 10) {
+        if (number % 2 == 0) {
+            print(toString(number) + " is even");
+        } else {
+            print(toString(number) + " is odd");
+        }
+        number = number + 1;
+    }
+    
+    print("");
+    print("All examples completed!");
+}
+
+main();

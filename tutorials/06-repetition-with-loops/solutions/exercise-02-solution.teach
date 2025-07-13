@@ -1,0 +1,35 @@
+// Solution for Exercise 2: Sum Calculator
+// This solution demonstrates the accumulator pattern with loops
+
+function main() {
+    print("=== Sum Calculator ===");
+    
+    // Get number from user
+    let n = toNumber(input("Enter a positive number: "));
+    
+    // Input validation
+    if (n <= 0) {
+        print("Please enter a positive number!");
+        return;
+    }
+    
+    // Calculate sum using accumulator pattern
+    print("Calculating sum from 1 to " + toString(n) + ":");
+    
+    let sum = 0;
+    let current = 1;
+    
+    while (current <= n) {
+        sum = sum + current;
+        print("Adding " + toString(current) + ", total: " + toString(sum));
+        current = current + 1;
+    }
+    
+    print("Final sum: " + toString(sum));
+    
+    // Bonus: Show the mathematical formula
+    let formulaResult = n * (n + 1) / 2;
+    print("(Verification using formula n*(n+1)/2: " + toString(formulaResult) + ")");
+}
+
+main();

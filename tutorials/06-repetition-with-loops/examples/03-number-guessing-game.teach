@@ -1,0 +1,58 @@
+// Number guessing game - interactive loop example
+// This example demonstrates loops in a fun, engaging way
+
+function main() {
+    print("=== Number Guessing Game ===");
+    print("I'm thinking of a number between 1 and 100.");
+    print("Can you guess it?");
+    print("");
+    
+    let secretNumber = 42;
+    let guess = 0;
+    let attempts = 0;
+    let maxAttempts = 10;
+    
+    while (guess != secretNumber && attempts < maxAttempts) {
+        guess = toNumber(input("Enter your guess (attempt " + toString(attempts + 1) + "/" + toString(maxAttempts) + "): "));
+        attempts = attempts + 1;
+        
+        if (guess < secretNumber) {
+            print("Too low! Try a higher number.");
+        } else if (guess > secretNumber) {
+            print("Too high! Try a lower number.");
+        } else {
+            print("🎉 Congratulations! You guessed it! 🎉");
+            print("The number was " + toString(secretNumber));
+            print("It took you " + toString(attempts) + " attempts.");
+            
+            if (attempts <= 3) {
+                print("Amazing! You're a guessing master!");
+            } else if (attempts <= 6) {
+                print("Good job! You got it in reasonable time.");
+            } else {
+                print("You got it! Practice makes perfect.");
+            }
+        }
+        
+        // Give hints after several attempts
+        if (attempts >= 5 && guess != secretNumber) {
+            if (secretNumber % 2 == 0) {
+                print("Hint: The number is even.");
+            } else {
+                print("Hint: The number is odd.");
+            }
+        }
+    }
+    
+    if (guess != secretNumber) {
+        print("");
+        print("Sorry, you've run out of attempts!");
+        print("The secret number was " + toString(secretNumber));
+        print("Better luck next time!");
+    }
+    
+    print("");
+    print("Thanks for playing!");
+}
+
+main();

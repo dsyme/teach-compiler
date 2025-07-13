@@ -1,0 +1,29 @@
+// Solution for Exercise 3: Even Number Finder
+// This solution demonstrates loops with conditional logic and counting
+
+function main() {
+    print("=== Even Number Finder ===");
+    print("Finding even numbers between 1 and 50:");
+    
+    let number = 1;
+    let evenCount = 0;
+    
+    while (number <= 50) {
+        if (number % 2 == 0) {
+            print(toString(number));
+            evenCount = evenCount + 1;
+        }
+        number = number + 1;
+    }
+    
+    print("Found " + toString(evenCount) + " even numbers.");
+    
+    // Bonus: Show some statistics
+    print("");
+    print("Statistics:");
+    print("- Total numbers checked: 50");
+    print("- Even numbers found: " + toString(evenCount));
+    print("- Odd numbers: " + toString(50 - evenCount));
+}
+
+main();

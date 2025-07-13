@@ -1,0 +1,54 @@
+// Solution for Exercise 5: Interactive Shopping List
+// This solution demonstrates loops with user input and string accumulation
+
+function main() {
+    print("=== Interactive Shopping List ===");
+    print("Welcome to the Shopping List Manager!");
+    print("Enter items for your shopping list (type 'done' to finish):");
+    print("");
+    
+    let itemCount = 0;
+    let shoppingList = "";
+    let userInput = "";
+    
+    while (userInput != "done") {
+        itemCount = itemCount + 1;
+        userInput = input("Item " + toString(itemCount) + ": ");
+        
+        if (userInput != "done") {
+            print("Added: " + userInput);
+            
+            // Build the shopping list string
+            shoppingList = shoppingList + toString(itemCount) + ". " + userInput + "\n";
+        } else {
+            // User typed "done", so decrement count
+            itemCount = itemCount - 1;
+        }
+    }
+    
+    // Display final results
+    print("");
+    if (itemCount == 0) {
+        print("No items were added to your shopping list.");
+    } else {
+        print("Your shopping list:");
+        print(shoppingList);
+        print("Total items: " + toString(itemCount));
+    }
+    
+    // Bonus: Provide helpful messages
+    if (itemCount > 0) {
+        print("");
+        print("Happy shopping! 🛒");
+        
+        if (itemCount <= 3) {
+            print("That's a nice, manageable list!");
+        } else if (itemCount <= 10) {
+            print("Quite a few items - don't forget your shopping bags!");
+        } else {
+            print("That's a big shopping trip! You might want to organize by store sections.");
+        }
+    }
+}
+
+main();

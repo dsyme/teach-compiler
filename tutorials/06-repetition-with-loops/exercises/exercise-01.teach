@@ -1,0 +1,25 @@
+// Exercise 1: Number Printer
+// Write a program that asks the user for a number N and prints all numbers from 1 to N
+
+// Your task:
+// 1. Ask the user to enter a positive number
+// 2. Use a while loop to print all numbers from 1 to that number
+// 3. Each number should be on a separate line
+// 4. Add appropriate messages for the user
+
+// Example output:
+// Enter a positive number: 5
+// Printing numbers from 1 to 5:
+// 1
+// 2
+// 3
+// 4
+// 5
+// Done!
+
+// TODO: Write your solution here
+function main() {
+    // Your code goes here
+}
+
+main();

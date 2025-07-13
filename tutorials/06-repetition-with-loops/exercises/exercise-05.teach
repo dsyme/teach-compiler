@@ -1,0 +1,36 @@
+// Exercise 5: Interactive Shopping List
+// Write a program that lets users add items to a shopping list until they type "done"
+
+// Your task:
+// 1. Create a loop that continues until the user types "done"
+// 2. Ask the user to enter items for their shopping list
+// 3. Display each item as it's added
+// 4. Keep count of how many items are in the list
+// 5. When the user types "done", show the complete list and total count
+
+// Example output:
+// Welcome to the Shopping List Manager!
+// Enter items for your shopping list (type 'done' to finish):
+// 
+// Item 1: milk
+// Added: milk
+// Item 2: bread
+// Added: bread
+// Item 3: eggs
+// Added: eggs
+// Item 4: done
+// 
+// Your shopping list:
+// 1. milk
+// 2. bread
+// 3. eggs
+// Total items: 3
+
+// Challenge: Try to display the complete list at the end
+
+// TODO: Write your solution here
+function main() {
+    // Your code goes here
+}
+
+main();

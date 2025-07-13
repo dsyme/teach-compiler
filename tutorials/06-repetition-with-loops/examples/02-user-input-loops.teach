@@ -1,0 +1,49 @@
+// User input loops - creating interactive programs with loops
+// This example shows how to use loops with user input for interactive programs
+
+function main() {
+    print("=== User Input Loop Examples ===");
+    print("");
+    
+    // Example 1: Simple menu system
+    print("1. Simple Calculator Menu:");
+    let choice = "";
+    
+    while (choice != "quit") {
+        print("");
+        print("--- Calculator ---");
+        print("Options: add, subtract, multiply, divide, quit");
+        choice = input("Enter your choice: ");
+        
+        if (choice == "add") {
+            let a = toNumber(input("Enter first number: "));
+            let b = toNumber(input("Enter second number: "));
+            print("Result: " + toString(a + b));
+        } else if (choice == "subtract") {
+            let a = toNumber(input("Enter first number: "));
+            let b = toNumber(input("Enter second number: "));
+            print("Result: " + toString(a - b));
+        } else if (choice == "multiply") {
+            let a = toNumber(input("Enter first number: "));
+            let b = toNumber(input("Enter second number: "));
+            print("Result: " + toString(a * b));
+        } else if (choice == "divide") {
+            let a = toNumber(input("Enter first number: "));
+            let b = toNumber(input("Enter second number: "));
+            if (b != 0) {
+                print("Result: " + toString(a / b));
+            } else {
+                print("Error: Cannot divide by zero!");
+            }
+        } else if (choice == "quit") {
+            print("Goodbye!");
+        } else {
+            print("Invalid choice! Please try again.");
+        }
+    }
+    
+    print("");
+    print("Calculator program ended.");
+}
+
+main();
