@@ -4,7 +4,7 @@
 function main() {
     // Creating variables with different types
     let name = "Alice";
-    let age = 25;
+    var age = 25;
     let isStudent = true;
     
     // Using variables in print statements

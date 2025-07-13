@@ -6,7 +6,7 @@ open Teach.Lexer
 open Teach.Parser
 
 [<Fact>]
-let ``parse simple assignment`` () =
+let ``parse simple variable reassignment`` () =
     let tokens = [ Token.Identifier "x"; Operator "="; Number 5.0; EOF ]
     let result = parse tokens
 

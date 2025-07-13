@@ -133,15 +133,10 @@ Teach supports three primary data types:
 ## Variables and Assignment
 
 ### Variable Assignment
-Variables can be created through direct assignment or explicit declaration:
+Variables must be created through explicit declaration:
 
 ```teach
-// Direct assignment (legacy style)
-x = 42;
-name = "Alice";
-isReady = true;
-
-// Explicit declarations (recommended)
+// Explicit declarations
 let x = 42;
 var name = "Alice";
 let isReady = true;
@@ -191,7 +186,6 @@ print(sum);  // Outputs: 30
 ### Variable Scope
 - Variables declared with `let` are block-scoped
 - Variables declared with `var` are function-scoped
-- Direct assignment creates function-scoped variables
 - Global variables are accessible throughout the program
 - Function parameters are local to the function
 

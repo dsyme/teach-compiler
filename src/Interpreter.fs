@@ -371,8 +371,11 @@ and executeStatement (env: Environment) (stmt: Statement) : Result<Value option,
     | Assignment(name, expr) ->
         match evaluateExpression env expr with
         | Ok value ->
-            env.[name] <- value
-            Ok None
+            if env.ContainsKey name then
+                env.[name] <- value
+                Ok None
+            else
+                Error (UndefinedVariable(name, None))
         | Error err -> Error err
     | LetDeclaration(name, expr) ->
         match evaluateExpression env expr with

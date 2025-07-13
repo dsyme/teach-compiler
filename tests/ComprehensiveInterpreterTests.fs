@@ -37,9 +37,9 @@ let ``interpret recursive function`` () =
 [<Fact>]
 let ``interpret variable scoping in functions`` () =
     let program = [
-        Assignment ("x", NumberLiteral 10.0);
+        VarDeclaration ("x", NumberLiteral 10.0);
         FunctionDef ("test", [], [
-            Assignment ("x", NumberLiteral 20.0);
+            VarDeclaration ("x", NumberLiteral 20.0);
             ReturnStatement (Some (Identifier "x"))
         ]);
         Expression (FunctionCall ("test", []))
@@ -89,7 +89,7 @@ let ``interpret boolean logic expressions`` () =
 [<Fact>]
 let ``interpret string operations`` () =
     let program = [
-        Assignment ("greeting", BinaryOp (StringLiteral "Hello", "+", StringLiteral " World"));
+        VarDeclaration ("greeting", BinaryOp (StringLiteral "Hello", "+", StringLiteral " World"));
         Expression (FunctionCall ("length", [Identifier "greeting"]));
         Expression (FunctionCall ("toUpper", [Identifier "greeting"]));
         Expression (FunctionCall ("toLower", [Identifier "greeting"]))
@@ -101,8 +101,8 @@ let ``interpret string operations`` () =
 [<Fact>]
 let ``interpret while loop`` () =
     let program = [
-        Assignment ("i", NumberLiteral 0.0);
-        Assignment ("sum", NumberLiteral 0.0);
+        VarDeclaration ("i", NumberLiteral 0.0);
+        VarDeclaration ("sum", NumberLiteral 0.0);
         WhileStatement (
             BinaryOp (Identifier "i", "<", NumberLiteral 5.0),
             [
@@ -118,7 +118,7 @@ let ``interpret while loop`` () =
 [<Fact>]
 let ``interpret for loop with calculations`` () =
     let program = [
-        Assignment ("total", NumberLiteral 0.0);
+        VarDeclaration ("total", NumberLiteral 0.0);
         ForStatement ("i", NumberLiteral 1.0, NumberLiteral 5.0, [
             Assignment ("total", BinaryOp (Identifier "total", "+", 
                 BinaryOp (Identifier "i", "*", Identifier "i")))
@@ -134,8 +134,8 @@ let ``interpret nested control structures`` () =
         ForStatement ("i", NumberLiteral 1.0, NumberLiteral 3.0, [
             IfStatement (
                 BinaryOp (Identifier "i", "==", NumberLiteral 2.0),
-                [Assignment ("x", NumberLiteral 10.0)],
-                Some [Assignment ("x", NumberLiteral 20.0)]
+                [VarDeclaration ("x", NumberLiteral 10.0)],
+                Some [VarDeclaration ("x", NumberLiteral 20.0)]
             )
         ])
     ]
@@ -160,7 +160,7 @@ let ``interpret all built-in math functions`` () =
 [<Fact>]
 let ``interpret all built-in string functions`` () =
     let program = [
-        Assignment ("text", StringLiteral "Hello World");
+        VarDeclaration ("text", StringLiteral "Hello World");
         Expression (FunctionCall ("length", [Identifier "text"]));
         Expression (FunctionCall ("toUpper", [Identifier "text"]));
         Expression (FunctionCall ("toLower", [Identifier "text"]));
