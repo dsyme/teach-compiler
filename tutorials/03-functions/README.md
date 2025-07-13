@@ -307,6 +307,18 @@ function isInRange(value, min, max) {
 }
 ```
 
+## Examples
+
+For practical examples of the concepts covered in this tutorial, check out the `examples/` directory:
+
+- **`01-basic-function-creation.teach`** - Simple function definition and calling
+- **`02-functions-with-parameters.teach`** - Functions that accept parameters
+- **`03-functions-with-return-values.teach`** - Functions that return values
+- **`04-multiple-parameters.teach`** - Functions with multiple parameters
+- **`05-helper-functions.teach`** - Using functions to organize code
+
+Each example includes comments explaining the concepts and demonstrates best practices for writing functions in Teach.
+
 ## Exercises
 
 ### Exercise 1: Basic Function Creation

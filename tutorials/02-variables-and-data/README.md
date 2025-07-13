@@ -265,6 +265,54 @@ main();
    let result = "5" + 3;  // Results in "53", not 8
    ```
 
+## Examples
+
+For practical examples of the concepts covered in this tutorial, check out the `examples/` directory:
+
+- **`01-variable-declarations.teach`** - Basic variable creation with `let`
+- **`02-data-types.teach`** - Working with numbers, strings, and booleans
+- **`03-variable-reassignment.teach`** - Changing variable values
+- **`04-basic-operations.teach`** - Mathematical and string operations
+- **`05-practical-examples.teach`** - Real-world variable usage
+
+Each example includes comments explaining the concepts and demonstrates best practices for working with variables in Teach.
+
+## Exercises
+
+### Exercise 1: Basic Variable Creation
+Create variables to store your personal information:
+- Your name (string)
+- Your age (number)
+- Whether you like programming (boolean)
+- Print all three variables
+
+### Exercise 2: Mathematical Operations
+Create a program that:
+- Stores two numbers in variables
+- Calculates their sum, difference, product, and quotient
+- Displays the results using meaningful messages
+
+### Exercise 3: String Manipulation
+Create variables for:
+- Your first name
+- Your last name
+- Combine them into a full name
+- Create a greeting message using the full name
+
+### Exercise 4: Data Type Conversion
+Practice converting between data types:
+- Create a number variable
+- Convert it to a string and print it
+- Create a string that represents a number
+- Experiment with what happens when you add them
+
+### Exercise 5: Variable Reassignment
+Create a program that:
+- Declares a variable with an initial value
+- Changes its value several times
+- Prints the variable after each change
+- Demonstrates how variables can evolve during program execution
+
 ## Key Takeaways
 
 - Variables are containers that store data
