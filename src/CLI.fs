@@ -124,6 +124,9 @@ let repl () =
         let input = System.Console.ReadLine()
         
         match input with
+        | null -> 
+            printfn "Goodbye!"
+            0
         | "exit" | "quit" -> 
             printfn "Goodbye!"
             0
