@@ -17,128 +17,132 @@
 
 ## Quick Start
 
+> **⚠️ Pre-Release Notice:** Teach is currently in pre-release development. The v1.0.0 release with package manager support is coming soon. For now, please use the build-from-source method below.
+
 **👩‍🏫 For Teachers and Students:**
 
-The fastest way to get started with Teach is through our one-line installers:
+The current way to get started with Teach is by building from source:
 
-**Windows (PowerShell):**
-```powershell
-iwr https://raw.githubusercontent.com/githubnext/dsyme-swarm2/main/scripts/install.ps1 -useb | iex
-```
+**Prerequisites:**
+- [.NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) or later
 
-**macOS/Linux (Terminal):**
+**Quick Build and Run:**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/githubnext/dsyme-swarm2/main/scripts/install.sh | bash
+# Clone the repository
+git clone https://github.com/githubnext/dsyme-swarm2.git
+cd dsyme-swarm2
+
+# Build the project
+dotnet build src/Teach.fsproj
+
+# Run your first program
+dotnet run --project src/Teach.fsproj -- examples/hello.teach
+
+# Try interactive mode
+dotnet run --project src/Teach.fsproj -- --interactive
 ```
 
 **🛠️ For IT Administrators:**
 
-Choose package managers for easier deployment and management:
-- **Windows:** Chocolatey (`choco install teach`)
-- **macOS:** Homebrew (`brew install teach`)
-- **Linux:** APT/YUM packages (see [deployment section](#educational-environment-deployment))
+> **Coming Soon:** Package manager support for Windows (Chocolatey), macOS (Homebrew), and Linux (APT/YUM) will be available with the v1.0.0 release.
 
 ---
 
 ## Installation Methods
 
-### Method 1: Package Managers (Recommended)
+### Method 1: Build from Source (Current Method)
 
-Package managers provide the easiest installation and automatic updates.
+Since Teach is in pre-release development, the recommended installation method is building from source.
 
-#### Windows - Chocolatey
+#### Prerequisites
 
-1. **Install Chocolatey** (if not already installed):
-   - Open PowerShell as Administrator
-   - Run: `Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))`
+- [.NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) or later
+- Git (for cloning the repository)
+- Basic familiarity with command line/terminal
 
-2. **Install Teach:**
-   ```powershell
-   choco install teach
-   ```
+#### Step-by-Step Installation
 
-3. **Verify installation:**
-   ```powershell
-   teach --help
-   ```
-
-#### macOS - Homebrew
-
-1. **Install Homebrew** (if not already installed):
+1. **Clone the repository:**
    ```bash
-   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+   git clone https://github.com/githubnext/dsyme-swarm2.git
+   cd dsyme-swarm2
    ```
 
-2. **Install Teach:**
+2. **Build the project:**
    ```bash
-   brew tap githubnext/dsyme-swarm2
-   brew install teach
+   dotnet build src/Teach.fsproj
    ```
 
-3. **Verify installation:**
+3. **Test the installation:**
    ```bash
-   teach --help
+   dotnet run --project src/Teach.fsproj -- --help
    ```
 
-#### Linux - APT (Ubuntu/Debian)
-
-1. **Add repository:**
+4. **Run your first program:**
    ```bash
-   # Download and install repository key
-   wget -qO - https://github.com/githubnext/dsyme-swarm2/releases/download/v1.0.0/teach-repo-key.gpg | sudo apt-key add -
-   
-   # Add repository
-   echo "deb [arch=amd64] https://github.com/githubnext/dsyme-swarm2/releases/download/v1.0.0/apt stable main" | sudo tee /etc/apt/sources.list.d/teach.list
+   dotnet run --project src/Teach.fsproj -- examples/hello.teach
    ```
 
-2. **Install Teach:**
+5. **Try interactive mode:**
    ```bash
-   sudo apt update
-   sudo apt install teach
+   dotnet run --project src/Teach.fsproj -- --interactive
    ```
 
-3. **Verify installation:**
-   ```bash
-   teach --help
-   ```
+#### Optional: Create a Global Command
 
-### Method 2: Direct Download
-
-For environments without package managers or when you need specific versions.
-
-#### Step 1: Download
-
-Visit the [releases page](https://github.com/githubnext/dsyme-swarm2/releases) and download the appropriate file for your system:
-
-- **Windows:** `Teach-1.0.0-windows-x64.zip`
-- **macOS (Intel):** `Teach-1.0.0-macos-x64.tar.gz`
-- **macOS (Apple Silicon):** `Teach-1.0.0-macos-arm64.tar.gz`
-- **Linux:** `Teach-1.0.0-linux-x64.tar.gz`
-
-#### Step 2: Extract and Install
+To make `teach` available globally on your system:
 
 **Windows:**
-1. Right-click the downloaded ZIP file and select "Extract All"
-2. Choose `C:\Program Files\Teach` as the destination
-3. Add `C:\Program Files\Teach` to your PATH environment variable:
-   - Press `Windows + X` and select "System"
-   - Click "Advanced system settings"
-   - Click "Environment Variables"
-   - Under "System variables," find "Path" and click "Edit"
-   - Click "New" and add `C:\Program Files\Teach`
-   - Click "OK" to save
+```powershell
+# Publish self-contained executable
+dotnet publish -c Release -r win-x64 --self-contained src/Teach.fsproj
 
-**macOS:**
-1. Open Terminal and navigate to your Downloads folder
-2. Extract the file: `tar -xzf Teach-1.0.0-macos-x64.tar.gz`
-3. Move to applications: `sudo mv macos-x64/Teach /usr/local/bin/teach`
-4. Make executable: `sudo chmod +x /usr/local/bin/teach`
+# Copy to a directory in your PATH
+copy bin\Release\net8.0\win-x64\publish\Teach.exe "C:\Program Files\Teach\teach.exe"
 
-**Linux:**
-1. Open Terminal and navigate to your Downloads folder
-2. Extract the file: `tar -xzf Teach-1.0.0-linux-x64.tar.gz`
-3. Move to system path: `sudo mv linux-x64/Teach /usr/local/bin/teach`
-4. Make executable: `sudo chmod +x /usr/local/bin/teach`
+# Add C:\Program Files\Teach to your PATH environment variable
+```
+
+**macOS/Linux:**
+```bash
+# Publish self-contained executable
+dotnet publish -c Release -r linux-x64 --self-contained src/Teach.fsproj  # or osx-x64 for macOS
+
+# Copy to global location
+sudo cp bin/Release/net8.0/linux-x64/publish/Teach /usr/local/bin/teach
+sudo chmod +x /usr/local/bin/teach
+
+# Now you can use 'teach' globally
+teach --help
+```
+
+### Method 2: Package Managers (Coming Soon)
+
+> **📦 Package Manager Support:** The following installation methods will be available with the v1.0.0 release:
+
+#### Windows - Chocolatey (Planned)
+```powershell
+# Will be available in v1.0.0
+choco install teach
+```
+
+#### macOS - Homebrew (Planned)
+```bash
+# Will be available in v1.0.0
+brew tap githubnext/dsyme-swarm2
+brew install teach
+```
+
+#### Linux - APT/YUM (Planned)
+```bash
+# Will be available in v1.0.0
+sudo apt install teach  # Ubuntu/Debian
+sudo dnf install teach  # Fedora/RHEL
+```
+
+### Method 3: Direct Download (Coming Soon)
+
+> **📥 Binary Downloads:** Pre-built binaries will be available on the [releases page](https://github.com/githubnext/dsyme-swarm2/releases) with the v1.0.0 release.
 
 ---
 
@@ -149,22 +153,30 @@ Visit the [releases page](https://github.com/githubnext/dsyme-swarm2/releases) a
 **System Requirements:**
 - Windows 10 or later
 - PowerShell 5.1 or later
-- .NET 8.0 Runtime (automatically installed with package managers)
+- .NET 8.0 SDK (required for building from source)
+- Git (for cloning the repository)
 
 **Installation Steps:**
 
-1. **Choose your method:**
-   - **Easy:** Use Chocolatey (recommended for most users)
-   - **Advanced:** Direct download and manual installation
+1. **Install Prerequisites:**
+   - Download and install [.NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
+   - Install [Git for Windows](https://git-scm.com/download/win)
 
-2. **For School Networks:**
-   - Contact your IT administrator for proxy settings
-   - May require administrator privileges for installation
-
-3. **Testing:**
+2. **Build from Source:**
    ```powershell
-   teach --version
-   teach examples/hello.teach
+   git clone https://github.com/githubnext/dsyme-swarm2.git
+   cd dsyme-swarm2
+   dotnet build src/Teach.fsproj
+   ```
+
+3. **For School Networks:**
+   - Contact your IT administrator for proxy settings
+   - May require administrator privileges for git clone and .NET installation
+
+4. **Testing:**
+   ```powershell
+   dotnet run --project src/Teach.fsproj -- --version
+   dotnet run --project src/Teach.fsproj -- examples/hello.teach
    ```
 
 ### macOS
@@ -173,48 +185,70 @@ Visit the [releases page](https://github.com/githubnext/dsyme-swarm2/releases) a
 - macOS 10.15 (Catalina) or later
 - Intel or Apple Silicon processor
 - Terminal access
+- Xcode Command Line Tools (for git)
 
 **Installation Steps:**
 
-1. **Choose your method:**
-   - **Easy:** Use Homebrew (recommended)
-   - **Advanced:** Direct download and manual installation
+1. **Install Prerequisites:**
+   - Download and install [.NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
+   - Install Xcode Command Line Tools: `xcode-select --install`
 
-2. **Security Settings:**
-   - On first run, you may see a security warning
-   - Go to System Preferences → Security & Privacy → General
-   - Click "Allow Anyway" next to the Teach application
-
-3. **Testing:**
+2. **Build from Source:**
    ```bash
-   teach --version
-   teach examples/hello.teach
+   git clone https://github.com/githubnext/dsyme-swarm2.git
+   cd dsyme-swarm2
+   dotnet build src/Teach.fsproj
+   ```
+
+3. **Security Settings:**
+   - No additional security configuration needed for building from source
+   - If you create a global command, you may need to allow it in System Preferences
+
+4. **Testing:**
+   ```bash
+   dotnet run --project src/Teach.fsproj -- --version
+   dotnet run --project src/Teach.fsproj -- examples/hello.teach
    ```
 
 ### Linux
 
 **System Requirements:**
 - Ubuntu 18.04+, RHEL 8+, or equivalent
-- x64 processor
+- x64 or ARM64 processor
 - Terminal access
 
 **Installation Steps:**
 
-1. **Choose your method:**
-   - **Easy:** Use APT/YUM packages (recommended)
-   - **Advanced:** Direct download and manual installation
+1. **Install Prerequisites:**
+   ```bash
+   # Ubuntu/Debian
+   wget https://packages.microsoft.com/config/ubuntu/22.04/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
+   sudo dpkg -i packages-microsoft-prod.deb
+   sudo apt update
+   sudo apt install -y dotnet-sdk-8.0 git
+   
+   # Fedora/RHEL
+   sudo dnf install -y dotnet-sdk-8.0 git
+   ```
 
-2. **Dependencies:**
-   Most distributions include required dependencies, but you may need:
+2. **Build from Source:**
+   ```bash
+   git clone https://github.com/githubnext/dsyme-swarm2.git
+   cd dsyme-swarm2
+   dotnet build src/Teach.fsproj
+   ```
+
+3. **Dependencies:**
+   Most dependencies are handled by the .NET SDK, but you may need:
    ```bash
    sudo apt install curl wget tar  # Ubuntu/Debian
    sudo dnf install curl wget tar  # Fedora/RHEL
    ```
 
-3. **Testing:**
+4. **Testing:**
    ```bash
-   teach --version
-   teach examples/hello.teach
+   dotnet run --project src/Teach.fsproj -- --version
+   dotnet run --project src/Teach.fsproj -- examples/hello.teach
    ```
 
 ---
@@ -225,21 +259,23 @@ Visit the [releases page](https://github.com/githubnext/dsyme-swarm2/releases) a
 
 #### Large-Scale Deployment
 
+> **Note:** Until v1.0.0 release, large-scale deployment requires building from source on each machine or creating custom packages.
+
 **Windows Active Directory:**
-1. Download the MSI installer from the releases page
-2. Deploy via Group Policy or SCCM
-3. Configure environment variables centrally
+1. Pre-install .NET 8.0 SDK on all machines via Group Policy
+2. Clone repository to shared location or use deployment scripts
+3. Build and deploy using PowerShell scripts
 4. Test on a subset of machines first
 
 **macOS - Jamf Pro:**
-1. Create a deployment package with the Teach installer
+1. Create deployment package with .NET 8.0 SDK and build scripts
 2. Deploy to computer groups
 3. Configure via Configuration Profiles
 4. Monitor deployment status
 
 **Linux - Configuration Management:**
 1. Use Ansible, Puppet, or Chef for automated deployment
-2. Install via package managers for easier management
+2. Install .NET 8.0 SDK and build dependencies
 3. Configure shared resources and permissions
 4. Set up monitoring and logging
 
@@ -247,8 +283,10 @@ Visit the [releases page](https://github.com/githubnext/dsyme-swarm2/releases) a
 
 **Shared Installation:**
 ```bash
-# Install system-wide
-sudo install teach /usr/local/bin/
+# Build and install system-wide
+cd dsyme-swarm2
+dotnet publish -c Release -r linux-x64 --self-contained src/Teach.fsproj
+sudo cp bin/Release/net8.0/linux-x64/publish/Teach /usr/local/bin/teach
 sudo chmod +x /usr/local/bin/teach
 
 # Create shared examples directory
@@ -257,7 +295,7 @@ sudo cp -r examples/* /usr/local/share/teach/examples/
 sudo chmod -R 755 /usr/local/share/teach/
 
 # Set up user directories
-echo 'export TEACH_EXAMPLES_DIR="/usr/local/share/teach/examples"' >> /etc/profile
+echo 'export TEACH_EXAMPLES_DIR="/usr/local/share/teach/examples"' | sudo tee -a /etc/profile
 ```
 
 **Network Security Considerations:**
@@ -288,16 +326,16 @@ mkdir -p "$HOME/teach-projects"
 #### Classroom Setup
 
 **Before Class:**
-1. Verify Teach is installed on all computers
-2. Test with a simple program: `teach examples/hello.teach`
+1. Verify Teach is built and working on all computers
+2. Test with a simple program: `dotnet run --project src/Teach.fsproj -- examples/hello.teach`
 3. Prepare example programs for the lesson
 4. Have troubleshooting contacts ready
 
 **During Class:**
-1. Start with basic commands: `teach --help`
-2. Use interactive mode for demonstrations: `teach --interactive`
+1. Start with basic commands: `dotnet run --project src/Teach.fsproj -- --help`
+2. Use interactive mode for demonstrations: `dotnet run --project src/Teach.fsproj -- --interactive`
 3. Encourage students to save their work in a consistent location
-4. Use examples from `/usr/local/share/teach/examples/`
+4. Use examples from the `examples/` directory in the repository
 
 **Student Account Setup:**
 ```bash
@@ -305,11 +343,14 @@ mkdir -p "$HOME/teach-projects"
 mkdir -p ~/teach-projects
 cd ~/teach-projects
 
-# Copy examples for practice
-cp -r /usr/local/share/teach/examples/* ./
+# Copy examples for practice (adjust path as needed)
+cp -r /path/to/dsyme-swarm2/examples/* ./
 
 # Set up first program
 echo 'print("Hello, [Student Name]!");' > my-first-program.teach
+
+# Run the program
+dotnet run --project /path/to/dsyme-swarm2/src/Teach.fsproj -- my-first-program.teach
 ```
 
 ---
@@ -318,8 +359,20 @@ echo 'print("Hello, [Student Name]!");' > my-first-program.teach
 
 ### Quick Verification
 
-After installation, run these commands to verify everything is working:
+After building from source, run these commands to verify everything is working:
 
+```bash
+# Check version
+dotnet run --project src/Teach.fsproj -- --version
+
+# Run help
+dotnet run --project src/Teach.fsproj -- --help
+
+# Test interactive mode
+dotnet run --project src/Teach.fsproj -- --interactive
+```
+
+**If you created a global command:**
 ```bash
 # Check version
 teach --version
@@ -338,8 +391,11 @@ teach --interactive
 # Create a test file
 echo 'print("Installation successful!");' > test.teach
 
-# Run the program
-teach test.teach
+# Run the program (using dotnet run method)
+dotnet run --project src/Teach.fsproj -- test.teach
+
+# Or if you created a global command:
+# teach test.teach
 
 # Expected output: "Installation successful!"
 ```
@@ -347,7 +403,7 @@ teach test.teach
 **Test 2: Interactive Mode**
 ```bash
 # Start interactive mode
-teach --interactive
+dotnet run --project src/Teach.fsproj -- --interactive
 
 # In the interactive prompt, type:
 # > print("Interactive mode works!")
@@ -357,8 +413,8 @@ teach --interactive
 **Test 3: Example Programs**
 ```bash
 # Run provided examples
-teach examples/hello.teach
-teach examples/calculator.teach
+dotnet run --project src/Teach.fsproj -- examples/hello.teach
+dotnet run --project src/Teach.fsproj -- examples/calculator.teach
 
 # Expected: Programs run without errors
 ```
@@ -368,17 +424,17 @@ teach examples/calculator.teach
 **Basic Performance Check:**
 ```bash
 # Time a simple program
-time teach examples/hello.teach
+time dotnet run --project src/Teach.fsproj -- examples/hello.teach
 
-# Should complete in under 1 second
+# Should complete in under 5 seconds (including build time)
 ```
 
 **Memory Usage Check:**
 ```bash
 # Monitor memory usage (Linux/macOS)
-/usr/bin/time -v teach examples/hello.teach
+/usr/bin/time -v dotnet run --project src/Teach.fsproj -- examples/hello.teach
 
-# Should use less than 50MB of memory
+# Build from source may use more memory than final release
 ```
 
 ---
@@ -389,29 +445,36 @@ time teach examples/hello.teach
 
 #### "teach: command not found"
 
-**Cause:** Teach is not in your system PATH.
+**Cause:** You haven't created a global `teach` command or it's not in your system PATH.
 
 **Solutions:**
-1. **Restart your terminal** - PATH changes may require a restart
-2. **Check installation location:**
+1. **Use the full dotnet command:**
+   ```bash
+   dotnet run --project src/Teach.fsproj -- --help
+   ```
+
+2. **Create a global command** (see installation instructions above)
+
+3. **If you created a global command, check installation location:**
    ```bash
    which teach
    ls -la /usr/local/bin/teach
    ```
-3. **Manually add to PATH:**
+
+4. **Manually add to PATH (if you created a global command):**
    ```bash
    export PATH="/usr/local/bin:$PATH"
    echo 'export PATH="/usr/local/bin:$PATH"' >> ~/.bashrc
    ```
 
-#### ".NET Runtime not found"
+#### ".NET SDK not found" or "dotnet: command not found"
 
-**Cause:** Missing .NET 8.0 Runtime.
+**Cause:** Missing .NET 8.0 SDK.
 
 **Solutions:**
-1. **Install .NET Runtime:**
+1. **Install .NET SDK:**
    - Visit [Microsoft's .NET download page](https://dotnet.microsoft.com/download/dotnet/8.0)
-   - Download and install the .NET 8.0 Runtime (not SDK)
+   - Download and install the .NET 8.0 SDK (not just Runtime)
    - Restart your terminal
 
 2. **Verify .NET installation:**
@@ -419,30 +482,43 @@ time teach examples/hello.teach
    dotnet --version
    ```
 
-#### "Permission denied"
+3. **Make sure you have the SDK, not just Runtime:**
+   ```bash
+   dotnet --list-sdks
+   ```
 
-**Cause:** Binary doesn't have execute permissions.
+#### "Permission denied" or build failures
+
+**Cause:** File permissions or build environment issues.
 
 **Solutions:**
-1. **Make executable:**
+1. **For global command creation, make executable:**
    ```bash
    chmod +x /usr/local/bin/teach
    ```
 
-2. **Check file permissions:**
+2. **For build issues, clean and rebuild:**
    ```bash
-   ls -la /usr/local/bin/teach
+   dotnet clean
+   dotnet restore
+   dotnet build src/Teach.fsproj
+   ```
+
+3. **Check file permissions:**
+   ```bash
+   ls -la /usr/local/bin/teach  # If you created a global command
+   ls -la src/  # Check source directory permissions
    ```
 
 #### Programs don't run correctly
 
-**Cause:** Syntax errors or missing files.
+**Cause:** Syntax errors, missing files, or incorrect command usage.
 
 **Solutions:**
-1. **Check syntax:**
+1. **Check syntax and help:**
    ```bash
-   teach --help
-   teach --interactive
+   dotnet run --project src/Teach.fsproj -- --help
+   dotnet run --project src/Teach.fsproj -- --interactive
    ```
 
 2. **Verify file exists:**
@@ -453,6 +529,12 @@ time teach examples/hello.teach
 3. **Check file contents:**
    ```bash
    cat yourprogram.teach
+   ```
+
+4. **Make sure you're in the correct directory:**
+   ```bash
+   pwd  # Should show the dsyme-swarm2 directory
+   ls src/Teach.fsproj  # Should exist
    ```
 
 ### Educational Environment Issues
@@ -488,9 +570,9 @@ time teach examples/hello.teach
 ### Getting Help
 
 **Self-Service Resources:**
-1. Built-in help: `teach --help`
+1. Built-in help: `dotnet run --project src/Teach.fsproj -- --help`
 2. This guide and documentation
-3. Example programs in `/usr/local/share/teach/examples/`
+3. Example programs in `examples/` directory
 
 **Community Support:**
 1. GitHub Issues: [Report problems](https://github.com/githubnext/dsyme-swarm2/issues)
@@ -503,14 +585,17 @@ time teach examples/hello.teach
 
 ### Your First Program
 
-Once Teach is installed, create your first program:
+Once you have built Teach from source, create your first program:
 
 ```bash
 # Create a new file
 echo 'print("Hello, World!");' > hello.teach
 
 # Run your program
-teach hello.teach
+dotnet run --project src/Teach.fsproj -- hello.teach
+
+# Or if you created a global command:
+# teach hello.teach
 ```
 
 ### Interactive Learning
@@ -518,7 +603,10 @@ teach hello.teach
 Start the interactive mode to experiment:
 
 ```bash
-teach --interactive
+dotnet run --project src/Teach.fsproj -- --interactive
+
+# Or if you created a global command:
+# teach --interactive
 ```
 
 Try these commands in interactive mode:
@@ -533,10 +621,15 @@ Try these commands in interactive mode:
 
 ### Next Steps
 
-1. **Explore Examples:** Run programs in the `examples/` directory
-2. **Try Tutorials:** Work through the tutorial series
+1. **Explore Examples:** Run programs in the `examples/` directory:
+   ```bash
+   dotnet run --project src/Teach.fsproj -- examples/hello.teach
+   dotnet run --project src/Teach.fsproj -- examples/calculator.teach
+   ```
+2. **Try Tutorials:** Work through the tutorial series in the `tutorials/` directory
 3. **Join Community:** Participate in discussions and ask questions
 4. **Contribute:** Help improve Teach by reporting issues or contributing code
+5. **Stay Updated:** Watch for the v1.0.0 release for easier installation options
 
 ---
 
@@ -565,25 +658,31 @@ Try these commands in interactive mode:
 
 **Checking for Updates:**
 ```bash
-# With package managers
-brew upgrade teach          # macOS
-choco upgrade teach         # Windows
-sudo apt update && sudo apt upgrade teach  # Linux
+# Pull latest changes from repository
+cd dsyme-swarm2
+git pull origin main
 
-# Manual updates
-# Download latest version from releases page
+# Rebuild the project
+dotnet build src/Teach.fsproj
+
+# Package managers (available with v1.0.0 release)
+# brew upgrade teach          # macOS
+# choco upgrade teach         # Windows
+# sudo apt update && sudo apt upgrade teach  # Linux
 ```
 
 **Uninstalling:**
 ```bash
-# With package managers
-brew uninstall teach        # macOS
-choco uninstall teach       # Windows
-sudo apt remove teach       # Linux
+# Remove the repository
+rm -rf dsyme-swarm2
 
-# Manual uninstall
+# If you created a global command, remove it
 sudo rm /usr/local/bin/teach
-rm -rf ~/.local/share/teach
+
+# Package managers (available with v1.0.0 release)
+# brew uninstall teach        # macOS
+# choco uninstall teach       # Windows
+# sudo apt remove teach       # Linux
 ```
 
 ---
@@ -596,9 +695,9 @@ rm -rf ~/.local/share/teach
 |-----------|---------|-------------|
 | **OS** | Windows 10, macOS 10.15, Ubuntu 18.04+ | Latest stable versions |
 | **Memory** | 512 MB RAM | 1 GB RAM |
-| **Storage** | 50 MB | 100 MB |
+| **Storage** | 200 MB | 500 MB |
 | **Processor** | x64 compatible | Any modern processor |
-| **Runtime** | .NET 8.0 | .NET 8.0 or later |
+| **Runtime** | .NET 8.0 SDK | .NET 8.0 or later |
 
 ### Installation Checklist
 
@@ -609,13 +708,13 @@ rm -rf ~/.local/share/teach
 - [ ] Backup important data (if required)
 
 **Installation:**
-- [ ] Choose appropriate installation method
-- [ ] Follow platform-specific instructions
-- [ ] Install required dependencies
-- [ ] Add to system PATH
+- [ ] Install .NET 8.0 SDK
+- [ ] Clone repository from GitHub
+- [ ] Build project with dotnet
+- [ ] Test installation
 
 **Post-Installation:**
-- [ ] Verify installation with `teach --version`
+- [ ] Verify installation with `dotnet run --project src/Teach.fsproj -- --version`
 - [ ] Test with example program
 - [ ] Set up user workspace
 - [ ] Configure environment variables (if needed)
@@ -631,6 +730,10 @@ rm -rf ~/.local/share/teach
 
 *This guide was created to help educators, students, and administrators successfully install and deploy the Teach programming language. For technical details or advanced configuration, refer to the [technical installation guide](INSTALLATION.md).*
 
-**Version:** 1.0.0  
+**Version:** Pre-release (v1.0.0 coming soon)  
 **Last Updated:** July 13, 2025  
 **Maintained by:** Teach Language Project Team
+
+---
+
+> **🚀 Looking forward to v1.0.0?** The official v1.0.0 release will include pre-built binaries, package manager support, and streamlined installation. Until then, building from source ensures you have the latest features and improvements. Watch our [GitHub repository](https://github.com/githubnext/dsyme-swarm2) for release announcements!
