@@ -9,12 +9,12 @@
 
 ### Build the main project:
 ```bash
-dotnet build Teach.fsproj
+dotnet build src/Teach.fsproj
 ```
 
 ### Build the test project:
 ```bash
-dotnet build Teach.Tests.fsproj
+dotnet build tests/Teach.Tests.fsproj
 ```
 
 ### Build the entire solution:
@@ -36,29 +36,29 @@ dotnet test --verbosity normal
 
 ### Run specific test project:
 ```bash
-dotnet test Teach.Tests.fsproj
+dotnet test tests/Teach.Tests.fsproj
 ```
 
 ## Running the Teach Interpreter
 
 ### Build and run:
 ```bash
-dotnet run --project Teach.fsproj
+dotnet run --project src/Teach.fsproj
 ```
 
 ### Run with a file:
 ```bash
-dotnet run --project Teach.fsproj -- examples/hello.teach
+dotnet run --project src/Teach.fsproj -- examples/hello.teach
 ```
 
 ### Run in interactive mode:
 ```bash
-dotnet run --project Teach.fsproj -- --interactive
+dotnet run --project src/Teach.fsproj -- --interactive
 ```
 
 ### Run with verbose output:
 ```bash
-dotnet run --project Teach.fsproj -- --verbose examples/hello.teach
+dotnet run --project src/Teach.fsproj -- --verbose examples/hello.teach
 ```
 
 ## Publishing
@@ -79,11 +79,11 @@ dotnet publish -c Release -r osx-x64 --self-contained
    ```
 3. Test with example programs:
    ```bash
-   dotnet run --project Teach.fsproj -- examples/hello.teach
+   dotnet run --project src/Teach.fsproj -- examples/hello.teach
    ```
 4. Test the REPL:
    ```bash
-   dotnet run --project Teach.fsproj -- --interactive
+   dotnet run --project src/Teach.fsproj -- --interactive
    ```
 
 ## Project Structure
@@ -99,8 +99,8 @@ dotnet publish -c Release -r osx-x64 --self-contained
   - `ParserTests.fs` - Parser unit tests
   - `InterpreterTests.fs` - Interpreter unit tests
 - `examples/` - Example Teach programs
-- `Teach.fsproj` - Main project file
-- `Teach.Tests.fsproj` - Test project file
+- `src/Teach.fsproj` - Main project file
+- `tests/Teach.Tests.fsproj` - Test project file
 - `Teach.sln` - Solution file
 
 ## Troubleshooting
