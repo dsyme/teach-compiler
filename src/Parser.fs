@@ -35,7 +35,9 @@ let parse (tokens: Token list) : Result<Program, ParseError> =
         let rec parseStatements (tokens: Token list) (acc: Statement list) =
             match tokens with
             | EOF :: _ -> Ok(List.rev acc, tokens)
+            | RightBrace :: _ -> Ok(List.rev acc, tokens)
             | Newline :: rest -> parseStatements rest acc
+            | Comment _ :: rest -> parseStatements rest acc
             | _ ->
                 match parseStatement tokens with
                 | Ok(stmt, remaining) -> parseStatements remaining (stmt :: acc)
