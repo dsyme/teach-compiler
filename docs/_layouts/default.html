@@ -20,6 +20,7 @@
     <!-- JavaScript -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.3.1/highlight.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ '/assets/js/search.js' | relative_url }}"></script>
 </head>
 <body>
     <!-- Navigation -->
@@ -105,25 +106,6 @@
     <script>
         // Initialize syntax highlighting
         hljs.highlightAll();
-        
-        // Add copy buttons to code blocks
-        document.querySelectorAll('pre code').forEach((block) => {
-            const button = document.createElement('button');
-            button.className = 'btn btn-sm btn-outline-secondary position-absolute top-0 end-0 m-2';
-            button.innerHTML = '📋 Copy';
-            button.style.fontSize = '0.8rem';
-            
-            button.addEventListener('click', () => {
-                navigator.clipboard.writeText(block.textContent);
-                button.innerHTML = '✅ Copied!';
-                setTimeout(() => {
-                    button.innerHTML = '📋 Copy';
-                }, 2000);
-            });
-            
-            block.parentElement.style.position = 'relative';
-            block.parentElement.appendChild(button);
-        });
     </script>
 </body>
 </html>
