@@ -4,10 +4,6 @@ on:
     # Every 10 minutes, starting at the top of the hour
     - cron: "0/10 * * * *"
   workflow_dispatch:
-  # Also trigger when an issue is labelled with "${{ github.workflow }}"
-  # Write the GitHub Actions trigger below
-  issues:
-    types: [labeled]
 permissions:
   contents: write
   models: read
@@ -21,7 +17,6 @@ concurrency:
   group: "nlact-.github/workflows/agentic-coder-1"
 jobs:
   main:
-    if: github.event.label.name == '${{ github.workflow }}'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository

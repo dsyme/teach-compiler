@@ -1,9 +1,10 @@
 ---
 on:
-  schedule:
-    # Every 30 minutes, starting top of the hour
-    - cron: "0/30 * * * *"
-  workflow_dispatch:
+  # Trigger when an issue is labelled with "${{ github.workflow }}"
+  issues:
+    types: [labeled]
+
+if: github.event.label.name == '${{ github.workflow }}'
 
 permissions:
   contents: write
@@ -14,7 +15,7 @@ permissions:
 timeout_minutes: 15
 ---
 
-# Agentic Planner
+# Agentic Planner (for issues)
 
 ## Components
 

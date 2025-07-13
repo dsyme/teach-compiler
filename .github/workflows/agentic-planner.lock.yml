@@ -1,9 +1,8 @@
-name: Agentic Planner
+name: Agentic Planner (for issues)
 on:
-  schedule:
-    # Every 30 minutes, starting top of the hour
-    - cron: "0/30 * * * *"
-  workflow_dispatch:
+  # Trigger when an issue is labelled with "${{ github.workflow }}"
+  issues:
+    types: [labeled]
 permissions:
   contents: write
   models: read
@@ -13,6 +12,7 @@ concurrency:
   group: "nlact-.github/workflows/agentic-planner"
 jobs:
   main:
+    if: github.event.label.name == '${{ github.workflow }}'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -45,7 +45,7 @@ jobs:
           mkdir -p /tmp/nlact-prompts
           cat > /tmp/nlact-prompts/prompt.txt << 'EOF'
           
-          # Agentic Planner
+          # Agentic Planner (for issues)
           
           ## Components
           
@@ -75,13 +75,17 @@ jobs:
           ## Job Description
           
           
-          Your job is to act as an agentic planner for the GitHub repository `${{ env.GITHUB_REPOSITORY }}`. You will analyze the repository, to check that issues are created that reflect the current project plan and priorities. Other developers will use these issues to implement the project plan.
+          Your job is to act as an agentic planner for the GitHub repository `${{ env.GITHUB_REPOSITORY }}`.
+          
+          You may have been assigned an issue or pull request here: "${{ github.event.issue.number }}", in which case work on that.
+          
+          Otherwise analyze the repository, to check that issues are created that reflect the current project plan and priorities. Other developers will use these issues to implement the project plan.
           
           Study the state of the repository including TODOs, existing open issues, recent completed issues. Formulate a plan for the remaining work to achieve the objectives. Open new issues and add comments to existing issues as needed to reflect your overall project plan.
           
           If one issue depends on another, make sure to link them together. If you find that an issue is no longer relevant, close it.
           
-          You an read code, search the web and use other tools to help you understand the project and its requirements. You can also use the GitHub MCP tools to create new issues and comment on issues.
+          You can read code, search the web and use other tools to help you understand the project and its requirements. You can also use the GitHub MCP tools to create new issues and comment on issues.
           
           If a developer has already started working on an issue, this will be noted in the isssue comments. Leave that issue open and do not touch it. If you want to leave a comment on the issue noting that some adjustment is needed, you can do so.
           
