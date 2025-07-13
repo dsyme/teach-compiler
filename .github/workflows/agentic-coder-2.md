@@ -9,7 +9,7 @@ on:
   issues:
     types: [labeled]
 
-if: github.event.issue.labels.*.name == '${{ github.workflow }}'
+if: github.event.label.name == '${{ github.workflow }}'
 
 timeout_minutes: 15
 

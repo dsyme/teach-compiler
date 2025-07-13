@@ -20,7 +20,7 @@ permissions:
 concurrency:
   group: "nlact-.github/workflows/agentic-coder-2"
 jobs:
-  if: github.event.issue.labels.*.name == '${{ github.workflow }}'
+  if: github.event.label.name == '${{ github.workflow }}'
   main:
     runs-on: ubuntu-latest
     steps:
