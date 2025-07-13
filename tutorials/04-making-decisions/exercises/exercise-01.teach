@@ -1,0 +1,57 @@
+// Exercise 1: Basic If Statements
+// Practice using simple if statements to make decisions
+
+// TODO: Complete the following exercises by filling in the missing code
+
+function main() {
+    print("=== Exercise 1: Basic If Statements ===");
+    print("");
+    
+    // Exercise 1a: Age checker
+    print("Exercise 1a: Age Checker");
+    let age = 22;
+    
+    // TODO: Write an if statement that prints "You can vote!" if age is 18 or older
+    // Your code here:
+    
+    print("");
+    
+    // Exercise 1b: Temperature check
+    print("Exercise 1b: Temperature Check");
+    let temperature = 32;
+    
+    // TODO: Write an if statement that prints "It's hot!" if temperature is over 30
+    // Your code here:
+    
+    print("");
+    
+    // Exercise 1c: Name recognition
+    print("Exercise 1c: Name Recognition");
+    let userName = "Sarah";
+    
+    // TODO: Write an if statement that prints "Hello, Sarah!" if userName is "Sarah"
+    // Your code here:
+    
+    print("");
+    
+    // Exercise 1d: Boolean condition
+    print("Exercise 1d: Boolean Condition");
+    let isStudent = true;
+    
+    // TODO: Write an if statement that prints "Student discount applied!" if isStudent is true
+    // Your code here:
+    
+    print("");
+    
+    // Exercise 1e: Negative number check
+    print("Exercise 1e: Negative Number Check");
+    let number = -5;
+    
+    // TODO: Write an if statement that prints "Number is negative" if number is less than 0
+    // Your code here:
+    
+    print("");
+    print("Exercise 1 complete!");
+}
+
+main();

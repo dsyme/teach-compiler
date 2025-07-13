@@ -1,0 +1,93 @@
+// Multiple conditions with else if
+// This example shows how to handle multiple possible cases
+
+function main() {
+    print("=== Multiple Conditions with Else If ===");
+    print("");
+    
+    // Example 1: Grade calculator
+    let score = 85;
+    print("Test score: " + toString(score));
+    
+    if (score >= 90) {
+        print("Grade: A - Excellent!");
+        print("Outstanding performance!");
+    } else if (score >= 80) {
+        print("Grade: B - Good job!");
+        print("Well done!");
+    } else if (score >= 70) {
+        print("Grade: C - You passed!");
+        print("Satisfactory work.");
+    } else if (score >= 60) {
+        print("Grade: D - You need improvement.");
+        print("Consider studying more.");
+    } else {
+        print("Grade: F - You need to retake the test.");
+        print("Don't give up - try again!");
+    }
+    
+    print("");
+    
+    // Example 2: Weather advisor
+    let temperature = 22;
+    print("Temperature: " + toString(temperature) + "°C");
+    
+    if (temperature > 30) {
+        print("🔥 It's very hot! Stay in air conditioning.");
+    } else if (temperature > 20) {
+        print("☀️ It's warm! Perfect for outdoor activities.");
+    } else if (temperature > 10) {
+        print("🧥 It's cool! Wear a light jacket.");
+    } else if (temperature > 0) {
+        print("🥶 It's cold! Bundle up!");
+    } else {
+        print("❄️ It's freezing! Stay inside if possible.");
+    }
+    
+    print("");
+    
+    // Example 3: Time of day greeting
+    let hour = 14; // 2 PM in 24-hour format
+    print("Current hour: " + toString(hour));
+    
+    if (hour < 6) {
+        print("Good night! You should be sleeping.");
+    } else if (hour < 12) {
+        print("Good morning! Have a great day.");
+    } else if (hour < 17) {
+        print("Good afternoon! Hope you're having a productive day.");
+    } else if (hour < 21) {
+        print("Good evening! Time to relax.");
+    } else {
+        print("Good night! Time to wind down.");
+    }
+    
+    print("");
+    
+    // Example 4: Day of week activity
+    let dayNumber = 3; // Wednesday
+    print("Day number: " + toString(dayNumber));
+    
+    if (dayNumber == 1) {
+        print("Monday - New week, new opportunities!");
+    } else if (dayNumber == 2) {
+        print("Tuesday - Getting into the groove.");
+    } else if (dayNumber == 3) {
+        print("Wednesday - Hump day! Halfway through.");
+    } else if (dayNumber == 4) {
+        print("Thursday - Almost there!");
+    } else if (dayNumber == 5) {
+        print("Friday - TGIF! Weekend is coming.");
+    } else if (dayNumber == 6) {
+        print("Saturday - Weekend fun!");
+    } else if (dayNumber == 7) {
+        print("Sunday - Rest and recharge.");
+    } else {
+        print("Invalid day number! Use 1-7.");
+    }
+    
+    print("");
+    print("Program finished.");
+}
+
+main();

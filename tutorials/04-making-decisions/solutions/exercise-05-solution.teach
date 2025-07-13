@@ -1,0 +1,150 @@
+// Exercise 5 Solution: Challenge Problems
+// Solutions for combining all conditional concepts
+
+function main() {
+    print("=== Exercise 5 Solution: Challenge Problems ===");
+    print("");
+    
+    // Exercise 5a: Complete calculator
+    print("Exercise 5a: Complete Calculator");
+    let num1 = 10;
+    let num2 = 5;
+    let operation = "+";
+    
+    // Solution: Perform calculator operations with error checking
+    if (operation == "+") {
+        print("Result: " + toString(num1 + num2));
+    } else if (operation == "-") {
+        print("Result: " + toString(num1 - num2));
+    } else if (operation == "*") {
+        print("Result: " + toString(num1 * num2));
+    } else if (operation == "/") {
+        if (num2 != 0) {
+            print("Result: " + toString(num1 / num2));
+        } else {
+            print("Error: Division by zero!");
+        }
+    } else {
+        print("Error: Invalid operation!");
+    }
+    
+    print("");
+    
+    // Exercise 5b: BMI calculator with advice
+    print("Exercise 5b: BMI Calculator");
+    let weight = 70; // kg
+    let height = 1.75; // meters
+    
+    // Solution: Calculate BMI and categorize
+    let bmi = weight / (height * height);
+    print("BMI: " + toString(bmi));
+    
+    if (bmi < 18.5) {
+        print("Underweight");
+    } else if (bmi < 25) {
+        print("Normal");
+    } else if (bmi < 30) {
+        print("Overweight");
+    } else {
+        print("Obese");
+    }
+    
+    print("");
+    
+    // Exercise 5c: Tax calculator
+    print("Exercise 5c: Tax Calculator");
+    let income = 55000;
+    let tax = 0;
+    
+    // Solution: Calculate tax based on income brackets
+    if (income <= 20000) {
+        tax = 0;
+    } else if (income <= 50000) {
+        tax = (income - 20000) * 0.10;
+    } else if (income <= 100000) {
+        tax = 3000 + (income - 50000) * 0.20; // 30000 * 0.10 = 3000
+    } else {
+        tax = 13000 + (income - 100000) * 0.30; // 3000 + 50000 * 0.20 = 13000
+    }
+    
+    let netIncome = income - tax;
+    print("Tax: $" + toString(tax));
+    print("Net Income: $" + toString(netIncome));
+    
+    print("");
+    
+    // Exercise 5d: Login system
+    print("Exercise 5d: Login System");
+    let username = "admin";
+    let password = "password123";
+    let isLocked = false;
+    let attempts = 2;
+    
+    // Solution: Nested login validation
+    if (!isLocked) {
+        if (username == "admin" || username == "user") {
+            if ((username == "admin" && password == "password123") || 
+                (username == "user" && password == "userpass")) {
+                print("Login successful!");
+            } else {
+                print("Incorrect password!");
+                if (attempts >= 3) {
+                    print("Account locked due to too many attempts!");
+                }
+            }
+        } else {
+            print("Invalid username!");
+        }
+    } else {
+        print("Account is locked!");
+    }
+    
+    print("");
+    
+    // Exercise 5e: Game scoring system
+    print("Exercise 5e: Game Scoring System");
+    let score = 8500;
+    let timeBonus = 1000;
+    let lives = 2;
+    let hasSpecialItem = true;
+    
+    // Solution: Calculate final score with bonuses
+    let finalScore = score;
+    
+    // Add time bonus if lives > 0
+    if (lives > 0) {
+        finalScore = finalScore + timeBonus;
+    }
+    
+    // Double if has special item
+    if (hasSpecialItem) {
+        finalScore = finalScore * 2;
+    }
+    
+    // Add life bonus
+    if (lives == 3) {
+        finalScore = finalScore + 2000;
+    } else if (lives == 2) {
+        finalScore = finalScore + 1000;
+    } else if (lives == 1) {
+        finalScore = finalScore + 500;
+    }
+    
+    print("Final Score: " + toString(finalScore));
+    
+    // Determine rank
+    if (finalScore >= 15000) {
+        print("Rank: S");
+    } else if (finalScore >= 10000) {
+        print("Rank: A");
+    } else if (finalScore >= 5000) {
+        print("Rank: B");
+    } else {
+        print("Rank: C");
+    }
+    
+    print("");
+    print("Exercise 5 complete!");
+}
+
+main();

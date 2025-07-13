@@ -1,0 +1,99 @@
+// Exercise 3 Solution: Multiple Conditions with Else If
+// Solutions for practicing else if statements
+
+function main() {
+    print("=== Exercise 3 Solution: Multiple Conditions with Else If ===");
+    print("");
+    
+    // Exercise 3a: Letter grade calculator
+    print("Exercise 3a: Letter Grade Calculator");
+    let score = 82;
+    
+    // Solution: Assign letter grades based on score ranges
+    if (score >= 90) {
+        print("A");
+    } else if (score >= 80) {
+        print("B");
+    } else if (score >= 70) {
+        print("C");
+    } else if (score >= 60) {
+        print("D");
+    } else {
+        print("F");
+    }
+    
+    print("");
+    
+    // Exercise 3b: Age category
+    print("Exercise 3b: Age Category");
+    let age = 25;
+    
+    // Solution: Categorize age into groups
+    if (age <= 12) {
+        print("Child");
+    } else if (age <= 19) {
+        print("Teenager");
+    } else if (age <= 64) {
+        print("Adult");
+    } else {
+        print("Senior");
+    }
+    
+    print("");
+    
+    // Exercise 3c: Traffic light
+    print("Exercise 3c: Traffic Light");
+    let lightColor = "yellow";
+    
+    // Solution: Handle different traffic light colors
+    if (lightColor == "red") {
+        print("Stop");
+    } else if (lightColor == "yellow") {
+        print("Caution");
+    } else if (lightColor == "green") {
+        print("Go");
+    } else {
+        print("Invalid");
+    }
+    
+    print("");
+    
+    // Exercise 3d: Size classifier
+    print("Exercise 3d: Size Classifier");
+    let size = 15;
+    
+    // Solution: Classify size into categories
+    if (size < 10) {
+        print("Small");
+    } else if (size <= 20) {
+        print("Medium");
+    } else if (size <= 30) {
+        print("Large");
+    } else {
+        print("Extra Large");
+    }
+    
+    print("");
+    
+    // Exercise 3e: Month to season
+    print("Exercise 3e: Month to Season");
+    let month = 7; // July
+    
+    // Solution: Determine season based on month
+    if (month == 12 || month == 1 || month == 2) {
+        print("Winter");
+    } else if (month == 3 || month == 4 || month == 5) {
+        print("Spring");
+    } else if (month == 6 || month == 7 || month == 8) {
+        print("Summer");
+    } else if (month == 9 || month == 10 || month == 11) {
+        print("Fall");
+    } else {
+        print("Invalid month");
+    }
+    
+    print("");
+    print("Exercise 3 complete!");
+}
+
+main();

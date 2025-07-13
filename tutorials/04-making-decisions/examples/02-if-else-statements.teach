@@ -1,0 +1,66 @@
+// If/else statements - handling two different cases
+// This example shows how to use if/else for binary decisions
+
+function main() {
+    print("=== If/Else Statement Examples ===");
+    print("");
+    
+    // Example 1: Age verification
+    let age = 16;
+    print("Age: " + toString(age));
+    
+    if (age >= 18) {
+        print("You are an adult!");
+        print("You can vote and drive.");
+    } else {
+        print("You are a minor.");
+        print("Enjoy your childhood!");
+    }
+    
+    print("");
+    
+    // Example 2: Password check
+    let password = "secret123";
+    print("Checking password...");
+    
+    if (password == "secret123") {
+        print("✓ Access granted!");
+        print("Welcome to the system.");
+    } else {
+        print("✗ Access denied!");
+        print("Incorrect password.");
+    }
+    
+    print("");
+    
+    // Example 3: Number comparison
+    let score = 85;
+    print("Your score: " + toString(score));
+    
+    if (score >= 60) {
+        print("Congratulations! You passed!");
+        print("Grade: PASS");
+    } else {
+        print("Sorry, you didn't pass.");
+        print("Grade: FAIL");
+    }
+    
+    print("");
+    
+    // Example 4: Weather decision
+    let isSunny = true;
+    print("Is it sunny? " + toString(isSunny));
+    
+    if (isSunny) {
+        print("Great! Let's go to the beach.");
+        print("Don't forget sunscreen!");
+    } else {
+        print("Let's stay inside today.");
+        print("Perfect for reading a book.");
+    }
+    
+    print("");
+    print("Program finished.");
+}
+
+main();

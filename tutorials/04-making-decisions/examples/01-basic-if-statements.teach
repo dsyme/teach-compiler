@@ -1,0 +1,58 @@
+// Basic if statements - the foundation of conditional logic
+// This example shows how to use simple if statements to make decisions
+
+function main() {
+    print("=== Basic If Statement Examples ===");
+    print("");
+    
+    // Example 1: Simple condition
+    let age = 20;
+    print("Your age is: " + toString(age));
+    
+    if (age >= 18) {
+        print("You are an adult!");
+    }
+    
+    print("");
+    
+    // Example 2: Different condition
+    let temperature = 30;
+    print("Current temperature: " + toString(temperature) + "°C");
+    
+    if (temperature > 25) {
+        print("It's a hot day! Stay hydrated.");
+    }
+    
+    if (temperature < 10) {
+        print("It's cold! Wear a jacket.");
+    }
+    
+    print("");
+    
+    // Example 3: String comparison
+    let name = "Alice";
+    print("Hello, " + name + "!");
+    
+    if (name == "Alice") {
+        print("Welcome back, Alice!");
+    }
+    
+    print("");
+    
+    // Example 4: Boolean condition
+    let isRaining = false;
+    print("Is it raining? " + toString(isRaining));
+    
+    if (isRaining) {
+        print("Don't forget your umbrella!");
+    }
+    
+    if (!isRaining) {
+        print("Perfect day for a walk!");
+    }
+    
+    print("");
+    print("Program finished.");
+}
+
+main();

@@ -1,0 +1,66 @@
+// Exercise 4: Logical Operators
+// Practice using &&, ||, and ! operators
+
+// TODO: Complete the following exercises by filling in the missing code
+
+function main() {
+    print("=== Exercise 4: Logical Operators ===");
+    print("");
+    
+    // Exercise 4a: Driving eligibility
+    print("Exercise 4a: Driving Eligibility");
+    let age = 20;
+    let hasLicense = true;
+    
+    // TODO: Write an if statement using && that prints "Can drive" if age >= 18 AND hasLicense is true
+    // Your code here:
+    
+    print("");
+    
+    // Exercise 4b: Free time
+    print("Exercise 4b: Free Time");
+    let isWeekend = false;
+    let isHoliday = true;
+    
+    // TODO: Write an if statement using || that prints "Time to relax!" if it's weekend OR holiday
+    // Your code here:
+    
+    print("");
+    
+    // Exercise 4c: Not raining
+    print("Exercise 4c: Not Raining");
+    let isRaining = false;
+    
+    // TODO: Write an if statement using ! that prints "Good day for a walk!" if it's NOT raining
+    // Your code here:
+    
+    print("");
+    
+    // Exercise 4d: Scholarship eligibility
+    print("Exercise 4d: Scholarship Eligibility");
+    let gpa = 3.5;
+    let hasVolunteering = true;
+    let familyIncome = 45000;
+    
+    // TODO: Write an if statement that prints "Eligible for scholarship!" if:
+    // (gpa >= 3.0 AND hasVolunteering is true) OR familyIncome < 50000
+    // Your code here:
+    
+    print("");
+    
+    // Exercise 4e: Movie rating
+    print("Exercise 4e: Movie Rating");
+    let age = 16;
+    let hasParent = false;
+    let movieRating = "R";
+    
+    // TODO: Write an if/else statement that prints "Can watch movie!" if:
+    // age >= 17 OR (movieRating != "R") OR (movieRating == "R" AND hasParent is true)
+    // Otherwise print "Cannot watch movie"
+    // Your code here:
+    
+    print("");
+    print("Exercise 4 complete!");
+}
+
+main();

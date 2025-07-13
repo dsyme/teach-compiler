@@ -1,0 +1,164 @@
+// Nested conditions - if statements inside other if statements
+// This example shows how to create complex decision trees
+
+function main() {
+    print("=== Nested Conditions Examples ===");
+    print("");
+    
+    // Example 1: Weather decision tree
+    print("-- Weather Decision Tree --");
+    let isSunny = true;
+    let temperature = 28;
+    
+    print("Is sunny: " + toString(isSunny));
+    print("Temperature: " + toString(temperature) + "°C");
+    
+    if (isSunny) {
+        print("☀️ It's sunny!");
+        
+        if (temperature > 25) {
+            print("🏖️ Perfect for swimming!");
+        } else if (temperature > 15) {
+            print("🧺 Great for a picnic!");
+        } else {
+            print("🚶 Good for a walk, but bring a jacket.");
+        }
+    } else {
+        print("☁️ It's not sunny today.");
+        
+        let isRaining = false;
+        print("Is raining: " + toString(isRaining));
+        
+        if (isRaining) {
+            print("🌧️ Don't forget your umbrella!");
+        } else {
+            print("📚 Cloudy day - perfect for indoor activities.");
+        }
+    }
+    
+    print("");
+    
+    // Example 2: School eligibility checker
+    print("-- School Eligibility Checker --");
+    let gpa = 3.2;
+    let hasRecommendation = true;
+    let hasExtracurriculars = true;
+    
+    print("GPA: " + toString(gpa));
+    print("Has recommendation: " + toString(hasRecommendation));
+    print("Has extracurriculars: " + toString(hasExtracurriculars));
+    
+    if (gpa >= 3.0) {
+        print("✓ You meet the minimum GPA requirement.");
+        
+        if (hasRecommendation) {
+            print("✓ You have a recommendation letter!");
+            
+            if (hasExtracurriculars) {
+                print("🌟 Excellent! You're a strong candidate.");
+                print("🎯 High chance of acceptance!");
+            } else {
+                print("👍 Good candidate!");
+                print("💡 Consider joining activities to strengthen your application.");
+            }
+        } else {
+            print("📝 You need a recommendation letter.");
+            print("Contact your teachers or counselors.");
+        }
+    } else {
+        print("📚 You need to improve your GPA to at least 3.0.");
+        print("Focus on your studies and consider tutoring.");
+    }
+    
+    print("");
+    
+    // Example 3: Gaming tournament brackets
+    print("-- Gaming Tournament Brackets --");
+    let player1Score = 85;
+    let player2Score = 92;
+    
+    print("Player 1 score: " + toString(player1Score));
+    print("Player 2 score: " + toString(player2Score));
+    
+    if (player1Score > player2Score) {
+        print("🏆 Player 1 wins this round!");
+        
+        if (player1Score >= 90) {
+            print("🔥 Dominant performance!");
+            
+            if (player1Score >= 95) {
+                print("⭐ Perfect game!");
+            }
+        } else {
+            print("👍 Good performance!");
+        }
+    } else if (player2Score > player1Score) {
+        print("🏆 Player 2 wins this round!");
+        
+        if (player2Score >= 90) {
+            print("🔥 Dominant performance!");
+            
+            if (player2Score >= 95) {
+                print("⭐ Perfect game!");
+            }
+        } else {
+            print("👍 Good performance!");
+        }
+    } else {
+        print("🤝 It's a tie!");
+        print("🎮 Sudden death round required!");
+    }
+    
+    print("");
+    
+    // Example 4: Investment advisor
+    print("-- Investment Advisor --");
+    let age = 35;
+    let income = 75000;
+    let riskTolerance = "medium"; // "low", "medium", "high"
+    
+    print("Age: " + toString(age));
+    print("Income: $" + toString(income));
+    print("Risk tolerance: " + riskTolerance);
+    
+    if (age < 30) {
+        print("🌱 Young investor - long time horizon");
+        
+        if (riskTolerance == "high") {
+            print("📈 Recommend aggressive growth stocks");
+        } else if (riskTolerance == "medium") {
+            print("📊 Recommend balanced portfolio");
+        } else {
+            print("🛡️ Recommend conservative with some growth");
+        }
+    } else if (age < 50) {
+        print("🌳 Mid-career investor - moderate time horizon");
+        
+        if (income >= 70000) {
+            print("💰 Good income - can diversify");
+            
+            if (riskTolerance == "high") {
+                print("📈 Recommend growth stocks and bonds");
+            } else if (riskTolerance == "medium") {
+                print("📊 Recommend balanced index funds");
+            } else {
+                print("🛡️ Recommend bonds and dividend stocks");
+            }
+        } else {
+            print("💡 Focus on steady growth and emergency fund");
+        }
+    } else {
+        print("🏖️ Pre-retirement - capital preservation focus");
+        
+        if (riskTolerance == "low") {
+            print("🛡️ Recommend bonds and CDs");
+        } else {
+            print("⚖️ Recommend conservative balanced portfolio");
+        }
+    }
+    
+    print("");
+    print("Program finished.");
+}
+
+main();
