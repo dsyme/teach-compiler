@@ -5,7 +5,7 @@ on:
     - cron: "*/10 * * * *"
   workflow_dispatch:
 
-timeout_minutes: 10
+timeout_minutes: 15
 permissions:
   contents: write
   models: read

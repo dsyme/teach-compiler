@@ -12,7 +12,7 @@ permissions:
   statuses: read
   pull-requests: read
 
-timeout_minutes: 10
+timeout_minutes: 15
 ---
 
 # Agentic Issue Triage
