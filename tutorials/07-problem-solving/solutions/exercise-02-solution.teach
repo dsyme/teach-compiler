@@ -33,8 +33,11 @@ function main() {
             // This would modify completion status - simplified for demo
             markTaskComplete(task1, task2, task3, task4, task5, taskCount);
         } else if (choice == "view") {
-            viewAllTasks(task1, task2, task3, task4, task5, completed1, 
-                        completed2, completed3, completed4, completed5, taskCount);
+            viewAllTasks(
+                task1, task2, task3, task4, task5,
+                completed1, completed2, completed3, completed4, completed5,
+                taskCount
+            );
         } else if (choice == "summary") {
             showSummary(completed1, completed2, completed3, completed4, completed5, taskCount);
         } else if (choice == "quit") {
@@ -92,8 +95,11 @@ function markTaskComplete(task1, task2, task3, task4, task5, taskCount) {
     }
 }
 
-function viewAllTasks(task1, task2, task3, task4, task5, completed1, 
-                        completed2, completed3, completed4, completed5, taskCount) {
+function viewAllTasks(
+    task1, task2, task3, task4, task5,
+    completed1, completed2, completed3, completed4, completed5,
+    taskCount
+) {
     print("=== All Tasks ===");
     
     if (taskCount == 0) {
