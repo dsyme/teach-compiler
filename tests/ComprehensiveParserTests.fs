@@ -8,18 +8,18 @@ open Teach.Parser
 [<Fact>]
 let ``parse function definition`` () =
     let tokens =
-        [ Keyword "function"
-          Identifier "myFunc"
+        [ Token.Keyword "function"
+          Token.Identifier "myFunc"
           LeftParen
-          Identifier "x"
+          Token.Identifier "x"
           Comma
-          Identifier "y"
+          Token.Identifier "y"
           RightParen
           LeftBrace
-          Keyword "return"
-          Identifier "x"
-          Operator "+"
-          Identifier "y"
+          Token.Keyword "return"
+          Token.Identifier "x"
+          Token.Operator "+"
+          Token.Identifier "y"
           Semicolon
           RightBrace
           EOF ]
@@ -33,11 +33,11 @@ let ``parse function definition`` () =
 [<Fact>]
 let ``parse function call`` () =
     let tokens =
-        [ Identifier "myFunc"
+        [ Token.Identifier "myFunc"
           LeftParen
-          Identifier "x"
+          Token.Identifier "x"
           Comma
-          Identifier "y"
+          Token.Identifier "y"
           RightParen
           EOF ]
 
@@ -50,16 +50,16 @@ let ``parse function call`` () =
 [<Fact>]
 let ``parse if statement`` () =
     let tokens =
-        [ Keyword "if"
+        [ Token.Keyword "if"
           LeftParen
-          Identifier "x"
-          Operator ">"
-          Number 0.0
+          Token.Identifier "x"
+          Token.Operator ">"
+          Token.Number 0.0
           RightParen
           LeftBrace
-          Identifier "print"
+          Token.Identifier "print"
           LeftParen
-          String "positive"
+          Token.String "positive"
           RightParen
           Semicolon
           RightBrace
@@ -74,24 +74,24 @@ let ``parse if statement`` () =
 [<Fact>]
 let ``parse if-else statement`` () =
     let tokens =
-        [ Keyword "if"
+        [ Token.Keyword "if"
           LeftParen
-          Identifier "x"
-          Operator ">"
-          Number 0.0
+          Token.Identifier "x"
+          Token.Operator ">"
+          Token.Number 0.0
           RightParen
           LeftBrace
-          Identifier "print"
+          Token.Identifier "print"
           LeftParen
-          String "positive"
+          Token.String "positive"
           RightParen
           Semicolon
           RightBrace
-          Keyword "else"
+          Token.Keyword "else"
           LeftBrace
-          Identifier "print"
+          Token.Identifier "print"
           LeftParen
-          String "not positive"
+          Token.String "not positive"
           RightParen
           Semicolon
           RightBrace
@@ -106,26 +106,26 @@ let ``parse if-else statement`` () =
 [<Fact>]
 let ``parse nested if statements`` () =
     let tokens =
-        [ Keyword "if"
+        [ Token.Keyword "if"
           LeftParen
-          Keyword "true"
+          Token.Keyword "true"
           RightParen
           LeftBrace
-          Keyword "if"
+          Token.Keyword "if"
           LeftParen
-          Keyword "false"
+          Token.Keyword "false"
           RightParen
           LeftBrace
           Token.Identifier "x"
-          Operator "="
-          Number 1.0
+          Token.Operator "="
+          Token.Number 1.0
           Semicolon
           RightBrace
-          Keyword "else"
+          Token.Keyword "else"
           LeftBrace
           Token.Identifier "x"
-          Operator "="
-          Number 2.0
+          Token.Operator "="
+          Token.Number 2.0
           Semicolon
           RightBrace
           RightBrace
@@ -140,18 +140,18 @@ let ``parse nested if statements`` () =
 [<Fact>]
 let ``parse while loop`` () =
     let tokens =
-        [ Keyword "while"
+        [ Token.Keyword "while"
           LeftParen
-          Identifier "i"
-          Operator "<"
-          Number 10.0
+          Token.Identifier "i"
+          Token.Operator "<"
+          Token.Number 10.0
           RightParen
           LeftBrace
-          Identifier "i"
-          Operator "="
-          Identifier "i"
-          Operator "+"
-          Number 1.0
+          Token.Identifier "i"
+          Token.Operator "="
+          Token.Identifier "i"
+          Token.Operator "+"
+          Token.Number 1.0
           Semicolon
           RightBrace
           EOF ]
@@ -165,20 +165,20 @@ let ``parse while loop`` () =
 [<Fact>]
 let ``parse for loop`` () =
     let tokens =
-        [ Keyword "for"
+        [ Token.Keyword "for"
           LeftParen
-          Identifier "i"
-          Operator "="
-          Number 0.0
+          Token.Identifier "i"
+          Token.Operator "="
+          Token.Number 0.0
           Semicolon
-          Identifier "i"
-          Operator "<"
-          Number 10.0
+          Token.Identifier "i"
+          Token.Operator "<"
+          Token.Number 10.0
           RightParen
           LeftBrace
-          Identifier "print"
+          Token.Identifier "print"
           LeftParen
-          Identifier "i"
+          Token.Identifier "i"
           RightParen
           Semicolon
           RightBrace
@@ -193,13 +193,13 @@ let ``parse for loop`` () =
 [<Fact>]
 let ``parse function call with multiple arguments`` () =
     let tokens =
-        [ Identifier "myFunc"
+        [ Token.Identifier "myFunc"
           LeftParen
-          Number 1.0
+          Token.Number 1.0
           Comma
-          String "hello"
+          Token.String "hello"
           Comma
-          Keyword "true"
+          Token.Keyword "true"
           RightParen
           EOF ]
 
@@ -212,9 +212,9 @@ let ``parse function call with multiple arguments`` () =
 [<Fact>]
 let ``parse assignment`` () =
     let tokens =
-        [ Identifier "x"
-          Operator "="
-          Number 5.0
+        [ Token.Identifier "x"
+          Token.Operator "="
+          Token.Number 5.0
           Semicolon
           EOF ]
 
@@ -228,9 +228,9 @@ let ``parse assignment`` () =
 let ``parse boolean expressions`` () =
     let tokens =
         [
-          Keyword "true"; Operator "&&";
-          Keyword "false"; Operator "||";
-          Keyword "true";
+          Token.Keyword "true"; Operator "&&";
+          Token.Keyword "false"; Operator "||";
+          Token.Keyword "true";
           EOF ]
 
     let result = parse tokens
@@ -242,11 +242,11 @@ let ``parse boolean expressions`` () =
 [<Fact>]
 let ``parse arithmetic expression`` () =
     let tokens =
-        [ Number 1.0
-          Operator "+"
-          Number 2.0
-          Operator "*"
-          Number 3.0
+        [ Token.Number 1.0
+          Token.Operator "+"
+          Token.Number 2.0
+          Token.Operator "*"
+          Token.Number 3.0
           EOF ]
 
     let result = parse tokens
@@ -258,9 +258,9 @@ let ``parse arithmetic expression`` () =
 [<Fact>]
 let ``parse comparison expression`` () =
     let tokens =
-        [ Identifier "x"
-          Operator "=="
-          Number 5.0
+        [ Token.Identifier "x"
+          Token.Operator "=="
+          Token.Number 5.0
           EOF ]
 
     let result = parse tokens
@@ -272,11 +272,11 @@ let ``parse comparison expression`` () =
 [<Fact>]
 let ``parse logical expression`` () =
     let tokens =
-        [ Identifier "a"
-          Operator "&&"
-          Identifier "b"
-          Operator "||"
-          Identifier "c"
+        [ Token.Identifier "a"
+          Token.Operator "&&"
+          Token.Identifier "b"
+          Token.Operator "||"
+          Token.Identifier "c"
           EOF ]
 
     let result = parse tokens
@@ -288,8 +288,8 @@ let ``parse logical expression`` () =
 [<Fact>]
 let ``parse unary expression`` () =
     let tokens =
-        [ Operator "!"
-          Identifier "x"
+        [ Token.Operator "!"
+          Token.Identifier "x"
           EOF ]
 
     let result = parse tokens
@@ -301,8 +301,8 @@ let ``parse unary expression`` () =
 [<Fact>]
 let ``parse return statement`` () =
     let tokens =
-        [ Keyword "return"
-          Identifier "x"
+        [ Token.Keyword "return"
+          Token.Identifier "x"
           Semicolon
           EOF ]
 
@@ -315,7 +315,7 @@ let ``parse return statement`` () =
 [<Fact>]
 let ``parse empty return statement`` () =
     let tokens =
-        [ Keyword "return"
+        [ Token.Keyword "return"
           Semicolon
           EOF ]
 
@@ -328,10 +328,10 @@ let ``parse empty return statement`` () =
 [<Fact>]
 let ``parse let declaration`` () =
     let tokens =
-        [ Keyword "let"
-          Identifier "x"
-          Operator "="
-          Number 5.0
+        [ Token.Keyword "let"
+          Token.Identifier "x"
+          Token.Operator "="
+          Token.Number 5.0
           Semicolon
           EOF ]
 
@@ -344,10 +344,10 @@ let ``parse let declaration`` () =
 [<Fact>]
 let ``parse var declaration`` () =
     let tokens =
-        [ Keyword "var"
-          Identifier "y"
-          Operator "="
-          String "hello"
+        [ Token.Keyword "var"
+          Token.Identifier "y"
+          Token.Operator "="
+          Token.String "hello"
           Semicolon
           EOF ]
 
@@ -361,13 +361,13 @@ let ``parse var declaration`` () =
 let ``parse block statement`` () =
     let tokens =
         [ LeftBrace
-          Identifier "x"
-          Operator "="
-          Number 1.0
+          Token.Identifier "x"
+          Token.Operator "="
+          Token.Number 1.0
           Semicolon
-          Identifier "y"
-          Operator "="
-          Number 2.0
+          Token.Identifier "y"
+          Token.Operator "="
+          Token.Number 2.0
           Semicolon
           RightBrace
           EOF ]
@@ -381,14 +381,14 @@ let ``parse block statement`` () =
 [<Fact>]
 let ``parse nested function call`` () =
     let tokens =
-        [ Identifier "outer"
+        [ Token.Identifier "outer"
           LeftParen
-          Identifier "inner"
+          Token.Identifier "inner"
           LeftParen
-          Number 1.0
+          Token.Number 1.0
           RightParen
           Comma
-          Number 2.0
+          Token.Number 2.0
           RightParen
           EOF ]
 
@@ -402,12 +402,12 @@ let ``parse nested function call`` () =
 let ``parse parenthesized expression`` () =
     let tokens =
         [ LeftParen
-          Number 1.0
-          Operator "+"
-          Number 2.0
+          Token.Number 1.0
+          Token.Operator "+"
+          Token.Number 2.0
           RightParen
-          Operator "*"
-          Number 3.0
+          Token.Operator "*"
+          Token.Number 3.0
           EOF ]
 
     let result = parse tokens
@@ -419,19 +419,19 @@ let ``parse parenthesized expression`` () =
 [<Fact>]
 let ``parse complex expression`` () =
     let tokens =
-        [ Identifier "x"
-          Operator "="
+        [ Token.Identifier "x"
+          Token.Operator "="
           LeftParen
-          Identifier "a"
-          Operator "+"
-          Identifier "b"
+          Token.Identifier "a"
+          Token.Operator "+"
+          Token.Identifier "b"
           RightParen
-          Operator "*"
-          Identifier "c"
-          Operator "-"
-          Identifier "d"
-          Operator "/"
-          Identifier "e"
+          Token.Operator "*"
+          Token.Identifier "c"
+          Token.Operator "-"
+          Token.Identifier "d"
+          Token.Operator "/"
+          Token.Identifier "e"
           EOF ]
 
     let result = parse tokens
@@ -443,12 +443,12 @@ let ``parse complex expression`` () =
 [<Fact>]
 let ``parse error - missing semicolon`` () =
     let tokens =
-        [ Keyword "if"
+        [ Token.Keyword "if"
           LeftParen
-          Keyword "true"
+          Token.Keyword "true"
           Token.Identifier "x"
-          Operator "="
-          Number 1.0
+          Token.Operator "="
+          Token.Number 1.0
           EOF ]
 
     let result = parse tokens
@@ -460,13 +460,13 @@ let ``parse error - missing semicolon`` () =
 [<Fact>]
 let ``parse error - unexpected token`` () =
     let tokens =
-        [ Keyword "function"
+        [ Token.Keyword "function"
           LeftParen
-          Identifier "test"
+          Token.Identifier "test"
           RightParen
           LeftBrace
-          Keyword "return"
-          Identifier "x"
+          Token.Keyword "return"
+          Token.Identifier "x"
           Semicolon
           RightBrace
           EOF ]
@@ -480,13 +480,13 @@ let ``parse error - unexpected token`` () =
 [<Fact>]
 let ``parse multiple statements`` () =
     let tokens =
-        [ Identifier "x"
-          Operator "="
-          Number 5.0
+        [ Token.Identifier "x"
+          Token.Operator "="
+          Token.Number 5.0
           Semicolon
-          Identifier "y"
-          Operator "="
-          Number 10.0
+          Token.Identifier "y"
+          Token.Operator "="
+          Token.Number 10.0
           Semicolon
           EOF ]
 
@@ -499,8 +499,8 @@ let ``parse multiple statements`` () =
 [<Fact>]
 let ``parse unary negation`` () =
     let tokens =
-        [ Operator "-"
-          Number 5.0
+        [ Token.Operator "-"
+          Token.Number 5.0
           EOF ]
 
     let result = parse tokens
@@ -512,8 +512,8 @@ let ``parse unary negation`` () =
 [<Fact>]
 let ``parse boolean negation`` () =
     let tokens =
-        [ Operator "!"
-          Keyword "true"
+        [ Token.Operator "!"
+          Token.Keyword "true"
           EOF ]
 
     let result = parse tokens
@@ -525,11 +525,11 @@ let ``parse boolean negation`` () =
 [<Fact>]
 let ``parse chained comparisons`` () =
     let tokens =
-        [ Identifier "a"
-          Operator "<"
-          Identifier "b"
-          Operator "<"
-          Identifier "c"
+        [ Token.Identifier "a"
+          Token.Operator "<"
+          Token.Identifier "b"
+          Token.Operator "<"
+          Token.Identifier "c"
           EOF ]
 
     let result = parse tokens
@@ -541,13 +541,13 @@ let ``parse chained comparisons`` () =
 [<Fact>]
 let ``parse function no parameters`` () =
     let tokens =
-        [ Keyword "function"
-          Identifier "test"
+        [ Token.Keyword "function"
+          Token.Identifier "test"
           LeftParen
           RightParen
           LeftBrace
-          Keyword "return"
-          Number 42.0
+          Token.Keyword "return"
+          Token.Number 42.0
           Semicolon
           RightBrace
           EOF ]
@@ -561,14 +561,14 @@ let ``parse function no parameters`` () =
 [<Fact>]
 let ``parse function single parameter`` () =
     let tokens =
-        [ Keyword "function"
-          Identifier "test"
+        [ Token.Keyword "function"
+          Token.Identifier "test"
           LeftParen
-          Identifier "x"
+          Token.Identifier "x"
           RightParen
           LeftBrace
-          Keyword "return"
-          Identifier "x"
+          Token.Keyword "return"
+          Token.Identifier "x"
           Semicolon
           RightBrace
           EOF ]
@@ -582,7 +582,7 @@ let ``parse function single parameter`` () =
 [<Fact>]
 let ``parse string literal`` () =
     let tokens =
-        [ String "hello world"
+        [ Token.String "hello world"
           EOF ]
 
     let result = parse tokens
@@ -594,7 +594,7 @@ let ``parse string literal`` () =
 [<Fact>]
 let ``parse number literal`` () =
     let tokens =
-        [ Number 42.5
+        [ Token.Number 42.5
           EOF ]
 
     let result = parse tokens
@@ -606,7 +606,7 @@ let ``parse number literal`` () =
 [<Fact>]
 let ``parse boolean literal true`` () =
     let tokens =
-        [ Keyword "true"
+        [ Token.Keyword "true"
           EOF ]
 
     let result = parse tokens
@@ -618,7 +618,7 @@ let ``parse boolean literal true`` () =
 [<Fact>]
 let ``parse boolean literal false`` () =
     let tokens =
-        [ Keyword "false"
+        [ Token.Keyword "false"
           EOF ]
 
     let result = parse tokens
@@ -630,7 +630,7 @@ let ``parse boolean literal false`` () =
 [<Fact>]
 let ``parse identifier`` () =
     let tokens =
-        [ Identifier "myVar"
+        [ Token.Identifier "myVar"
           EOF ]
 
     let result = parse tokens
@@ -642,15 +642,15 @@ let ``parse identifier`` () =
 [<Fact>]
 let ``parse operator precedence`` () =
     let tokens =
-        [ Number 1.0
-          Operator "+"
-          Number 2.0
-          Operator "*"
-          Number 3.0
-          Operator "-"
-          Number 4.0
-          Operator "/"
-          Number 5.0
+        [ Token.Number 1.0
+          Token.Operator "+"
+          Token.Number 2.0
+          Token.Operator "*"
+          Token.Number 3.0
+          Token.Operator "-"
+          Token.Number 4.0
+          Token.Operator "/"
+          Token.Number 5.0
           EOF ]
 
     let result = parse tokens
@@ -672,12 +672,12 @@ let ``parse empty program`` () =
 [<Fact>]
 let ``parse comments ignored`` () =
     let tokens =
-        [ Comment "This is a comment"
-          Identifier "x"
-          Operator "="
-          Number 5.0
+        [ Token.Comment "This is a comment"
+          Token.Identifier "x"
+          Token.Operator "="
+          Token.Number 5.0
           Semicolon
-          Comment "Another comment"
+          Token.Comment "Another comment"
           EOF ]
 
     let result = parse tokens
@@ -690,9 +690,9 @@ let ``parse comments ignored`` () =
 let ``parse newlines ignored`` () =
     let tokens =
         [ Newline
-          Identifier "x"
-          Operator "="
-          Number 5.0
+          Token.Identifier "x"
+          Token.Operator "="
+          Token.Number 5.0
           Semicolon
           Newline
           Newline
@@ -707,33 +707,33 @@ let ``parse newlines ignored`` () =
 [<Fact>]
 let ``parse complex nested structure`` () =
     let tokens =
-        [ Keyword "function"
-          Identifier "factorial"
+        [ Token.Keyword "function"
+          Token.Identifier "factorial"
           LeftParen
-          Identifier "n"
+          Token.Identifier "n"
           RightParen
           LeftBrace
-          Keyword "if"
+          Token.Keyword "if"
           LeftParen
-          Identifier "n"
-          Operator "<="
-          Number 1.0
+          Token.Identifier "n"
+          Token.Operator "<="
+          Token.Number 1.0
           RightParen
           LeftBrace
-          Keyword "return"
-          Number 1.0
+          Token.Keyword "return"
+          Token.Number 1.0
           Semicolon
           RightBrace
-          Keyword "else"
+          Token.Keyword "else"
           LeftBrace
-          Keyword "return"
-          Identifier "n"
-          Operator "*"
-          Identifier "factorial"
+          Token.Keyword "return"
+          Token.Identifier "n"
+          Token.Operator "*"
+          Token.Identifier "factorial"
           LeftParen
-          Identifier "n"
-          Operator "-"
-          Number 1.0
+          Token.Identifier "n"
+          Token.Operator "-"
+          Token.Number 1.0
           RightParen
           Semicolon
           RightBrace
@@ -750,15 +750,15 @@ let ``parse complex nested structure`` () =
 let ``parse expression precedence with parentheses`` () =
     let tokens =
         [ LeftParen
-          Number 1.0
-          Operator "+"
-          Number 2.0
+          Token.Number 1.0
+          Token.Operator "+"
+          Token.Number 2.0
           RightParen
-          Operator "*"
+          Token.Operator "*"
           LeftParen
-          Number 3.0
-          Operator "+"
-          Number 4.0
+          Token.Number 3.0
+          Token.Operator "+"
+          Token.Number 4.0
           RightParen
           EOF ]
 
@@ -771,17 +771,17 @@ let ``parse expression precedence with parentheses`` () =
 [<Fact>]
 let ``parse mixed operators`` () =
     let tokens =
-        [ Identifier "x"
-          Operator ">"
-          Number 0.0
-          Operator "&&"
-          Identifier "y"
-          Operator "<"
-          Number 10.0
-          Operator "||"
-          Identifier "z"
-          Operator "=="
-          Number 5.0
+        [ Token.Identifier "x"
+          Token.Operator ">"
+          Token.Number 0.0
+          Token.Operator "&&"
+          Token.Identifier "y"
+          Token.Operator "<"
+          Token.Number 10.0
+          Token.Operator "||"
+          Token.Identifier "z"
+          Token.Operator "=="
+          Token.Number 5.0
           EOF ]
 
     let result = parse tokens
@@ -793,13 +793,13 @@ let ``parse mixed operators`` () =
 [<Fact>]
 let ``parse assignment with expression`` () =
     let tokens =
-        [ Identifier "result"
-          Operator "="
-          Identifier "a"
-          Operator "+"
-          Identifier "b"
-          Operator "*"
-          Identifier "c"
+        [ Token.Identifier "result"
+          Token.Operator "="
+          Token.Identifier "a"
+          Token.Operator "+"
+          Token.Identifier "b"
+          Token.Operator "*"
+          Token.Identifier "c"
           EOF ]
 
     let result = parse tokens
@@ -811,7 +811,7 @@ let ``parse assignment with expression`` () =
 [<Fact>]
 let ``parse function call no arguments`` () =
     let tokens =
-        [ Identifier "test"
+        [ Token.Identifier "test"
           LeftParen
           RightParen
           EOF ]
@@ -825,9 +825,9 @@ let ``parse function call no arguments`` () =
 [<Fact>]
 let ``parse function call single argument`` () =
     let tokens =
-        [ Identifier "test"
+        [ Token.Identifier "test"
           LeftParen
-          Number 42.0
+          Token.Number 42.0
           RightParen
           EOF ]
 
@@ -840,9 +840,9 @@ let ``parse function call single argument`` () =
 [<Fact>]
 let ``parse assignment without semicolon`` () =
     let tokens =
-        [ Identifier "x"
-          Operator "="
-          Number 5.0
+        [ Token.Identifier "x"
+          Token.Operator "="
+          Token.Number 5.0
           EOF ]
 
     let result = parse tokens
@@ -854,10 +854,10 @@ let ``parse assignment without semicolon`` () =
 [<Fact>]
 let ``parse let declaration without semicolon`` () =
     let tokens =
-        [ Keyword "let"
-          Identifier "x"
-          Operator "="
-          Number 5.0
+        [ Token.Keyword "let"
+          Token.Identifier "x"
+          Token.Operator "="
+          Token.Number 5.0
           EOF ]
 
     let result = parse tokens
@@ -869,10 +869,10 @@ let ``parse let declaration without semicolon`` () =
 [<Fact>]
 let ``parse var declaration without semicolon`` () =
     let tokens =
-        [ Keyword "var"
-          Identifier "x"
-          Operator "="
-          Number 5.0
+        [ Token.Keyword "var"
+          Token.Identifier "x"
+          Token.Operator "="
+          Token.Number 5.0
           EOF ]
 
     let result = parse tokens
@@ -884,8 +884,8 @@ let ``parse var declaration without semicolon`` () =
 [<Fact>]
 let ``parse return statement without semicolon`` () =
     let tokens =
-        [ Keyword "return"
-          Number 42.0
+        [ Token.Keyword "return"
+          Token.Number 42.0
           EOF ]
 
     let result = parse tokens
@@ -897,7 +897,7 @@ let ``parse return statement without semicolon`` () =
 [<Fact>]
 let ``parse expression without semicolon`` () =
     let tokens =
-        [ Number 42.0
+        [ Token.Number 42.0
           EOF ]
 
     let result = parse tokens
