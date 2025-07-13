@@ -1,0 +1,48 @@
+// Example 1: Basic Counting with While Loops
+// This example demonstrates the fundamental concept of counting using while loops
+
+function countingUp() {
+    print("=== Counting Up from 1 to 5 ===");
+    let count = 1;
+    while (count <= 5) {
+        print("Count: " + toString(count));
+        count = count + 1;  // Increment counter
+    }
+    print("Counting up complete!");
+}
+
+function countingDown() {
+    print("\n=== Counting Down from 5 to 1 ===");
+    let count = 5;
+    while (count >= 1) {
+        print("Countdown: " + toString(count));
+        count = count - 1;  // Decrement counter
+    }
+    print("Blast off! 🚀");
+}
+
+function countingByTwos() {
+    print("\n=== Counting by 2s from 2 to 10 ===");
+    let count = 2;
+    while (count <= 10) {
+        print("Even number: " + toString(count));
+        count = count + 2;  // Increment by 2 to get next even number
+    }
+    print("All even numbers displayed!");
+}
+
+function main() {
+    print("Welcome to Basic Counting Examples!");
+    print("This program demonstrates different ways to count with while loops.\n");
+    
+    countingUp();
+    countingDown();
+    countingByTwos();
+    
+    print("\n=== Summary ===");
+    print("While loops repeat code as long as a condition is true.");
+    print("Remember to always update your counter variable!");
+    print("Otherwise, you'll create an infinite loop.");
+}
+
+main();

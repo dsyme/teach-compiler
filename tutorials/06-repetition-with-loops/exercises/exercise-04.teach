@@ -1,0 +1,125 @@
+// Exercise 4: Pattern Creation and Nested Loops
+// Practice creating visual patterns using nested while loops
+
+// TODO: Complete the functions below
+// Use nested while loops to create patterns
+
+function createSquarePattern() {
+    // TODO: Create a 4x4 square pattern using asterisks (*)
+    // Use nested while loops - outer loop for rows, inner loop for columns
+    // Expected output:
+    // ****
+    // ****
+    // ****
+    // ****
+    
+    print("=== 4x4 Square Pattern ===");
+    // Your code here
+    
+}
+
+function createTrianglePattern() {
+    // TODO: Create a right triangle pattern with 5 rows
+    // Row 1: *
+    // Row 2: **
+    // Row 3: ***
+    // Row 4: ****
+    // Row 5: *****
+    // Use nested while loops
+    
+    print("=== Triangle Pattern ===");
+    // Your code here
+    
+}
+
+function createNumberTriangle() {
+    // TODO: Create a number triangle pattern
+    // Row 1: 1
+    // Row 2: 1 2
+    // Row 3: 1 2 3
+    // Row 4: 1 2 3 4
+    // Use nested while loops and print numbers with spaces
+    
+    print("=== Number Triangle ===");
+    // Your code here
+    
+}
+
+function createMultiplicationGrid() {
+    // TODO: Create a 3x3 multiplication grid
+    // Show the multiplication table for 1x1 to 3x3
+    // Expected output:
+    // 1 2 3
+    // 2 4 6
+    // 3 6 9
+    // Use nested while loops
+    
+    print("=== 3x3 Multiplication Grid ===");
+    // Your code here
+    
+}
+
+function createBorderPattern() {
+    // TODO: Create a 6x6 border pattern
+    // Fill the border with # and the inside with spaces
+    // Expected output:
+    // ######
+    // #    #
+    // #    #
+    # #    #
+    // #    #
+    // ######
+    // Use nested while loops with conditions
+    
+    print("=== Border Pattern ===");
+    // Your code here
+    
+}
+
+function createDiamondPattern() {
+    // TODO: Create a diamond pattern (advanced)
+    // This is challenging! Create a diamond with 5 rows
+    // Row 1:   *     (2 spaces, 1 star)
+    // Row 2:  ***    (1 space, 3 stars)
+    // Row 3: *****   (0 spaces, 5 stars)
+    // Row 4:  ***    (1 space, 3 stars)
+    // Row 5:   *     (2 spaces, 1 star)
+    // Use nested while loops and careful spacing
+    
+    print("=== Diamond Pattern (Advanced) ===");
+    // Your code here
+    
+}
+
+function main() {
+    print("Exercise 4: Pattern Creation and Nested Loops");
+    print("Create visual patterns using nested while loops.\n");
+    
+    createSquarePattern();
+    print("");
+    
+    createTrianglePattern();
+    print("");
+    
+    createNumberTriangle();
+    print("");
+    
+    createMultiplicationGrid();
+    print("");
+    
+    createBorderPattern();
+    print("");
+    
+    createDiamondPattern();
+    
+    print("\n=== Instructions ===");
+    print("1. Use nested while loops (loops inside loops)");
+    print("2. Outer loop typically controls rows");
+    print("3. Inner loop typically controls columns");
+    print("4. Use string concatenation to build each row");
+    print("5. Print each complete row after the inner loop");
+    print("6. Use conditions inside loops for special effects");
+    print("7. The diamond pattern is advanced - try the others first!");
+}
+
+main();

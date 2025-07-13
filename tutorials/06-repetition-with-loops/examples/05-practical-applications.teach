@@ -1,0 +1,225 @@
+// Example 5: Practical Applications of While Loops
+// This example demonstrates real-world uses of loops in programming
+
+function processGrades() {
+    print("=== Grade Processing System ===");
+    let totalGrades = 0;
+    let gradeCount = 0;
+    let grade = 0;
+    
+    print("Enter student grades. Enter -1 to finish.");
+    
+    while (grade != -1) {
+        grade = input("Enter grade (0-100) or -1 to finish: ");
+        
+        if (grade >= 0 && grade <= 100) {
+            totalGrades = totalGrades + grade;
+            gradeCount = gradeCount + 1;
+            print("Grade " + toString(grade) + " added. Total grades: " + toString(gradeCount));
+        } else if (grade != -1) {
+            print("Invalid grade. Please enter a number between 0 and 100.");
+        }
+    }
+    
+    if (gradeCount > 0) {
+        let average = totalGrades / gradeCount;
+        print("\nGrade Summary:");
+        print("Total grades entered: " + toString(gradeCount));
+        print("Total points: " + toString(totalGrades));
+        print("Average grade: " + toString(average));
+        
+        if (average >= 90) {
+            print("Class performance: Excellent!");
+        } else if (average >= 80) {
+            print("Class performance: Good");
+        } else if (average >= 70) {
+            print("Class performance: Satisfactory");
+        } else {
+            print("Class performance: Needs improvement");
+        }
+    } else {
+        print("No grades were entered.");
+    }
+}
+
+function inventoryCounter() {
+    print("\n=== Inventory Counter ===");
+    let itemCount = 0;
+    let totalValue = 0;
+    let itemName = "";
+    
+    print("Enter inventory items. Type 'done' when finished.");
+    
+    while (itemName != "done") {
+        itemName = input("Enter item name (or 'done' to finish): ");
+        
+        if (itemName != "done") {
+            let itemValue = input("Enter item value: ");
+            
+            if (itemValue > 0) {
+                itemCount = itemCount + 1;
+                totalValue = totalValue + itemValue;
+                print("Added: " + itemName + " ($" + toString(itemValue) + ")");
+            } else {
+                print("Invalid value. Item not added.");
+            }
+        }
+    }
+    
+    print("\nInventory Summary:");
+    print("Total items: " + toString(itemCount));
+    print("Total value: $" + toString(totalValue));
+    
+    if (itemCount > 0) {
+        let avgValue = totalValue / itemCount;
+        print("Average item value: $" + toString(avgValue));
+    }
+}
+
+function simpleCalculator() {
+    print("\n=== Simple Calculator ===");
+    let operation = "";
+    
+    print("Available operations: +, -, *, /");
+    print("Type 'quit' to exit");
+    
+    while (operation != "quit") {
+        operation = input("\nEnter operation (+, -, *, /) or 'quit': ");
+        
+        if (operation == "+" || operation == "-" || operation == "*" || operation == "/") {
+            let num1 = input("Enter first number: ");
+            let num2 = input("Enter second number: ");
+            let result = 0;
+            
+            if (operation == "+") {
+                result = num1 + num2;
+                print(toString(num1) + " + " + toString(num2) + " = " + toString(result));
+            } else if (operation == "-") {
+                result = num1 - num2;
+                print(toString(num1) + " - " + toString(num2) + " = " + toString(result));
+            } else if (operation == "*") {
+                result = num1 * num2;
+                print(toString(num1) + " * " + toString(num2) + " = " + toString(result));
+            } else if (operation == "/") {
+                if (num2 != 0) {
+                    result = num1 / num2;
+                    print(toString(num1) + " / " + toString(num2) + " = " + toString(result));
+                } else {
+                    print("Error: Cannot divide by zero!");
+                }
+            }
+        } else if (operation == "quit") {
+            print("Calculator shutting down. Goodbye!");
+        } else {
+            print("Invalid operation. Please try again.");
+        }
+    }
+}
+
+function textAnalyzer() {
+    print("\n=== Text Analyzer ===");
+    let text = input("Enter text to analyze: ");
+    let i = 0;
+    let charCount = 0;
+    let wordCount = 1;  // Start with 1 for the first word
+    let vowelCount = 0;
+    
+    print("Analyzing text: \"" + text + "\"");
+    
+    // Count characters and analyze text
+    while (i < 50) {  // Simplified - assumes max 50 characters
+        // In a real implementation, we'd use length() function
+        // This is a demonstration of loop logic
+        charCount = charCount + 1;
+        
+        // Simplified vowel counting (would need actual character access)
+        if (i == 0 || i == 4 || i == 8) {  // Simulate finding vowels
+            vowelCount = vowelCount + 1;
+        }
+        
+        // Simplified word counting (would need actual space detection)
+        if (i == 5 || i == 11 || i == 17) {  // Simulate finding spaces
+            wordCount = wordCount + 1;
+        }
+        
+        i = i + 1;
+        
+        // Break if we've processed enough (simplified)
+        if (i >= 20) {
+            break;
+        }
+    }
+    
+    print("\nText Analysis Results:");
+    print("Characters: " + toString(charCount));
+    print("Words: " + toString(wordCount));
+    print("Vowels: " + toString(vowelCount));
+    print("Average word length: " + toString(charCount / wordCount));
+}
+
+function gameScoreTracker() {
+    print("\n=== Game Score Tracker ===");
+    let round = 1;
+    let player1Total = 0;
+    let player2Total = 0;
+    let maxRounds = 3;
+    
+    print("Track scores for " + toString(maxRounds) + " rounds");
+    
+    while (round <= maxRounds) {
+        print("\n--- Round " + toString(round) + " ---");
+        
+        let p1Score = input("Player 1 score: ");
+        let p2Score = input("Player 2 score: ");
+        
+        player1Total = player1Total + p1Score;
+        player2Total = player2Total + p2Score;
+        
+        print("Round " + toString(round) + " results:");
+        print("Player 1: " + toString(p1Score) + " (Total: " + toString(player1Total) + ")");
+        print("Player 2: " + toString(p2Score) + " (Total: " + toString(player2Total) + ")");
+        
+        if (p1Score > p2Score) {
+            print("Player 1 wins this round!");
+        } else if (p2Score > p1Score) {
+            print("Player 2 wins this round!");
+        } else {
+            print("This round is a tie!");
+        }
+        
+        round = round + 1;
+    }
+    
+    print("\n=== Final Results ===");
+    print("Player 1 total: " + toString(player1Total));
+    print("Player 2 total: " + toString(player2Total));
+    
+    if (player1Total > player2Total) {
+        print("🏆 Player 1 wins the game!");
+    } else if (player2Total > player1Total) {
+        print("🏆 Player 2 wins the game!");
+    } else {
+        print("🤝 The game is a tie!");
+    }
+}
+
+function main() {
+    print("Welcome to Practical Applications of While Loops!");
+    print("These examples show real-world uses of loops in programs.\n");
+    
+    processGrades();
+    inventoryCounter();
+    simpleCalculator();
+    textAnalyzer();
+    gameScoreTracker();
+    
+    print("\n=== Key Learning Points ===");
+    print("1. Loops are essential for processing user input");
+    print("2. Use loops to accumulate data over time");
+    print("3. Combine loops with conditionals for complex logic");
+    print("4. Always validate user input in loops");
+    print("5. Provide clear feedback and summaries");
+    print("6. Real applications often use loops for data processing");
+}
+
+main();

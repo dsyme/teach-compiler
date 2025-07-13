@@ -1,0 +1,131 @@
+// Example 3: User Input with While Loops
+// This example demonstrates how to use loops to repeatedly get user input
+
+function simpleMenuLoop() {
+    print("=== Simple Menu Loop ===");
+    let choice = "";
+    
+    while (choice != "quit") {
+        print("\nMenu Options:");
+        print("1. Say hello");
+        print("2. Tell a joke");
+        print("3. Show the time (demo)");
+        print("Type 'quit' to exit");
+        
+        choice = input("Enter your choice: ");
+        
+        if (choice == "1") {
+            print("Hello there! Nice to meet you!");
+        } else if (choice == "2") {
+            print("Why don't scientists trust atoms? Because they make up everything!");
+        } else if (choice == "3") {
+            print("The time is... well, I don't actually know! 😅");
+        } else if (choice == "quit") {
+            print("Thanks for using the menu! Goodbye!");
+        } else {
+            print("Invalid choice. Please try again.");
+        }
+    }
+}
+
+function numberGuessingGame() {
+    print("\n=== Number Guessing Game ===");
+    let secretNumber = 7;
+    let guess = 0;
+    let attempts = 0;
+    
+    print("I'm thinking of a number between 1 and 10.");
+    print("Can you guess what it is?");
+    
+    while (guess != secretNumber) {
+        guess = input("Enter your guess: ");
+        attempts = attempts + 1;
+        
+        if (guess < secretNumber) {
+            print("Too low! Try again.");
+        } else if (guess > secretNumber) {
+            print("Too high! Try again.");
+        } else {
+            print("🎉 Congratulations! You guessed it!");
+            print("The number was " + toString(secretNumber));
+            print("It took you " + toString(attempts) + " attempts.");
+        }
+    }
+}
+
+function passwordChecker() {
+    print("\n=== Password Checker ===");
+    let correctPassword = "teach123";
+    let userPassword = "";
+    let attempts = 0;
+    let maxAttempts = 3;
+    
+    print("Please enter the password to continue.");
+    print("(Hint: the password is 'teach123')");
+    
+    while (userPassword != correctPassword && attempts < maxAttempts) {
+        userPassword = input("Password: ");
+        attempts = attempts + 1;
+        
+        if (userPassword == correctPassword) {
+            print("✅ Access granted! Welcome!");
+        } else {
+            let remainingAttempts = maxAttempts - attempts;
+            if (remainingAttempts > 0) {
+                print("❌ Incorrect password. You have " + toString(remainingAttempts) + " attempts left.");
+            } else {
+                print("❌ Access denied. Too many failed attempts.");
+            }
+        }
+    }
+}
+
+function collectUserData() {
+    print("\n=== Collecting User Data ===");
+    let names = "";
+    let count = 0;
+    let name = "";
+    
+    print("Enter names one by one. Type 'done' when finished.");
+    
+    while (name != "done") {
+        name = input("Enter a name (or 'done' to finish): ");
+        
+        if (name != "done") {
+            if (count > 0) {
+                names = names + ", " + name;
+            } else {
+                names = name;
+            }
+            count = count + 1;
+            print("Added: " + name);
+        }
+    }
+    
+    if (count > 0) {
+        print("\nSummary:");
+        print("You entered " + toString(count) + " names:");
+        print(names);
+    } else {
+        print("No names were entered.");
+    }
+}
+
+function main() {
+    print("Welcome to User Input Loop Examples!");
+    print("These examples show how to use loops with user input.\n");
+    
+    simpleMenuLoop();
+    numberGuessingGame();
+    passwordChecker();
+    collectUserData();
+    
+    print("\n=== Key Learning Points ===");
+    print("1. User input loops continue until a specific condition is met");
+    print("2. Always provide clear instructions to the user");
+    print("3. Handle invalid input gracefully");
+    print("4. Consider maximum attempts for security");
+    print("5. Give feedback after each user action");
+}
+
+main();

@@ -1,0 +1,170 @@
+// Example 4: Pattern Generation with While Loops
+// This example shows how to use loops to create visual patterns and designs
+
+function createStarTriangle() {
+    print("=== Star Triangle Pattern ===");
+    let rows = 5;
+    let currentRow = 1;
+    
+    while (currentRow <= rows) {
+        let stars = "";
+        let starCount = 1;
+        
+        // Build the stars for this row
+        while (starCount <= currentRow) {
+            stars = stars + "*";
+            starCount = starCount + 1;
+        }
+        
+        print(stars);
+        currentRow = currentRow + 1;
+    }
+    print("Triangle complete!");
+}
+
+function createNumberPattern() {
+    print("\n=== Number Pattern ===");
+    let rows = 4;
+    let currentRow = 1;
+    
+    while (currentRow <= rows) {
+        let numbers = "";
+        let num = 1;
+        
+        // Build the numbers for this row
+        while (num <= currentRow) {
+            numbers = numbers + toString(num);
+            if (num < currentRow) {
+                numbers = numbers + " ";
+            }
+            num = num + 1;
+        }
+        
+        print(numbers);
+        currentRow = currentRow + 1;
+    }
+    print("Number pattern complete!");
+}
+
+function createBoxPattern() {
+    print("\n=== Box Pattern ===");
+    let width = 8;
+    let height = 4;
+    let currentRow = 1;
+    
+    while (currentRow <= height) {
+        let line = "";
+        let currentCol = 1;
+        
+        while (currentCol <= width) {
+            // Border characters for top, bottom, left, right
+            if (currentRow == 1 || currentRow == height || currentCol == 1 || currentCol == width) {
+                line = line + "#";
+            } else {
+                line = line + " ";
+            }
+            currentCol = currentCol + 1;
+        }
+        
+        print(line);
+        currentRow = currentRow + 1;
+    }
+    print("Box pattern complete!");
+}
+
+function createCountdownPattern() {
+    print("\n=== Countdown Pattern ===");
+    let start = 5;
+    let current = start;
+    
+    while (current >= 1) {
+        let line = "";
+        let count = 1;
+        
+        // Create a line with 'current' number of the current digit
+        while (count <= current) {
+            line = line + toString(current);
+            count = count + 1;
+        }
+        
+        print(line);
+        current = current - 1;
+    }
+    print("Countdown pattern complete!");
+}
+
+function createMultiplicationTable() {
+    print("\n=== Multiplication Table (5x5) ===");
+    let row = 1;
+    
+    // Print header
+    print("  1  2  3  4  5");
+    print("---------------");
+    
+    while (row <= 5) {
+        let line = toString(row) + " ";
+        let col = 1;
+        
+        while (col <= 5) {
+            let product = row * col;
+            if (product < 10) {
+                line = line + toString(product) + "  ";
+            } else {
+                line = line + toString(product) + " ";
+            }
+            col = col + 1;
+        }
+        
+        print(line);
+        row = row + 1;
+    }
+    print("Multiplication table complete!");
+}
+
+function createProgressBar() {
+    print("\n=== Progress Bar Animation ===");
+    let totalSteps = 10;
+    let currentStep = 0;
+    
+    while (currentStep <= totalSteps) {
+        let bar = "[";
+        let i = 0;
+        
+        // Build the progress bar
+        while (i < totalSteps) {
+            if (i < currentStep) {
+                bar = bar + "=";
+            } else {
+                bar = bar + " ";
+            }
+            i = i + 1;
+        }
+        
+        bar = bar + "] " + toString(currentStep) + "/" + toString(totalSteps);
+        print(bar);
+        
+        currentStep = currentStep + 1;
+    }
+    print("Progress complete!");
+}
+
+function main() {
+    print("Welcome to Pattern Generation Examples!");
+    print("These examples show how to use loops to create visual patterns.\n");
+    
+    createStarTriangle();
+    createNumberPattern();
+    createBoxPattern();
+    createCountdownPattern();
+    createMultiplicationTable();
+    createProgressBar();
+    
+    print("\n=== Key Learning Points ===");
+    print("1. Nested loops (loops inside loops) create 2D patterns");
+    print("2. Outer loop controls rows, inner loop controls columns");
+    print("3. Use string concatenation to build patterns");
+    print("4. Conditions inside loops create different effects");
+    print("5. Patterns help visualize how loops work");
+}
+
+main();

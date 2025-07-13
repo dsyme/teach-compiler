@@ -1,0 +1,115 @@
+// Exercise 2: Accumulation and Calculation
+// Practice using loops to accumulate values and perform calculations
+
+// TODO: Complete the functions below
+// Use while loops to perform the calculations
+
+function calculateSum() {
+    // TODO: Write a while loop that calculates the sum of numbers 1 to 20
+    // Print the running total after each addition
+    // Print the final sum at the end
+    // Example output:
+    // Adding 1: sum = 1
+    // Adding 2: sum = 3
+    // Adding 3: sum = 6
+    // ... and so on
+    // Final sum: 210
+    
+    print("=== Sum of 1 to 20 ===");
+    // Your code here
+    
+}
+
+function countVowels() {
+    // TODO: Write a while loop that counts vowels in the text "programming"
+    // This is a simplified exercise - use the vowel positions given below
+    // The vowels in "programming" are at positions: 2 (o), 5 (a), 7 (i)
+    // Count how many vowels there are and print the result
+    // Hint: Use a counter and check specific positions
+    
+    print("=== Counting Vowels in 'programming' ===");
+    let text = "programming";
+    print("Text: " + text);
+    
+    // Your code here
+    // Remember: positions 2, 5, 7 contain vowels (o, a, i)
+    
+}
+
+function findLargest() {
+    // TODO: Write a while loop that finds the largest number in this sequence: 
+    // 45, 23, 67, 89, 12, 34, 78, 56
+    // Use the provided array simulation below
+    // Print each number as you check it, and keep track of the largest
+    
+    print("=== Finding Largest Number ===");
+    
+    // Simulated array (in a real language, you'd use an actual array)
+    let numbers = "45,23,67,89,12,34,78,56";  // We'll process this manually
+    print("Numbers to check: " + numbers);
+    
+    // Your code here
+    // Process the numbers: 45, 23, 67, 89, 12, 34, 78, 56
+    // Keep track of the largest number found
+    
+}
+
+function multiplicationTable() {
+    // TODO: Write a while loop that creates a multiplication table for 7
+    // Print 7 x 1 through 7 x 10
+    // Example output:
+    // 7 x 1 = 7
+    // 7 x 2 = 14
+    // 7 x 3 = 21
+    // ... and so on up to 7 x 10 = 70
+    
+    print("=== Multiplication Table for 7 ===");
+    // Your code here
+    
+}
+
+function calculateFactorial() {
+    // TODO: Write a while loop that calculates the factorial of 6 (6!)
+    // Factorial means: 6! = 6 × 5 × 4 × 3 × 2 × 1 = 720
+    // Print each multiplication step
+    // Example output:
+    // 1 x 1 = 1
+    // 1 x 2 = 2
+    // 2 x 3 = 6
+    // 6 x 4 = 24
+    // 24 x 5 = 120
+    // 120 x 6 = 720
+    // Final factorial: 720
+    
+    print("=== Factorial of 6 ===");
+    // Your code here
+    
+}
+
+function main() {
+    print("Exercise 2: Accumulation and Calculation");
+    print("Use while loops to perform calculations and accumulate values.\n");
+    
+    calculateSum();
+    print("");
+    
+    countVowels();
+    print("");
+    
+    findLargest();
+    print("");
+    
+    multiplicationTable();
+    print("");
+    
+    calculateFactorial();
+    
+    print("\n=== Instructions ===");
+    print("1. Use while loops for all calculations");
+    print("2. Initialize accumulator variables (sum, count, max, etc.)");
+    print("3. Update both the accumulator and counter in each loop");
+    print("4. Print intermediate results to show your work");
+    print("5. Test with the expected outputs shown in comments");
+}
+
+main();

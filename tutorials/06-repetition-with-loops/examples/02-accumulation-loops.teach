@@ -1,0 +1,87 @@
+// Example 2: Accumulation with While Loops
+// This example shows how to use loops to accumulate values (sum, product, etc.)
+
+function calculateSum() {
+    print("=== Calculating Sum of 1 to 10 ===");
+    let sum = 0;
+    let i = 1;
+    
+    while (i <= 10) {
+        sum = sum + i;
+        print("Adding " + toString(i) + ": sum = " + toString(sum));
+        i = i + 1;
+    }
+    
+    print("Final sum: " + toString(sum));
+    return sum;
+}
+
+function calculateProduct() {
+    print("\n=== Calculating Product of 1 to 5 (5!) ===");
+    let product = 1;
+    let i = 1;
+    
+    while (i <= 5) {
+        product = product * i;
+        print("Multiplying by " + toString(i) + ": product = " + toString(product));
+        i = i + 1;
+    }
+    
+    print("Final product (5!): " + toString(product));
+    return product;
+}
+
+function countCharacters() {
+    print("\n=== Counting Characters in Text ===");
+    let text = "Hello, World!";
+    let charCount = 0;
+    let i = 0;
+    
+    // Note: This is a simplified version - in practice, you'd use length()
+    print("Text: " + text);
+    print("Counting characters manually...");
+    
+    while (i < 13) {  // Length of "Hello, World!"
+        charCount = charCount + 1;
+        i = i + 1;
+    }
+    
+    print("Character count: " + toString(charCount));
+    return charCount;
+}
+
+function calculateAverage() {
+    print("\n=== Calculating Average of First 5 Numbers ===");
+    let sum = 0;
+    let count = 0;
+    let i = 1;
+    
+    while (i <= 5) {
+        sum = sum + i;
+        count = count + 1;
+        print("Number " + toString(i) + " added. Sum: " + toString(sum));
+        i = i + 1;
+    }
+    
+    let average = sum / count;
+    print("Average: " + toString(sum) + " / " + toString(count) + " = " + toString(average));
+    return average;
+}
+
+function main() {
+    print("Welcome to Accumulation Loop Examples!");
+    print("These examples show how to use loops to build up values over time.\n");
+    
+    calculateSum();
+    calculateProduct();
+    countCharacters();
+    calculateAverage();
+    
+    print("\n=== Key Learning Points ===");
+    print("1. Initialize your accumulator variable (sum, product, count)");
+    print("2. Update the accumulator inside the loop");
+    print("3. Update your counter variable to avoid infinite loops");
+    print("4. Use descriptive variable names for clarity");
+}
+
+main();

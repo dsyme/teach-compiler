@@ -1,0 +1,129 @@
+// Exercise 3: User Input and Validation
+// Practice using loops with user input to create interactive programs
+
+// TODO: Complete the functions below
+// Use while loops to handle user input and validation
+
+function numberGuesser() {
+    // TODO: Create a simple number guessing game
+    // The secret number is 42
+    // Keep asking the user to guess until they get it right
+    // Give hints: "Too high!" or "Too low!"
+    // Count the number of attempts
+    // Example interaction:
+    // "Guess the number (1-100): 50"
+    // "Too high! Try again."
+    // "Guess the number (1-100): 30"
+    // "Too low! Try again."
+    // "Guess the number (1-100): 42"
+    // "Correct! You got it in 3 attempts!"
+    
+    print("=== Number Guessing Game ===");
+    print("I'm thinking of a number between 1 and 100.");
+    
+    // Your code here
+    
+}
+
+function passwordValidator() {
+    // TODO: Create a password validation system
+    // The correct password is "teach2024"
+    // Allow maximum 3 attempts
+    // If they fail 3 times, deny access
+    // If they succeed, grant access
+    // Example interaction:
+    // "Enter password: wrongpass"
+    // "Incorrect. 2 attempts remaining."
+    // "Enter password: teach2024"
+    // "Access granted!"
+    
+    print("=== Password Validation ===");
+    print("You have 3 attempts to enter the correct password.");
+    
+    // Your code here
+    
+}
+
+function simpleMenu() {
+    // TODO: Create a simple menu system
+    // Options: 1 = Hello, 2 = Goodbye, 3 = About, 4 = Exit
+    // Keep showing the menu until user chooses 4 (Exit)
+    // Handle invalid choices gracefully
+    // Example interaction:
+    // "1. Say Hello"
+    // "2. Say Goodbye"  
+    // "3. About"
+    // "4. Exit"
+    // "Choose option: 1"
+    // "Hello there!"
+    // (menu shows again)
+    
+    print("=== Simple Menu System ===");
+    
+    // Your code here
+    
+}
+
+function collectNumbers() {
+    // TODO: Collect numbers from the user until they enter 0
+    // Calculate and display the sum and average
+    // Example interaction:
+    // "Enter numbers (0 to stop): 10"
+    // "Enter numbers (0 to stop): 20"
+    // "Enter numbers (0 to stop): 30"
+    // "Enter numbers (0 to stop): 0"
+    // "Sum: 60, Average: 20, Count: 3"
+    
+    print("=== Number Collection ===");
+    print("Enter numbers one by one. Enter 0 to stop and see results.");
+    
+    // Your code here
+    
+}
+
+function wordCounter() {
+    // TODO: Count words entered by the user
+    // Stop when they enter "done"
+    // Display the total word count and list all words
+    // Example interaction:
+    // "Enter word (or 'done'): hello"
+    // "Enter word (or 'done'): world"
+    // "Enter word (or 'done'): done"
+    // "Total words: 2"
+    // "Words entered: hello, world"
+    
+    print("=== Word Counter ===");
+    print("Enter words one by one. Type 'done' when finished.");
+    
+    // Your code here
+    
+}
+
+function main() {
+    print("Exercise 3: User Input and Validation");
+    print("Create interactive programs using while loops with user input.\n");
+    
+    numberGuesser();
+    print("");
+    
+    passwordValidator();
+    print("");
+    
+    simpleMenu();
+    print("");
+    
+    collectNumbers();
+    print("");
+    
+    wordCounter();
+    
+    print("\n=== Instructions ===");
+    print("1. Use while loops to handle user input");
+    print("2. Validate user input and handle errors");
+    print("3. Provide clear prompts and feedback");
+    print("4. Use appropriate exit conditions");
+    print("5. Test your programs with different inputs");
+    print("6. Remember to update loop variables to avoid infinite loops");
+}
+
+main();

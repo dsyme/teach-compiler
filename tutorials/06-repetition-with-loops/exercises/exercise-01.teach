@@ -1,0 +1,88 @@
+// Exercise 1: Basic Loop Practice
+// Practice writing simple while loops with different counting patterns
+
+// TODO: Complete the functions below
+// Follow the instructions in the comments
+
+function countToTen() {
+    // TODO: Write a while loop that prints numbers 1 to 10
+    // Each number should be on its own line
+    // Example output:
+    // 1
+    // 2
+    // 3
+    // ... and so on up to 10
+    
+    print("=== Counting to 10 ===");
+    // Your code here
+    
+}
+
+function countdownFromFive() {
+    // TODO: Write a while loop that counts down from 5 to 1
+    // Print each number on its own line
+    // Example output:
+    // 5
+    // 4
+    // 3
+    // 2
+    // 1
+    
+    print("=== Countdown from 5 ===");
+    // Your code here
+    
+}
+
+function printEvens() {
+    // TODO: Write a while loop that prints even numbers from 2 to 20
+    // Use a counter that increments by 2 each time
+    // Example output:
+    // 2
+    // 4
+    // 6
+    // ... and so on up to 20
+    
+    print("=== Even Numbers 2 to 20 ===");
+    // Your code here
+    
+}
+
+function repeatMessage() {
+    // TODO: Write a while loop that prints "Hello, World!" exactly 5 times
+    // Each message should be on its own line
+    // Example output:
+    // Hello, World!
+    // Hello, World!
+    // Hello, World!
+    // Hello, World!
+    // Hello, World!
+    
+    print("=== Repeating Message ===");
+    // Your code here
+    
+}
+
+function main() {
+    print("Exercise 1: Basic Loop Practice");
+    print("Complete the functions to make the loops work correctly.\n");
+    
+    countToTen();
+    print("");
+    
+    countdownFromFive();
+    print("");
+    
+    printEvens();
+    print("");
+    
+    repeatMessage();
+    
+    print("\n=== Instructions ===");
+    print("1. Fill in the TODO sections with while loop code");
+    print("2. Make sure to initialize your counter variables");
+    print("3. Include the correct condition in your while statement");
+    print("4. Don't forget to update your counter in the loop!");
+    print("5. Test your solution to make sure it works correctly");
+}
+
+main();

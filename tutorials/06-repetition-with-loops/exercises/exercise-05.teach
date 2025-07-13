@@ -1,0 +1,126 @@
+// Exercise 5: Real-World Applications
+// Practice using loops in practical, real-world scenarios
+
+// TODO: Complete the functions below
+// These represent real applications you might encounter
+
+function bankingSystem() {
+    // TODO: Create a simple banking system
+    // Allow user to:
+    // 1. Check balance
+    // 2. Make deposit
+    // 3. Make withdrawal
+    // 4. Exit
+    // Keep track of balance and transaction history
+    // Use a while loop for the main menu
+    // Start with balance of $1000
+    
+    print("=== Simple Banking System ===");
+    print("Starting balance: $1000");
+    
+    // Your code here
+    
+}
+
+function quizSystem() {
+    // TODO: Create a quiz system with 3 questions
+    // Questions and answers:
+    // Q1: "What is 2 + 2?" Answer: 4
+    // Q2: "What is the capital of France?" Answer: "Paris"
+    // Q3: "What is 10 * 5?" Answer: 50
+    // Keep track of correct answers and show final score
+    // Use a while loop to go through questions
+    
+    print("=== Quiz System ===");
+    print("Answer the following questions:");
+    
+    // Your code here
+    
+}
+
+function inventoryManager() {
+    // TODO: Create an inventory management system
+    // Allow user to:
+    // 1. Add item
+    // 2. Remove item
+    // 3. View inventory
+    // 4. Calculate total value
+    // 5. Exit
+    // Keep track of items and their quantities
+    // Use a while loop for the main menu
+    
+    print("=== Inventory Manager ===");
+    print("Manage your inventory items");
+    
+    // Your code here
+    
+}
+
+function weatherDataProcessor() {
+    // TODO: Process weather data for a week
+    // Ask user to enter temperature for each day of the week
+    // Calculate and display:
+    // - Average temperature
+    // - Highest temperature
+    // - Lowest temperature
+    // - Number of hot days (>80°F)
+    // - Number of cold days (<50°F)
+    // Use a while loop to collect data
+    
+    print("=== Weather Data Processor ===");
+    print("Enter temperature data for 7 days");
+    
+    // Your code here
+    
+}
+
+function expenseTracker() {
+    // TODO: Create an expense tracking system
+    // Allow user to enter expenses until they type "done"
+    // For each expense, ask for:
+    // - Description
+    // - Amount
+    // - Category (food, transport, entertainment, other)
+    // Calculate and display:
+    // - Total expenses
+    // - Average expense
+    // - Highest expense
+    // - Expenses by category
+    // Use a while loop to collect expenses
+    
+    print("=== Expense Tracker ===");
+    print("Enter your expenses. Type 'done' when finished.");
+    
+    // Your code here
+    
+}
+
+function main() {
+    print("Exercise 5: Real-World Applications");
+    print("Apply loops to solve practical programming problems.\n");
+    
+    bankingSystem();
+    print("");
+    
+    quizSystem();
+    print("");
+    
+    inventoryManager();
+    print("");
+    
+    weatherDataProcessor();
+    print("");
+    
+    expenseTracker();
+    
+    print("\n=== Instructions ===");
+    print("1. These exercises simulate real applications");
+    print("2. Use while loops for menu systems and data collection");
+    print("3. Validate user input and handle errors gracefully");
+    print("4. Keep track of multiple pieces of data");
+    print("5. Provide clear feedback and summaries");
+    print("6. Think about user experience and interface design");
+    print("7. These are more complex - break them down into smaller parts");
+}
+
+main();
