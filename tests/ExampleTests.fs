@@ -267,10 +267,12 @@ let ``examples follow learning progression`` () =
 
     // Advanced examples can be longer and more complex
     for advancedFile in advancedExamples do
-        let advancedContent = File.ReadAllText(advancedFile)
+        let repoRoot = findRepoRoot()
+        let fullPath = Path.Combine(repoRoot, advancedFile)
+        let advancedContent = File.ReadAllText(fullPath)
 
         // Advanced examples should use more sophisticated features
-        advancedContent |> should contain "if"
+        advancedContent.Contains("if") |> should be True
 
 // Test that examples are syntactically correct and educational
 [<Fact>]
@@ -288,12 +290,12 @@ let ``examples are well-commented and educational`` () =
         let content = File.ReadAllText(fullPath)
 
         // Check that examples have comments
-        content |> should contain "//"
+        content.Contains("//") |> should be True
 
         // Check that examples have proper structure
-        content |> should contain "function"
-        content |> should contain "{"
-        content |> should contain "}"
+        content.Contains("function") |> should be True
+        content.Contains("{") |> should be True
+        content.Contains("}") |> should be True
 
 // Comprehensive test that validates all examples against expected outputs
 [<Fact>]
