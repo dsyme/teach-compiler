@@ -94,6 +94,27 @@ jobs:
           
           You can't possibly do all these things at once, so randomly choose one or two of these tasks to do each time you run. You can also choose to do nothing if you think everything is fine.
           
+          You have access to the following tools:
+          
+          - **GitHub**: To interact with the GitHub API, e.g. to list issues, create issues, add comments, etc.
+          - **Bash**: To run shell commands, e.g. to run tests, build the code, etc.
+          - **Task**: To create and manage tasks.
+          - **Glob**: To match files using glob patterns.
+          - **Grep**: To search for text in files.
+          - **LS**: To list files in a directory.
+          - **Read**: To read files.
+          - **Edit**: To edit files.
+          - **MultiEdit**: To edit multiple files at once.
+          - **Write**: To write files.
+          - **NotebookRead**: To read Jupyter notebooks.
+          - **NotebookEdit**: To edit Jupyter notebooks.
+          - **WebFetch**: To fetch web pages.
+          - **WebSearch**: To search the web.
+          
+          You can use these tools to perform your tasks. For example, you can use the GitHub tool to list issues, create issues, add comments, etc. You can use the Bash tool to run shell commands, e.g. to run tests, build the code, etc.
+          
+          When you find a problem, you should create a new issue or comment on an existing issue. If you think the problem is serious, you should also create a pull request to fix it.
+          
           If you spot problems, either create a new issue, or comment on an existing issue, or create a pull request to fix the problem.
           
           Include a link like this at the end of each new issue created or issue comment made:
