@@ -8,6 +8,10 @@ description: "Learn how to install and start using the Teach programming languag
 
 Welcome to your programming journey! This guide will help you install Teach and write your first program.
 
+<div class="callout info">
+<strong>🚀 Quick Start:</strong> Want to jump right in? Follow the installation steps below, then run your first program in less than 5 minutes!
+</div>
+
 ## Installation
 
 ### Quick Install (Recommended)
@@ -50,6 +54,9 @@ You should see output showing the available commands and options.
 
 Let's write your first Teach program! Create a file called `hello.teach`:
 
+<div class="interactive-example">
+<h4>🎯 Try This Example</h4>
+
 ```teach
 // This is a simple program that prints "Hello, World!" to the console
 function main() {
@@ -58,16 +65,15 @@ function main() {
 main(); // Call the main function to execute the program
 ```
 
-Run your program:
+<div class="callout success">
+<strong>✅ Expected Output:</strong>
+<pre>Hello, World!</pre>
+</div>
 
-```bash
-teach hello.teach
-```
-
-You should see:
-```
-Hello, World!
-```
+<button class="try-it-button" onclick="alert('💡 To run this code: 1) Save it as hello.teach 2) Run: teach hello.teach')">
+    🚀 How to Run This Code
+</button>
+</div>
 
 Congratulations! You've just written and run your first Teach program.
 
@@ -131,9 +137,15 @@ main(); // Start the program
 
 Now that you have Teach installed and running, you're ready to start learning! Here are some suggested next steps:
 
-1. **[Complete Tutorial 1](tutorials/getting-started/)** - Learn the basics of programming
-2. **[Explore Examples](examples/)** - See what you can build with Teach
-3. **[Language Reference](reference/)** - Understand all language features
+<div class="next-steps">
+  <a href="tutorials/getting-started/" class="btn btn-primary">📚 Start Tutorial 1</a>
+  <a href="examples/" class="btn btn-secondary">🎯 Explore Examples</a>
+  <a href="reference/" class="btn btn-tertiary">📖 Language Reference</a>
+</div>
+
+<div class="callout warning">
+<strong>⚡ Learning Tip:</strong> The best way to learn programming is by doing! Start with Tutorial 1 and work through the exercises. Don't worry about making mistakes - that's how we learn!
+</div>
 
 ## Getting Help
 
