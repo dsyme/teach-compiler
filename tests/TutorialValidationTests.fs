@@ -21,10 +21,25 @@ let captureConsoleOutput (action: unit -> unit) : string =
     finally
         System.Console.SetOut(originalOut)
 
+// Helper function to find the repository root
+let findRepoRoot () : string =
+    let rec findUp (dir: string) =
+        if File.Exists(Path.Combine(dir, "Teach.sln")) then
+            dir
+        else
+            let parent = Directory.GetParent(dir)
+            if parent = null then
+                failwith "Could not find repository root"
+            else
+                findUp parent.FullName
+    findUp (Directory.GetCurrentDirectory())
+
 // Helper function to run a Teach program file and capture output
 let runTeachProgram (filename: string) : Result<string, string> =
     try
-        let content = File.ReadAllText(filename)
+        let repoRoot = findRepoRoot()
+        let fullPath = Path.Combine(repoRoot, filename)
+        let content = File.ReadAllText(fullPath)
 
         match tokenize content with
         | Ok tokens ->
@@ -45,14 +60,21 @@ let runTeachProgram (filename: string) : Result<string, string> =
 
 // Helper function to get all tutorial files
 let getAllTutorialFiles (pattern: string) : string[] =
-    Directory.GetFiles("tutorials", pattern, SearchOption.AllDirectories)
-    |> Array.filter (fun f -> f.EndsWith(".teach"))
-    |> Array.sort
+    let repoRoot = findRepoRoot()
+    let tutorialsPath = Path.Combine(repoRoot, "tutorials")
+    if Directory.Exists(tutorialsPath) then
+        Directory.GetFiles(tutorialsPath, pattern, SearchOption.AllDirectories)
+        |> Array.filter (fun f -> f.EndsWith(".teach"))
+        |> Array.sort
+    else
+        [||]
 
 // Helper function to validate syntax
 let validateSyntax (filename: string) : Result<unit, string> =
     try
-        let content = File.ReadAllText(filename)
+        let repoRoot = findRepoRoot()
+        let fullPath = Path.Combine(repoRoot, filename)
+        let content = File.ReadAllText(fullPath)
         
         match tokenize content with
         | Ok tokens ->
@@ -108,7 +130,8 @@ let validateProgressionDifficulty (files: string[]) : Result<unit, string> =
     let mutable result = Ok()
     
     for file in files do
-        let content = File.ReadAllText(file)
+        let absoluteFile = if Path.IsPathRooted(file) then file else Path.Combine(findRepoRoot(), file)
+        let content = File.ReadAllText(absoluteFile)
         
         // Simple complexity metrics
         let lineCount = content.Split('\n').Length
@@ -177,7 +200,9 @@ let ``tutorial files follow naming conventions`` () =
 // Test: Tutorial directory structure is consistent
 [<Fact>]
 let ``tutorial directories have consistent structure`` () =
-    let tutorialDirs = Directory.GetDirectories("tutorials")
+    let repoRoot = findRepoRoot()
+    let tutorialsPath = Path.Combine(repoRoot, "tutorials")
+    let tutorialDirs = if Directory.Exists(tutorialsPath) then Directory.GetDirectories(tutorialsPath) else [||]
     
     for dir in tutorialDirs do
         match validateTutorialStructure dir with
@@ -224,7 +249,9 @@ let ``exercise solutions correspond to exercises`` () =
 // Test: Tutorial progression follows logical difficulty curve
 [<Fact>]
 let ``tutorial progression follows logical difficulty`` () =
-    let tutorialDirs = Directory.GetDirectories("tutorials") |> Array.sort
+    let repoRoot = findRepoRoot()
+    let tutorialsPath = Path.Combine(repoRoot, "tutorials")
+    let tutorialDirs = if Directory.Exists(tutorialsPath) then Directory.GetDirectories(tutorialsPath) |> Array.sort else [||]
     
     for dir in tutorialDirs do
         let exampleFiles = 
@@ -307,7 +334,9 @@ let ``tutorial examples execute within acceptable time limits`` () =
 // Test: Tutorial README files contain required sections
 [<Fact>]
 let ``tutorial README files contain required educational sections`` () =
-    let tutorialDirs = Directory.GetDirectories("tutorials")
+    let repoRoot = findRepoRoot()
+    let tutorialsPath = Path.Combine(repoRoot, "tutorials")
+    let tutorialDirs = if Directory.Exists(tutorialsPath) then Directory.GetDirectories(tutorialsPath) else [||]
     
     for dir in tutorialDirs do
         let readmePath = Path.Combine(dir, "README.md")
