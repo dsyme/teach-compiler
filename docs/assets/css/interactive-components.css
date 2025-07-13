@@ -663,3 +663,294 @@
         animation: none;
     }
 }
+
+/* ==========================================================================
+   Enhanced Navigation Styles
+   ========================================================================== */
+
+/* Search container in navigation */
+.search-container-nav {
+    position: relative;
+    width: 300px;
+}
+
+.search-input-nav {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    border-radius: 6px;
+    padding: 8px 12px;
+    width: 100%;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.search-input-nav:focus {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
+}
+
+.search-input-nav::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.search-results-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    max-height: 300px;
+    overflow-y: auto;
+    display: none;
+    margin-top: 4px;
+}
+
+.search-result-item {
+    padding: 10px 15px;
+    cursor: pointer;
+    border-bottom: 1px solid #f8f9fa;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.search-result-item:hover {
+    background: #f8f9fa;
+}
+
+.search-result-item:last-child {
+    border-bottom: none;
+}
+
+.search-result-item i {
+    color: #6c757d;
+    width: 16px;
+    text-align: center;
+}
+
+.search-result-item mark {
+    background: #fff3cd;
+    padding: 1px 2px;
+    border-radius: 2px;
+}
+
+/* Mobile search styles */
+.search-container-mobile {
+    position: relative;
+}
+
+.search-input-mobile {
+    border-radius: 6px;
+    padding: 10px 15px;
+    font-size: 16px;
+    width: 100%;
+}
+
+.search-results-mobile {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    max-height: 300px;
+    overflow-y: auto;
+    display: none;
+    margin-top: 4px;
+}
+
+/* Table of Contents styles */
+#tableOfContents {
+    background: #f8f9fa;
+    border-left: 4px solid #007bff;
+}
+
+#tableOfContents .card-header {
+    background: #e9ecef;
+    border-bottom: 1px solid #dee2e6;
+}
+
+#tocList a {
+    color: #495057;
+    padding: 2px 0;
+    display: block;
+    transition: color 0.2s ease;
+}
+
+#tocList a:hover {
+    color: #007bff;
+}
+
+/* Tutorial progress bar */
+#tutorialProgress .progress {
+    height: 8px;
+    background: rgba(0, 123, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+#tutorialProgress .progress-bar {
+    background: linear-gradient(90deg, #007bff, #28a745);
+    transition: width 0.3s ease;
+}
+
+/* Breadcrumb enhancements */
+.breadcrumb {
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    font-size: 14px;
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+    content: ">";
+    color: #6c757d;
+}
+
+.breadcrumb-item a {
+    color: #6c757d;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.breadcrumb-item a:hover {
+    color: #007bff;
+}
+
+.breadcrumb-item.active {
+    color: #495057;
+    font-weight: 500;
+}
+
+/* Page navigation styles */
+nav[aria-label="Page navigation"] {
+    border-top: 1px solid #dee2e6;
+    padding-top: 2rem;
+}
+
+nav[aria-label="Page navigation"] .btn {
+    min-width: 120px;
+    transition: all 0.2s ease;
+}
+
+nav[aria-label="Page navigation"] .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Skip link for accessibility */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 6px;
+    background: #000;
+    color: #fff;
+    padding: 8px 12px;
+    text-decoration: none;
+    z-index: 9999;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+    top: 6px;
+    color: #fff;
+}
+
+/* Dropdown menu enhancements */
+.dropdown-menu {
+    border: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-radius: 6px;
+    padding: 8px 0;
+}
+
+.dropdown-item {
+    padding: 8px 16px;
+    transition: background-color 0.2s ease;
+}
+
+.dropdown-item:hover {
+    background: #f8f9fa;
+}
+
+.dropdown-divider {
+    margin: 4px 0;
+}
+
+/* Responsive enhancements */
+@media (max-width: 768px) {
+    .search-container-nav {
+        width: 100%;
+        margin-top: 1rem;
+    }
+    
+    .navbar-nav {
+        text-align: center;
+    }
+    
+    .breadcrumb {
+        font-size: 12px;
+        flex-wrap: wrap;
+    }
+    
+    #tutorialProgress .progress {
+        width: 100%;
+        margin-top: 8px;
+    }
+    
+    nav[aria-label="Page navigation"] {
+        text-align: center;
+    }
+    
+    nav[aria-label="Page navigation"] .col-md-6 {
+        margin-bottom: 1rem;
+    }
+}
+
+/* High contrast mode support for navigation */
+@media (prefers-contrast: high) {
+    .search-input-nav {
+        background: #fff;
+        color: #000;
+        border-color: #000;
+    }
+    
+    .search-results-nav {
+        border-color: #000;
+    }
+    
+    .search-result-item {
+        border-bottom-color: #000;
+    }
+    
+    .breadcrumb-item a {
+        color: #000;
+    }
+}
+
+/* Enhanced reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .search-input-nav,
+    .search-result-item,
+    .breadcrumb-item a,
+    nav[aria-label="Page navigation"] .btn {
+        transition: none;
+    }
+    
+    .skip-link {
+        transition: none;
+    }
+}
