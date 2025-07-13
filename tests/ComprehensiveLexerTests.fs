@@ -42,7 +42,7 @@ let ``tokenize mixed number formats`` () =
 
 [<Fact>]
 let ``tokenize string with escape sequences`` () =
-    let input = "\"Hello\nWorld\t!\\\"quote\"\""
+    let input = "\"Hello\\nWorld\\t!\\\\\\\"quote\\\"\""
     let result = tokenize input
 
     match result with
