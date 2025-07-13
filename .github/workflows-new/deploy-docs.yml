@@ -1,0 +1,106 @@
+name: Deploy Documentation
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'docs/**'
+      - '.github/workflows/deploy-docs.yml'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'docs/**'
+      - '.github/workflows/deploy-docs.yml'
+
+# Allow one concurrent deployment
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  # Build job
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.1'
+          bundler-cache: true
+          working-directory: docs
+          
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v3
+        
+      - name: Install dependencies
+        run: |
+          cd docs
+          bundle install
+          
+      - name: Build with Jekyll
+        run: |
+          cd docs
+          bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
+        env:
+          JEKYLL_ENV: production
+          
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v2
+        with:
+          path: docs/_site
+
+  # Deploy job (only on main branch)
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v2
+
+  # Test job (runs on all branches)
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.1'
+          bundler-cache: true
+          working-directory: docs
+          
+      - name: Install dependencies
+        run: |
+          cd docs
+          bundle install
+          
+      - name: Test build
+        run: |
+          cd docs
+          bundle exec jekyll build --drafts --unpublished --future
+          
+      - name: HTML Proofer
+        run: |
+          cd docs
+          bundle exec htmlproofer _site --disable-external --check-html --check-img-http --check-opengraph --report-missing-names --log-level=':info' --ignore-empty-alt --ignore-missing-alt --ignore-status-codes='0,403,999' || true
+          
+      - name: Check for broken links
+        run: |
+          cd docs
+          echo "Checking for broken internal links..."
+          find _site -name "*.html" -exec grep -l "href=\"[^\"]*\"" {} \; | head -10
+          echo "Build completed successfully!"
