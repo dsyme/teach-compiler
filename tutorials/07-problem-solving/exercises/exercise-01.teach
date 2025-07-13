@@ -1,0 +1,45 @@
+// Exercise 1: Personal Budget Tracker
+// Create a simple budget tracking system that helps users manage their finances
+
+// Your task:
+// 1. Create a program that tracks income and expenses
+// 2. Allow users to add income entries
+// 3. Allow users to add expense entries
+// 4. Calculate and display remaining budget
+// 5. Provide warnings when budget is low
+// 6. Use a menu system for user interaction
+
+// Features to implement:
+// - Starting budget input
+// - Add income function
+// - Add expense function
+// - View current budget function
+// - Budget status warnings (low budget alerts)
+// - Loop until user chooses to quit
+
+// Example interaction:
+// Starting budget: $1000
+// 1. Add income
+// 2. Add expense  
+// 3. View budget
+// 4. Quit
+// Choice: 1
+// Income amount: $500
+// New budget: $1500
+// 
+// 1. Add income
+// 2. Add expense
+// 3. View budget
+// 4. Quit
+// Choice: 2
+// Expense amount: $200
+// New budget: $1300
+
+// TODO: Write your solution here
+function main() {
+    // Your code goes here
+    // Remember to use functions to organize your code
+    // Think about: menu system, input validation, calculations
+}
+
+main();

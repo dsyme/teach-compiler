@@ -1,0 +1,189 @@
+// Inventory Management System - Business logic example
+// This demonstrates managing data and business rules
+
+function main() {
+    print("=== Inventory Management System ===");
+    print("Manage your store inventory");
+    print("");
+    
+    // Simple inventory simulation (in real app, this would be stored persistently)
+    let appleStock = 50;
+    let orangeStock = 30;
+    let bananaStock = 25;
+    
+    let choice = "";
+    
+    while (choice != "quit") {
+        displayMainMenu();
+        choice = input("Enter your choice: ");
+        
+        if (choice == "view") {
+            displayInventory(appleStock, orangeStock, bananaStock);
+        } else if (choice == "add") {
+            let result = addStock(appleStock, orangeStock, bananaStock);
+            appleStock = result;  // Simplified - in real app would handle multiple items
+        } else if (choice == "sell") {
+            let result = sellStock(appleStock, orangeStock, bananaStock);
+            appleStock = result;  // Simplified - in real app would handle multiple items
+        } else if (choice == "low") {
+            checkLowStock(appleStock, orangeStock, bananaStock);
+        } else if (choice == "quit") {
+            print("Thank you for using Inventory Management System!");
+        } else {
+            print("Invalid choice. Please try again.");
+        }
+        
+        print("");
+    }
+}
+
+function displayMainMenu() {
+    print("=== Main Menu ===");
+    print("1. view - View current inventory");
+    print("2. add - Add stock");
+    print("3. sell - Process sale");
+    print("4. low - Check low stock items");
+    print("5. quit - Exit system");
+}
+
+function displayInventory(apples, oranges, bananas) {
+    print("=== Current Inventory ===");
+    print("Apples: " + toString(apples) + " units");
+    print("Oranges: " + toString(oranges) + " units");
+    print("Bananas: " + toString(bananas) + " units");
+    print("");
+    
+    let totalItems = apples + oranges + bananas;
+    print("Total items in stock: " + toString(totalItems));
+    
+    if (totalItems > 80) {
+        print("📈 Inventory levels are high.");
+    } else if (totalItems > 40) {
+        print("📊 Inventory levels are normal.");
+    } else {
+        print("⚠️ Inventory levels are low - consider restocking!");
+    }
+}
+
+function addStock(apples, oranges, bananas) {
+    print("=== Add Stock ===");
+    print("Which item would you like to restock?");
+    print("1. Apples (current: " + toString(apples) + ")");
+    print("2. Oranges (current: " + toString(oranges) + ")");
+    print("3. Bananas (current: " + toString(bananas) + ")");
+    
+    let choice = input("Enter choice (1-3): ");
+    let quantity = toNumber(input("Enter quantity to add: "));
+    
+    if (quantity > 0) {
+        if (choice == "1") {
+            let newStock = apples + quantity;
+            print("Added " + toString(quantity) + " apples.");
+            print("New apple stock: " + toString(newStock));
+            return newStock;
+        } else if (choice == "2") {
+            print("Added " + toString(quantity) + " oranges.");
+            print("New orange stock: " + toString(oranges + quantity));
+            return apples; // Simplified - only tracking apples for demo
+        } else if (choice == "3") {
+            print("Added " + toString(quantity) + " bananas.");
+            print("New banana stock: " + toString(bananas + quantity));
+            return apples; // Simplified - only tracking apples for demo
+        } else {
+            print("Invalid choice.");
+            return apples;
+        }
+    } else {
+        print("Invalid quantity. Must be positive.");
+        return apples;
+    }
+}
+
+function sellStock(apples, oranges, bananas) {
+    print("=== Process Sale ===");
+    print("Which item is being sold?");
+    print("1. Apples (available: " + toString(apples) + ")");
+    print("2. Oranges (available: " + toString(oranges) + ")");
+    print("3. Bananas (available: " + toString(bananas) + ")");
+    
+    let choice = input("Enter choice (1-3): ");
+    let quantity = toNumber(input("Enter quantity to sell: "));
+    
+    if (quantity > 0) {
+        if (choice == "1") {
+            if (quantity <= apples) {
+                let newStock = apples - quantity;
+                let revenue = quantity * 0.75; // $0.75 per apple
+                print("Sold " + toString(quantity) + " apples.");
+                print("Revenue: $" + toString(revenue));
+                print("Remaining apple stock: " + toString(newStock));
+                
+                if (newStock < 10) {
+                    print("⚠️ Warning: Apple stock is running low!");
+                }
+                
+                return newStock;
+            } else {
+                print("❌ Not enough apples in stock!");
+                return apples;
+            }
+        } else if (choice == "2") {
+            if (quantity <= oranges) {
+                let revenue = quantity * 0.60; // $0.60 per orange
+                print("Sold " + toString(quantity) + " oranges.");
+                print("Revenue: $" + toString(revenue));
+                print("Remaining orange stock: " + toString(oranges - quantity));
+                return apples; // Simplified - only tracking apples for demo
+            } else {
+                print("❌ Not enough oranges in stock!");
+                return apples;
+            }
+        } else if (choice == "3") {
+            if (quantity <= bananas) {
+                let revenue = quantity * 0.50; // $0.50 per banana
+                print("Sold " + toString(quantity) + " bananas.");
+                print("Revenue: $" + toString(revenue));
+                print("Remaining banana stock: " + toString(bananas - quantity));
+                return apples; // Simplified - only tracking apples for demo
+            } else {
+                print("❌ Not enough bananas in stock!");
+                return apples;
+            }
+        } else {
+            print("Invalid choice.");
+            return apples;
+        }
+    } else {
+        print("Invalid quantity. Must be positive.");
+        return apples;
+    }
+}
+
+function checkLowStock(apples, oranges, bananas) {
+    print("=== Low Stock Report ===");
+    let lowStockFound = false;
+    
+    if (apples < 15) {
+        print("⚠️ ALERT: Apples are low (" + toString(apples) + " remaining)");
+        lowStockFound = true;
+    }
+    
+    if (oranges < 10) {
+        print("⚠️ ALERT: Oranges are low (" + toString(oranges) + " remaining)");
+        lowStockFound = true;
+    }
+    
+    if (bananas < 12) {
+        print("⚠️ ALERT: Bananas are low (" + toString(bananas) + " remaining)");
+        lowStockFound = true;
+    }
+    
+    if (!lowStockFound) {
+        print("✅ All items are well-stocked!");
+    } else {
+        print("");
+        print("Consider restocking low items soon.");
+    }
+}
+
+main();

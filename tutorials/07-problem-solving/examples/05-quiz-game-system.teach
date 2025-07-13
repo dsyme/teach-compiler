@@ -1,0 +1,191 @@
+// Quiz Game System - Interactive learning example
+// This demonstrates game mechanics, scoring, and user feedback
+
+function main() {
+    print("=== Ultimate Quiz Game ===");
+    print("Test your knowledge with this interactive quiz!");
+    print("");
+    
+    let playerName = input("Enter your name: ");
+    print("Welcome, " + playerName + "!");
+    print("");
+    
+    let score = 0;
+    let totalQuestions = 5;
+    let currentQuestion = 1;
+    
+    // Question 1
+    print("Question " + toString(currentQuestion) + " of " + toString(totalQuestions));
+    print("What is the capital of France?");
+    print("A) London");
+    print("B) Berlin");
+    print("C) Paris");
+    print("D) Madrid");
+    
+    let answer1 = input("Your answer (A, B, C, or D): ");
+    if (answer1 == "C" || answer1 == "c") {
+        print("✅ Correct!");
+        score = score + 1;
+    } else {
+        print("❌ Wrong! The correct answer is C) Paris");
+    }
+    print("");
+    currentQuestion = currentQuestion + 1;
+    
+    // Question 2
+    print("Question " + toString(currentQuestion) + " of " + toString(totalQuestions));
+    print("What is 15 + 27?");
+    print("A) 42");
+    print("B) 41");
+    print("C) 43");
+    print("D) 40");
+    
+    let answer2 = input("Your answer (A, B, C, or D): ");
+    if (answer2 == "A" || answer2 == "a") {
+        print("✅ Correct!");
+        score = score + 1;
+    } else {
+        print("❌ Wrong! The correct answer is A) 42");
+    }
+    print("");
+    currentQuestion = currentQuestion + 1;
+    
+    // Question 3
+    print("Question " + toString(currentQuestion) + " of " + toString(totalQuestions));
+    print("Which programming concept allows you to repeat code?");
+    print("A) Variables");
+    print("B) Functions");
+    print("C) Loops");
+    print("D) Conditionals");
+    
+    let answer3 = input("Your answer (A, B, C, or D): ");
+    if (answer3 == "C" || answer3 == "c") {
+        print("✅ Correct!");
+        score = score + 1;
+    } else {
+        print("❌ Wrong! The correct answer is C) Loops");
+    }
+    print("");
+    currentQuestion = currentQuestion + 1;
+    
+    // Question 4
+    print("Question " + toString(currentQuestion) + " of " + toString(totalQuestions));
+    print("What does 'debugging' mean in programming?");
+    print("A) Writing new code");
+    print("B) Finding and fixing errors");
+    print("C) Adding comments");
+    print("D) Testing programs");
+    
+    let answer4 = input("Your answer (A, B, C, or D): ");
+    if (answer4 == "B" || answer4 == "b") {
+        print("✅ Correct!");
+        score = score + 1;
+    } else {
+        print("❌ Wrong! The correct answer is B) Finding and fixing errors");
+    }
+    print("");
+    currentQuestion = currentQuestion + 1;
+    
+    // Question 5
+    print("Question " + toString(currentQuestion) + " of " + toString(totalQuestions));
+    print("Which planet is known as the 'Red Planet'?");
+    print("A) Venus");
+    print("B) Jupiter");
+    print("C) Mars");
+    print("D) Saturn");
+    
+    let answer5 = input("Your answer (A, B, C, or D): ");
+    if (answer5 == "C" || answer5 == "c") {
+        print("✅ Correct!");
+        score = score + 1;
+    } else {
+        print("❌ Wrong! The correct answer is C) Mars");
+    }
+    print("");
+    
+    // Final Results
+    displayFinalResults(playerName, score, totalQuestions);
+}
+
+function displayFinalResults(name, score, total) {
+    print("=== Quiz Complete! ===");
+    print("Great job, " + name + "!");
+    print("");
+    print("Final Score: " + toString(score) + " out of " + toString(total));
+    
+    let percentage = (score * 100) / total;
+    print("Percentage: " + toString(percentage) + "%");
+    print("");
+    
+    if (score == total) {
+        print("🏆 PERFECT SCORE! You're a quiz master!");
+        print("🌟 Outstanding performance!");
+    } else if (score >= 4) {
+        print("🎉 Excellent work!");
+        print("👏 You know your stuff!");
+    } else if (score >= 3) {
+        print("👍 Good job!");
+        print("📚 Keep studying and you'll improve!");
+    } else if (score >= 2) {
+        print("📖 Not bad!");
+        print("💪 With more practice, you'll do better!");
+    } else if (score >= 1) {
+        print("🤔 You got some right!");
+        print("📝 Review the material and try again!");
+    } else {
+        print("😅 Better luck next time!");
+        print("📚 Study up and give it another shot!");
+    }
+    
+    print("");
+    print("Thanks for playing the Ultimate Quiz Game!");
+    
+    // Offer to play again
+    let playAgain = input("Would you like to see your grade breakdown? (yes/no): ");
+    if (playAgain == "yes" || playAgain == "y") {
+        showGradeBreakdown(score, total);
+    }
+}
+
+function showGradeBreakdown(score, total) {
+    print("");
+    print("=== Grade Breakdown ===");
+    
+    let percentage = (score * 100) / total;
+    let letterGrade = "";
+    
+    if (percentage >= 90) {
+        letterGrade = "A";
+    } else if (percentage >= 80) {
+        letterGrade = "B";
+    } else if (percentage >= 70) {
+        letterGrade = "C";
+    } else if (percentage >= 60) {
+        letterGrade = "D";
+    } else {
+        letterGrade = "F";
+    }
+    
+    print("Numerical Grade: " + toString(percentage) + "%");
+    print("Letter Grade: " + letterGrade);
+    print("");
+    
+    print("Questions Correct: " + toString(score));
+    print("Questions Wrong: " + toString(total - score));
+    print("Total Questions: " + toString(total));
+    print("");
+    
+    if (letterGrade == "A") {
+        print("🎓 Excellent mastery of the material!");
+    } else if (letterGrade == "B") {
+        print("📚 Good understanding, minor gaps to fill!");
+    } else if (letterGrade == "C") {
+        print("📖 Adequate knowledge, room for improvement!");
+    } else if (letterGrade == "D") {
+        print("📝 Basic understanding, needs more study!");
+    } else {
+        print("🔄 Needs significant review and practice!");
+    }
+}
+
+main();

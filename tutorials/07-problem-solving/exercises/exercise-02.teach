@@ -1,0 +1,54 @@
+// Exercise 2: Simple To-Do List Manager
+// Create a to-do list application that helps users manage tasks
+
+// Your task:
+// 1. Create a system to manage a list of tasks
+// 2. Allow users to add new tasks
+// 3. Allow users to mark tasks as complete
+// 4. Show all tasks with their status
+// 5. Count completed vs incomplete tasks
+// 6. Use a menu-driven interface
+
+// Features to implement:
+// - Add task function
+// - Mark task complete function (by task number)
+// - Display all tasks function
+// - Show task summary (total, completed, remaining)
+// - Input validation for task numbers
+// - Loop until user chooses to quit
+
+// Example interaction:
+// === To-Do List Manager ===
+// 1. Add task
+// 2. Mark task complete
+// 3. View all tasks
+// 4. Show summary
+// 5. Quit
+// Choice: 1
+// Enter task: Buy groceries
+// Task added!
+//
+// Choice: 3
+// === All Tasks ===
+// 1. [ ] Buy groceries
+// 2. [X] Complete homework
+// 
+// Choice: 4
+// === Summary ===
+// Total tasks: 2
+// Completed: 1
+// Remaining: 1
+
+// Hints:
+// - You'll need to simulate a list using multiple variables
+// - Use boolean variables to track completion status
+// - Keep track of how many tasks you have
+
+// TODO: Write your solution here
+function main() {
+    // Your code goes here
+    // Consider: How will you store multiple tasks?
+    // Think about: task storage, completion tracking, menu system
+}
+
+main();

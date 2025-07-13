@@ -1,0 +1,117 @@
+// Student Grade Calculator - Data processing example
+// This demonstrates working with multiple data points and calculations
+
+function main() {
+    print("=== Student Grade Calculator ===");
+    print("Enter grades for multiple students.");
+    print("Type 'done' when finished.");
+    print("");
+    
+    let totalStudents = 0;
+    let allGradesSum = 0;
+    let studentsProcessed = 0;
+    
+    while (true) {
+        let studentName = input("Enter student name (or 'done' to finish): ");
+        
+        if (studentName == "done") {
+            break;
+        }
+        
+        let gradeCount = getStudentGrades(studentName);
+        if (gradeCount > 0) {
+            totalStudents = totalStudents + 1;
+            studentsProcessed = studentsProcessed + 1;
+        }
+        
+        print("");
+    }
+    
+    if (totalStudents > 0) {
+        displayClassSummary(totalStudents);
+    } else {
+        print("No students were processed.");
+    }
+}
+
+function getStudentGrades(studentName) {
+    print("Enter grades for " + studentName + " (enter -1 to finish):");
+    
+    let gradeCount = 0;
+    let gradeSum = 0;
+    let grades = "";
+    
+    while (true) {
+        let grade = toNumber(input("Grade " + toString(gradeCount + 1) + ": "));
+        
+        if (grade == -1) {
+            break;
+        }
+        
+        if (grade >= 0 && grade <= 100) {
+            gradeSum = gradeSum + grade;
+            gradeCount = gradeCount + 1;
+            
+            if (grades == "") {
+                grades = toString(grade);
+            } else {
+                grades = grades + ", " + toString(grade);
+            }
+            
+            print("Added grade: " + toString(grade));
+        } else {
+            print("Invalid grade. Please enter a number between 0 and 100.");
+        }
+    }
+    
+    if (gradeCount > 0) {
+        let average = gradeSum / gradeCount;
+        let letterGrade = getLetterGrade(average);
+        displayStudentReport(studentName, grades, average, letterGrade);
+    } else {
+        print("No valid grades entered for " + studentName);
+    }
+    
+    return gradeCount;
+}
+
+function getLetterGrade(average) {
+    if (average >= 90) {
+        return "A";
+    } else if (average >= 80) {
+        return "B";
+    } else if (average >= 70) {
+        return "C";
+    } else if (average >= 60) {
+        return "D";
+    } else {
+        return "F";
+    }
+}
+
+function displayStudentReport(name, grades, average, letterGrade) {
+    print("=== Report for " + name + " ===");
+    print("Grades: " + grades);
+    print("Average: " + toString(average));
+    print("Letter Grade: " + letterGrade);
+    
+    if (letterGrade == "A") {
+        print("🌟 Excellent work!");
+    } else if (letterGrade == "B") {
+        print("👍 Good job!");
+    } else if (letterGrade == "C") {
+        print("✓ Satisfactory.");
+    } else if (letterGrade == "D") {
+        print("⚠️ Needs improvement.");
+    } else {
+        print("❌ Please see the instructor.");
+    }
+}
+
+function displayClassSummary(totalStudents) {
+    print("=== Class Summary ===");
+    print("Total students processed: " + toString(totalStudents));
+    print("Grade calculation completed successfully!");
+}
+
+main();
