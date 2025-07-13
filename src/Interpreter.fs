@@ -198,12 +198,6 @@ let rec executeStatement (env: Environment) (stmt: Statement) : Result<Value opt
         match evaluateExpression env expr with
         | Ok value -> Ok None
         | Error err -> Error err
-    | Assignment (name, expr) ->
-        match evaluateExpression env expr with
-        | Ok value ->
-            env.[name] <- value
-            Ok None
-        | Error err -> Error err
     | LetDeclaration (name, expr) ->
         match evaluateExpression env expr with
         | Ok value ->
