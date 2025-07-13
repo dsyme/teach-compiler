@@ -1,0 +1,18 @@
+// Exercise 3: Create Your Own Function
+// Instructions: Write a function called `aboutMe` that prints at least 4 lines of information about yourself:
+// - Your name
+// - Your age or grade
+// - Your favorite subject or hobby
+// - Something you want to learn
+
+function aboutMe() {
+    // Add your print statements here
+    // Example:
+    // print("My name is [Your Name]");
+    // print("I am [Your Age] years old");
+    // print("My favorite subject is [Subject]");
+    // print("I want to learn [Something]");
+}
+
+// Don't forget to call your function!
+aboutMe();

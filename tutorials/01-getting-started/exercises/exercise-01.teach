@@ -1,0 +1,9 @@
+// Exercise 1: Modify the Greeting
+// Instructions: Change the "Hello, World!" program to print your own name instead of "World"
+// Save this as my-greeting.teach and run it
+
+function main() {
+    print("Hello, World!");
+}
+
+main();
