@@ -31,16 +31,16 @@ function main() {
             addStudySession();
         } else if (choice == "stats") {
             showStudyStatistics(mathTime, mathSessions, mathEffectiveness, 
-                                     scienceTime, scienceSessions, scienceEffectiveness,
-                                     historyTime, historySessions, historyEffectiveness);
+                                scienceTime, scienceSessions, scienceEffectiveness,
+                                historyTime, historySessions, historyEffectiveness);
         } else if (choice == "goal") {
             dailyGoal = setStudyGoal();
         } else if (choice == "progress") {
             checkGoalProgress(mathTime + scienceTime + historyTime, dailyGoal);
         } else if (choice == "recommendations") {
             generateRecommendations(mathTime, mathSessions, mathEffectiveness,
-                                     scienceTime, scienceSessions, scienceEffectiveness,
-                                     historyTime, historySessions, historyEffectiveness);
+                                    scienceTime, scienceSessions, scienceEffectiveness,
+                                    historyTime, historySessions, historyEffectiveness);
         } else if (choice == "quit") {
             print("Thank you for using Study Session Tracker!");
             print("Keep up the great work with your studies!");

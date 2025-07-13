@@ -68,10 +68,11 @@ function checkOutBook(book, user, currentDate) {
     // Some libraries prevent checkout if fines exceed a threshold
     let maxAllowedFines = 10.00;
     if (user.totalFines > maxAllowedFines) {
-        print("Error: User has outstanding fines of $" + toString(user.totalFines) + ". Please pay fines before borrowing.");
+        print("Error: User has outstanding fines of $" + toString(user.totalFines) + 
+                ". Please pay fines before borrowing.");
         return false;
     }
-    
+
     // Process the checkout
     book.isAvailable = false;
     book.dueDate = currentDate + maxLoanDuration;
