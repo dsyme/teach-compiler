@@ -1,0 +1,107 @@
+// Example 1: Simple Banking System
+// This example demonstrates how to combine all programming concepts
+// to create a complete banking system with deposits, withdrawals, and balance checking
+
+function displayMenu() {
+    print("=== Simple Banking System ===");
+    print("1. Deposit money");
+    print("2. Withdraw money");
+    print("3. Check balance");
+    print("4. Exit");
+    print("Enter your choice (1-4): ");
+}
+
+function getValidChoice() {
+    while (true) {
+        let input = readLine();
+        let choice = parseNumber(input);
+        
+        if (choice != null && choice >= 1 && choice <= 4) {
+            return choice;
+        }
+        
+        print("Invalid choice. Please enter a number between 1 and 4: ");
+    }
+}
+
+function getValidAmount() {
+    while (true) {
+        print("Enter amount: $");
+        let input = readLine();
+        let amount = parseNumber(input);
+        
+        if (amount != null && amount > 0) {
+            return amount;
+        }
+        
+        print("Invalid amount. Please enter a positive number: ");
+    }
+}
+
+function handleDeposit(balance) {
+    print("\n=== Deposit Money ===");
+    let amount = getValidAmount();
+    
+    balance = balance + amount;
+    print("Successfully deposited $" + toString(amount));
+    print("New balance: $" + toString(balance));
+    
+    return balance;
+}
+
+function handleWithdraw(balance) {
+    print("\n=== Withdraw Money ===");
+    
+    if (balance == 0) {
+        print("Cannot withdraw: Account balance is $0");
+        return balance;
+    }
+    
+    print("Current balance: $" + toString(balance));
+    let amount = getValidAmount();
+    
+    if (amount > balance) {
+        print("Insufficient funds! Cannot withdraw $" + toString(amount));
+        print("Maximum withdrawal: $" + toString(balance));
+    } else {
+        balance = balance - amount;
+        print("Successfully withdrew $" + toString(amount));
+        print("New balance: $" + toString(balance));
+    }
+    
+    return balance;
+}
+
+function checkBalance(balance) {
+    print("\n=== Account Balance ===");
+    print("Current balance: $" + toString(balance));
+}
+
+function main() {
+    let balance = 0;
+    let keepRunning = true;
+    
+    print("Welcome to Simple Banking System!");
+    print("Starting balance: $" + toString(balance));
+    
+    while (keepRunning) {
+        print("\n" + "=".repeat(30));
+        displayMenu();
+        let choice = getValidChoice();
+        
+        if (choice == 1) {
+            balance = handleDeposit(balance);
+        } else if (choice == 2) {
+            balance = handleWithdraw(balance);
+        } else if (choice == 3) {
+            checkBalance(balance);
+        } else if (choice == 4) {
+            keepRunning = false;
+        }
+    }
+    
+    print("\n=== Thank you for banking with us! ===");
+    print("Final balance: $" + toString(balance));
+}
+
+main();

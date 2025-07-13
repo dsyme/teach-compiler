@@ -1,0 +1,143 @@
+// Example 3: Number Guessing Game
+// This example demonstrates game logic, random numbers, and user interaction
+// The computer picks a random number and the user tries to guess it
+
+function generateRandomNumber(min, max) {
+    // Simple random number generator for educational purposes
+    // In a real implementation, you'd use a proper random function
+    let seed = 1234;  // Starting seed value
+    seed = (seed * 1103515245 + 12345) % 2147483647;
+    return min + (seed % (max - min + 1));
+}
+
+function getValidGuess(min, max) {
+    while (true) {
+        print("Enter your guess (" + toString(min) + "-" + toString(max) + "): ");
+        let input = readLine();
+        let guess = parseNumber(input);
+        
+        if (guess != null && guess >= min && guess <= max) {
+            return guess;
+        }
+        
+        print("Invalid guess. Please enter a number between " + toString(min) + " and " + toString(max));
+    }
+}
+
+function provideFeedback(guess, target, attempts) {
+    if (guess == target) {
+        print("🎉 Congratulations! You guessed it!");
+        print("The number was " + toString(target));
+        print("You got it in " + toString(attempts) + " attempts!");
+        return true;  // Game is won
+    } else if (guess < target) {
+        print("Too low! Try a higher number.");
+    } else {
+        print("Too high! Try a lower number.");
+    }
+    
+    return false;  // Game continues
+}
+
+function calculateScore(attempts, maxAttempts) {
+    // Calculate score based on how quickly the user guessed
+    if (attempts <= 3) {
+        return 100;  // Excellent
+    } else if (attempts <= 5) {
+        return 80;   // Good
+    } else if (attempts <= 7) {
+        return 60;   // Fair
+    } else if (attempts <= maxAttempts) {
+        return 40;   // Poor
+    } else {
+        return 0;    // Failed
+    }
+}
+
+function playGame() {
+    let min = 1;
+    let max = 100;
+    let maxAttempts = 10;
+    let target = generateRandomNumber(min, max);
+    let attempts = 0;
+    let hasWon = false;
+    
+    print("=== Number Guessing Game ===");
+    print("I'm thinking of a number between " + toString(min) + " and " + toString(max));
+    print("You have " + toString(maxAttempts) + " attempts to guess it!");
+    print("Good luck!");
+    
+    while (attempts < maxAttempts && !hasWon) {
+        attempts = attempts + 1;
+        print("\nAttempt " + toString(attempts) + " of " + toString(maxAttempts));
+        
+        let guess = getValidGuess(min, max);
+        hasWon = provideFeedback(guess, target, attempts);
+        
+        if (!hasWon) {
+            let remaining = maxAttempts - attempts;
+            if (remaining > 0) {
+                print("You have " + toString(remaining) + " attempts left.");
+            }
+        }
+    }
+    
+    if (!hasWon) {
+        print("\n💔 Sorry, you've run out of attempts!");
+        print("The number was " + toString(target));
+    }
+    
+    // Calculate and display score
+    let score = calculateScore(attempts, maxAttempts);
+    print("\n=== Game Summary ===");
+    print("Target number: " + toString(target));
+    print("Total attempts: " + toString(attempts));
+    print("Your score: " + toString(score) + "/100");
+    
+    if (score >= 80) {
+        print("Rating: Excellent! You're a great guesser!");
+    } else if (score >= 60) {
+        print("Rating: Good job! You got it reasonably quickly.");
+    } else if (score >= 40) {
+        print("Rating: Not bad, but you could do better.");
+    } else {
+        print("Rating: Keep practicing! You'll improve.");
+    }
+}
+
+function askPlayAgain() {
+    while (true) {
+        print("\nWould you like to play again? (y/n): ");
+        let input = readLine();
+        
+        if (input == "y" || input == "Y" || input == "yes" || input == "Yes") {
+            return true;
+        } else if (input == "n" || input == "N" || input == "no" || input == "No") {
+            return false;
+        }
+        
+        print("Please enter 'y' for yes or 'n' for no.");
+    }
+}
+
+function main() {
+    let gamesPlayed = 0;
+    let keepPlaying = true;
+    
+    print("Welcome to the Number Guessing Game!");
+    
+    while (keepPlaying) {
+        gamesPlayed = gamesPlayed + 1;
+        print("\n" + "=".repeat(40));
+        print("Game " + toString(gamesPlayed));
+        
+        playGame();
+        keepPlaying = askPlayAgain();
+    }
+    
+    print("\n=== Thanks for Playing! ===");
+    print("Games played: " + toString(gamesPlayed));
+    print("Hope you had fun!");
+}
+
+main();
