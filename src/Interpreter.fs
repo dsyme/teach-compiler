@@ -406,7 +406,11 @@ let rec evaluateExpression (env: Environment) (expr: Expression) : Result<Value,
                         | Error _ -> Number 0.0)
 
                 builtinFunctions.[name] values
-            | _ -> Error(InvalidOperation "Function call argument evaluation failed")
+            | argResults ->
+                // Find the first error and return it instead of generic message
+                match argResults |> List.tryFind (function | Error _ -> true | _ -> false) with
+                | Some (Error err) -> Error err
+                | _ -> Error(InvalidOperation "Function call argument evaluation failed")
         elif env.ContainsKey(name) then
             match env.[name] with
             | Function(ps, body, closureEnv) ->
@@ -446,7 +450,11 @@ let rec evaluateExpression (env: Environment) (expr: Expression) : Result<Value,
                                     (List.length values)
                             )
                         )
-                | _ -> Error(InvalidOperation "Function call argument evaluation failed")
+                | argResults ->
+                    // Find the first error and return it instead of generic message
+                    match argResults |> List.tryFind (function | Error _ -> true | _ -> false) with
+                    | Some (Error err) -> Error err
+                    | _ -> Error(InvalidOperation "Function call argument evaluation failed")
             | _ -> Error(TypeError(sprintf "%s is not a function" name))
         else
             Error(UndefinedFunction(name, None))
