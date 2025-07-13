@@ -7,6 +7,19 @@ open Teach.Lexer
 open Teach.Parser
 open Teach.Interpreter
 
+// Helper function to find the repository root
+let findRepoRoot () : string =
+    let rec findUp (dir: string) =
+        if File.Exists(Path.Combine(dir, "Teach.sln")) then
+            dir
+        else
+            let parent = Directory.GetParent(dir)
+            if parent = null then
+                failwith "Could not find repository root"
+            else
+                findUp parent.FullName
+    findUp (Directory.GetCurrentDirectory())
+
 [<Fact>]
 let ``integration test - hello world example`` () =
     let helloWorldProgram = """
@@ -312,8 +325,10 @@ main();
 [<Fact>]
 let ``integration test - file-based examples`` () =
     let testExampleFile (filePath: string) =
-        if File.Exists(filePath) then
-            let content = File.ReadAllText(filePath)
+        let repoRoot = findRepoRoot()
+        let fullPath = Path.Combine(repoRoot, filePath)
+        if File.Exists(fullPath) then
+            let content = File.ReadAllText(fullPath)
             match tokenize content with
             | Ok tokens ->
                 match parse tokens with
@@ -324,7 +339,7 @@ let ``integration test - file-based examples`` () =
                 | Error err -> failwithf "File %s failed with parse error: %A" filePath err
             | Error err -> failwithf "File %s failed with lexer error: %A" filePath err
         else
-            failwithf "Example file not found: %s" filePath
+            failwithf "Example file not found: %s (full path: %s)" filePath fullPath
     
     // Test all example files
     testExampleFile "examples/hello.teach"
