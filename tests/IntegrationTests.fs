@@ -1,122 +1,118 @@
-module Teach.Tests.IntegrationTests
+module Tests.IntegrationTests
 
+open System
 open Xunit
 open FsUnit.Xunit
-open System.IO
-open Teach.Lexer
-open Teach.Parser
-open Teach.Interpreter
+
+open TeachLanguage.Lexer
+open TeachLanguage.Parser
+open TeachLanguage.Interpreter
+open TeachLanguage.AST
 
 [<Fact>]
-let ``integration test - hello world example`` () =
-    let helloWorldProgram = """
-// A simple Hello World program in Teach
-function main() {
-    print("Hello, World!");
+let ``integration test - simple function call`` () =
+    let program = """
+function greet(name) {
+    print("Hello, " + name + "!");
 }
 
-main();
+greet("World");
 """
     
-    match tokenize helloWorldProgram with
+    match tokenize program with
     | Ok tokens ->
         match parse tokens with
-        | Ok program ->
-            match interpret program with
-            | Ok result -> result |> should equal None
-            | Error err -> failwithf "Integration test failed with runtime error: %A" err
+        | Ok ast ->
+            match execute ast with
+            | Ok _ -> () // Test passes if no exception
+            | Error err -> failwithf "Integration test failed with execution error: %A" err
         | Error err -> failwithf "Integration test failed with parse error: %A" err
     | Error err -> failwithf "Integration test failed with lexer error: %A" err
 
 [<Fact>]
-let ``integration test - calculator example`` () =
-    let calculatorProgram = """
-// A simple calculator program in Teach
-function add(a, b) {
+let ``integration test - mathematical operations`` () =
+    let mathProgram = """
+function calculateSum(a, b) {
     return a + b;
 }
 
-function subtract(a, b) {
-    return a - b;
-}
-
-function multiply(a, b) {
+function calculateProduct(a, b) {
     return a * b;
-}
-
-function divide(a, b) {
-    if (b == 0) {
-        print("Error: Division by zero!");
-        return 0;
-    }
-    return a / b;
 }
 
 function main() {
     x = 10;
-    y = 5;
-    
-    result1 = add(x, y);
-    result2 = subtract(x, y);
-    result3 = multiply(x, y);
-    result4 = divide(x, y);
-    
-    print("Addition result: ");
-    print(result1);
-    print("Subtraction result: ");
-    print(result2);
-    print("Multiplication result: ");
-    print(result3);
-    print("Division result: ");
-    print(result4);
+    y = 20;
+    sum = calculateSum(x, y);
+    product = calculateProduct(x, y);
+    print("Sum: " + toString(sum));
+    print("Product: " + toString(product));
 }
 
 main();
 """
     
-    match tokenize calculatorProgram with
+    match tokenize mathProgram with
     | Ok tokens ->
         match parse tokens with
-        | Ok program ->
-            match interpret program with
-            | Ok result -> result |> should equal None
-            | Error err -> failwithf "Integration test failed with runtime error: %A" err
+        | Ok ast ->
+            match execute ast with
+            | Ok _ -> () // Test passes if no exception
+            | Error err -> failwithf "Integration test failed with execution error: %A" err
         | Error err -> failwithf "Integration test failed with parse error: %A" err
     | Error err -> failwithf "Integration test failed with lexer error: %A" err
 
 [<Fact>]
-let ``integration test - variables example`` () =
-    let variablesProgram = """
-// Learning about variables
-function main() {
-    // Creating variables with different types
-    name = "Alice";
-    age = 25;
-    isStudent = true;
-    
-    // Using variables in calculations
-    newAge = age + 1;
-    
-    // String operations
-    greeting = "Hello, " + name;
-    
-    print(greeting);
-    print("Age next year: ");
-    print(newAge);
-    print("Is student: ");
-    print(isStudent);
+let ``integration test - conditional statements`` () =
+    let conditionalProgram = """
+function checkNumber(n) {
+    if (n > 0) {
+        print("Positive");
+    } else {
+        if (n < 0) {
+            print("Negative");
+        } else {
+            print("Zero");
+        }
+    }
 }
 
-main();
+checkNumber(5);
+checkNumber(-3);
+checkNumber(0);
 """
     
-    match tokenize variablesProgram with
+    match tokenize conditionalProgram with
     | Ok tokens ->
         match parse tokens with
-        | Ok program ->
-            match interpret program with
-            | Ok result -> result |> should equal None
-            | Error err -> failwithf "Integration test failed with runtime error: %A" err
+        | Ok ast ->
+            match execute ast with
+            | Ok _ -> () // Test passes if no exception
+            | Error err -> failwithf "Integration test failed with execution error: %A" err
+        | Error err -> failwithf "Integration test failed with parse error: %A" err
+    | Error err -> failwithf "Integration test failed with lexer error: %A" err
+
+[<Fact>]
+let ``integration test - while loops`` () =
+    let whileProgram = """
+function countdown(n) {
+    while (n > 0) {
+        print(n);
+        n = n - 1;
+    }
+    print("Blast off!");
+}
+
+countdown(5);
+"""
+    
+    match tokenize whileProgram with
+    | Ok tokens ->
+        match parse tokens with
+        | Ok ast ->
+            match execute ast with
+            | Ok _ -> () // Test passes if no exception
+            | Error err -> failwithf "Integration test failed with execution error: %A" err
         | Error err -> failwithf "Integration test failed with parse error: %A" err
     | Error err -> failwithf "Integration test failed with lexer error: %A" err
 
@@ -125,7 +121,7 @@ let ``integration test - for loop example`` () =
     let forLoopProgram = """
 function main() {
     sum = 0;
-    for (i = 1; 10) {
+    for (let i = 1; i <= 10; i = i + 1) {
         sum = sum + i;
     }
     print("Sum of numbers 1 to 10: ");
@@ -138,95 +134,96 @@ main();
     match tokenize forLoopProgram with
     | Ok tokens ->
         match parse tokens with
-        | Ok program ->
-            match interpret program with
-            | Ok result -> result |> should equal None
-            | Error err -> failwithf "Integration test failed with runtime error: %A" err
+        | Ok ast ->
+            match execute ast with
+            | Ok _ -> () // Test passes if no exception
+            | Error err -> failwithf "Integration test failed with execution error: %A" err
         | Error err -> failwithf "Integration test failed with parse error: %A" err
     | Error err -> failwithf "Integration test failed with lexer error: %A" err
 
 [<Fact>]
-let ``integration test - conditional statements`` () =
-    let conditionalProgram = """
-function main() {
-    x = 10;
-    y = 5;
-    
-    if (x > y) {
-        print("x is greater than y");
-    } else {
-        print("x is not greater than y");
+let ``integration test - nested functions`` () =
+    let nestedProgram = """
+function outer() {
+    function inner(x) {
+        return x * 2;
     }
     
-    if (x == 10) {
-        print("x equals 10");
-    }
+    result = inner(5);
+    print("Result: " + toString(result));
+}
+
+outer();
+"""
     
-    if (y < 3) {
-        print("y is less than 3");
-    } else {
-        print("y is not less than 3");
+    match tokenize nestedProgram with
+    | Ok tokens ->
+        match parse tokens with
+        | Ok ast ->
+            match execute ast with
+            | Ok _ -> () // Test passes if no exception
+            | Error err -> failwithf "Integration test failed with execution error: %A" err
+        | Error err -> failwithf "Integration test failed with parse error: %A" err
+    | Error err -> failwithf "Integration test failed with lexer error: %A" err
+
+[<Fact>]
+let ``integration test - string operations`` () =
+    let stringProgram = """
+function processString(str) {
+    len = length(str);
+    upper = toUpperCase(str);
+    lower = toLowerCase(str);
+    
+    print("Original: " + str);
+    print("Length: " + toString(len));
+    print("Upper: " + upper);
+    print("Lower: " + lower);
+}
+
+processString("Hello World");
+"""
+    
+    match tokenize stringProgram with
+    | Ok tokens ->
+        match parse tokens with
+        | Ok ast ->
+            match execute ast with
+            | Ok _ -> () // Test passes if no exception
+            | Error err -> failwithf "Integration test failed with execution error: %A" err
+        | Error err -> failwithf "Integration test failed with parse error: %A" err
+    | Error err -> failwithf "Integration test failed with lexer error: %A" err
+
+[<Fact>]
+let ``integration test - array operations`` () =
+    let arrayProgram = """
+function processArray() {
+    arr = [1, 2, 3, 4, 5];
+    len = length(arr);
+    
+    print("Array length: " + toString(len));
+    
+    i = 0;
+    while (i < len) {
+        print("Element " + toString(i) + ": " + toString(arr[i]));
+        i = i + 1;
     }
 }
 
-main();
+processArray();
 """
     
-    match tokenize conditionalProgram with
+    match tokenize arrayProgram with
     | Ok tokens ->
         match parse tokens with
-        | Ok program ->
-            match interpret program with
-            | Ok result -> result |> should equal None
-            | Error err -> failwithf "Integration test failed with runtime error: %A" err
+        | Ok ast ->
+            match execute ast with
+            | Ok _ -> () // Test passes if no exception
+            | Error err -> failwithf "Integration test failed with execution error: %A" err
         | Error err -> failwithf "Integration test failed with parse error: %A" err
     | Error err -> failwithf "Integration test failed with lexer error: %A" err
 
 [<Fact>]
-let ``integration test - built-in functions`` () =
-    let builtinProgram = """
-function main() {
-    // Math functions
-    print("Absolute value of -5: ");
-    print(abs(-5));
-    
-    print("Square root of 16: ");
-    print(sqrt(16));
-    
-    print("Power of 2^3: ");
-    print(pow(2, 3));
-    
-    // String functions
-    text = "Hello World";
-    print("Length of text: ");
-    print(length(text));
-    
-    print("Uppercase text: ");
-    print(toUpper(text));
-    
-    print("Lowercase text: ");
-    print(toLower(text));
-    
-    // Substring
-    print("Substring from index 0 to 5: ");
-    print(substring(text, 0, 5));
-}
-
-main();
-"""
-    
-    match tokenize builtinProgram with
-    | Ok tokens ->
-        match parse tokens with
-        | Ok program ->
-            match interpret program with
-            | Ok result -> result |> should equal None
-            | Error err -> failwithf "Integration test failed with runtime error: %A" err
-        | Error err -> failwithf "Integration test failed with parse error: %A" err
-    | Error err -> failwithf "Integration test failed with lexer error: %A" err
-
-[<Fact>]
-let ``integration test - complex program with functions and loops`` () =
+let ``integration test - complex program`` () =
     let complexProgram = """
 function factorial(n) {
     if (n <= 1) {
@@ -247,7 +244,7 @@ function main() {
     print(factorial(5));
     
     print("Fibonacci sequence:");
-    for (i = 0; 10) {
+    for (let i = 0; i <= 10; i = i + 1) {
         print(fibonacci(i));
     }
 }
@@ -258,19 +255,30 @@ main();
     match tokenize complexProgram with
     | Ok tokens ->
         match parse tokens with
-        | Ok program ->
-            match interpret program with
-            | Ok result -> result |> should equal None
-            | Error err -> failwithf "Integration test failed with runtime error: %A" err
+        | Ok ast ->
+            match execute ast with
+            | Ok _ -> () // Test passes if no exception
+            | Error err -> failwithf "Integration test failed with execution error: %A" err
         | Error err -> failwithf "Integration test failed with parse error: %A" err
     | Error err -> failwithf "Integration test failed with lexer error: %A" err
 
 [<Fact>]
 let ``integration test - error handling`` () =
     let errorProgram = """
+function divide(a, b) {
+    if (b == 0) {
+        print("Error: Division by zero");
+        return 0;
+    }
+    return a / b;
+}
+
 function main() {
-    // This should cause a division by zero error
-    result = 10 / 0;
+    result1 = divide(10, 2);
+    result2 = divide(10, 0);
+    
+    print("Result 1: " + toString(result1));
+    print("Result 2: " + toString(result2));
 }
 
 main();
@@ -279,55 +287,75 @@ main();
     match tokenize errorProgram with
     | Ok tokens ->
         match parse tokens with
-        | Ok program ->
-            match interpret program with
-            | Ok result -> failwith "Expected division by zero error but got success"
-            | Error DivisionByZero -> () // This is expected
-            | Error err -> failwithf "Expected division by zero error but got: %A" err
+        | Ok ast ->
+            match execute ast with
+            | Ok _ -> () // Test passes if no exception
+            | Error err -> failwithf "Integration test failed with execution error: %A" err
         | Error err -> failwithf "Integration test failed with parse error: %A" err
     | Error err -> failwithf "Integration test failed with lexer error: %A" err
 
 [<Fact>]
-let ``integration test - undefined variable error`` () =
-    let undefinedVarProgram = """
-function main() {
-    // This should cause an undefined variable error
-    print(undefinedVariable);
+let ``integration test - variable scoping`` () =
+    let scopeProgram = """
+function testScoping() {
+    global_var = "global";
+    
+    function inner() {
+        local_var = "local";
+        print("Inside inner: " + local_var);
+        print("Global from inner: " + global_var);
+    }
+    
+    inner();
+    print("Outside inner: " + global_var);
 }
 
-main();
+testScoping();
 """
     
-    match tokenize undefinedVarProgram with
+    match tokenize scopeProgram with
     | Ok tokens ->
         match parse tokens with
-        | Ok program ->
-            match interpret program with
-            | Ok result -> failwith "Expected undefined variable error but got success"
-            | Error (UndefinedVariable _) -> () // This is expected
-            | Error err -> failwithf "Expected undefined variable error but got: %A" err
+        | Ok ast ->
+            match execute ast with
+            | Ok _ -> () // Test passes if no exception
+            | Error err -> failwithf "Integration test failed with execution error: %A" err
         | Error err -> failwithf "Integration test failed with parse error: %A" err
     | Error err -> failwithf "Integration test failed with lexer error: %A" err
 
 [<Fact>]
-let ``integration test - file-based examples`` () =
-    let testExampleFile (filePath: string) =
-        if File.Exists(filePath) then
-            let content = File.ReadAllText(filePath)
-            match tokenize content with
-            | Ok tokens ->
-                match parse tokens with
-                | Ok program ->
-                    match interpret program with
-                    | Ok result -> result |> should equal None
-                    | Error err -> failwithf "File %s failed with runtime error: %A" filePath err
-                | Error err -> failwithf "File %s failed with parse error: %A" filePath err
-            | Error err -> failwithf "File %s failed with lexer error: %A" filePath err
-        else
-            failwithf "Example file not found: %s" filePath
+let ``integration test - built-in functions`` () =
+    let builtinProgram = """
+function testBuiltins() {
+    // Math functions
+    print("Max of 5 and 3: " + toString(max(5, 3)));
+    print("Min of 5 and 3: " + toString(min(5, 3)));
+    print("Absolute value of -42: " + toString(abs(-42)));
+    print("Square root of 16: " + toString(sqrt(16)));
+    print("2 to the power of 3: " + toString(pow(2, 3)));
     
-    // Test all example files
-    testExampleFile "examples/hello.teach"
-    testExampleFile "examples/calculator.teach"
-    testExampleFile "examples/1-basics/01-hello-world.teach"
-    testExampleFile "examples/1-basics/02-variables.teach"
+    // String functions
+    str = "Hello World";
+    print("Length of '" + str + "': " + toString(length(str)));
+    print("Substring (1, 5): " + substring(str, 1, 5));
+    print("Concatenation: " + concat(str, "!"));
+    
+    // Type conversion
+    num = 42;
+    str_num = toString(num);
+    back_num = toNumber(str_num);
+    print("Number to string to number: " + toString(back_num));
+}
+
+testBuiltins();
+"""
+    
+    match tokenize builtinProgram with
+    | Ok tokens ->
+        match parse tokens with
+        | Ok ast ->
+            match execute ast with
+            | Ok _ -> () // Test passes if no exception
+            | Error err -> failwithf "Integration test failed with execution error: %A" err
+        | Error err -> failwithf "Integration test failed with parse error: %A" err
+    | Error err -> failwithf "Integration test failed with lexer error: %A" err

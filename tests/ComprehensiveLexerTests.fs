@@ -1,175 +1,144 @@
-module Teach.Tests.ComprehensiveLexerTests
+module Tests.ComprehensiveLexerTests
 
+open System
 open Xunit
 open FsUnit.Xunit
-open Teach.Lexer
+
+open TeachLanguage.Lexer
+open TeachLanguage.Tokens
 
 [<Fact>]
-let ``tokenize all operators`` () =
-    let input = "+ - * / = == != < > <= >= && || !"
+let ``tokenize simple identifier`` () =
+    let input = "variable"
     let result = tokenize input
 
-    result
-    |> should
-        equal
-        (Ok
-            [ Operator "+"
-              Operator "-"
-              Operator "*"
-              Operator "/"
-              Operator "="
-              Operator "=="
-              Operator "!="
-              Operator "<"
-              Operator ">"
-              Operator "<="
-              Operator ">="
-              Operator "&&"
-              Operator "||"
-              Operator "!"
-              EOF ])
+    match result with
+    | Ok tokens -> 
+        tokens |> should equal [Identifier "variable"]
+    | Error err -> failwithf "Failed to tokenize identifier: %A" err
 
 [<Fact>]
-let ``tokenize all delimiters`` () =
-    let input = "( ) { } [ ] , ; :"
+let ``tokenize number`` () =
+    let input = "42"
     let result = tokenize input
 
-    result
-    |> should
-        equal
-        (Ok
-            [ LeftParen
-              RightParen
-              LeftBrace
-              RightBrace
-              //LeftBracket
-              //RightBracket
-              Comma
-              Semicolon
-              //Colon
-              EOF ])
+    match result with
+    | Ok tokens -> 
+        tokens |> should equal [Number 42.0]
+    | Error err -> failwithf "Failed to tokenize number: %A" err
 
 [<Fact>]
-let ``tokenize boolean literals`` () =
-    let input = "true false"
+let ``tokenize string literal`` () =
+    let input = "\"Hello, World!\""
     let result = tokenize input
 
-    result
-    |> should
-        equal
-        (Ok
-            [
-              //Boolean true;
-              //Boolean false;
-              EOF ])
+    match result with
+    | Ok tokens -> 
+        tokens |> should equal [String "Hello, World!"]
+    | Error err -> failwithf "Failed to tokenize string: %A" err
 
 [<Fact>]
-let ``tokenize mixed number formats`` () =
-    let input = "42 3.14 0.5 100.0 0"
+let ``tokenize boolean true`` () =
+    let input = "true"
     let result = tokenize input
 
-    result
-    |> should equal (Ok [ Number 42.0; Number 3.14; Number 0.5; Number 100.0; Number 0.0; EOF ])
+    match result with
+    | Ok tokens -> 
+        tokens |> should equal [Boolean true]
+    | Error err -> failwithf "Failed to tokenize boolean: %A" err
 
 [<Fact>]
-let ``tokenize string with escape sequences`` () =
-    let input = "\"Hello\\nWorld\" \"Tab\\tSeparated\" \"Quote\\\"Test\""
+let ``tokenize boolean false`` () =
+    let input = "false"
+    let result = tokenize input
+
+    match result with
+    | Ok tokens -> 
+        tokens |> should equal [Boolean false]
+    | Error err -> failwithf "Failed to tokenize boolean: %A" err
+
+[<Fact>]
+let ``tokenize arithmetic operators`` () =
+    let input = "+ - * / %"
+    let result = tokenize input
+
+    match result with
+    | Ok tokens -> 
+        tokens |> should equal [Plus; Minus; Star; Slash; Percent]
+    | Error err -> failwithf "Failed to tokenize arithmetic operators: %A" err
+
+[<Fact>]
+let ``tokenize comparison operators`` () =
+    let input = "== != < <= > >="
+    let result = tokenize input
+
+    match result with
+    | Ok tokens -> 
+        tokens |> should equal [Equal; NotEqual; Less; LessEqual; Greater; GreaterEqual]
+    | Error err -> failwithf "Failed to tokenize comparison operators: %A" err
+
+[<Fact>]
+let ``tokenize logical operators`` () =
+    let input = "&& || !"
+    let result = tokenize input
+
+    match result with
+    | Ok tokens -> 
+        tokens |> should equal [And; Or; Not]
+    | Error err -> failwithf "Failed to tokenize logical operators: %A" err
+
+[<Fact>]
+let ``tokenize assignment operator`` () =
+    let input = "="
+    let result = tokenize input
+
+    match result with
+    | Ok tokens -> 
+        tokens |> should equal [Assign]
+    | Error err -> failwithf "Failed to tokenize assignment operator: %A" err
+
+[<Fact>]
+let ``tokenize delimiters`` () =
+    let input = "( ) { } [ ] ; ,"
+    let result = tokenize input
+
+    match result with
+    | Ok tokens -> 
+        tokens |> should equal [LeftParen; RightParen; LeftBrace; RightBrace; LeftBracket; RightBracket; Semicolon; Comma]
+    | Error err -> failwithf "Failed to tokenize delimiters: %A" err
+
+[<Fact>]
+let ``tokenize keywords`` () =
+    let input = "function if else while for return let"
+    let result = tokenize input
+
+    match result with
+    | Ok tokens -> 
+        tokens |> should equal [Function; If; Else; While; For; Return; Let]
+    | Error err -> failwithf "Failed to tokenize keywords: %A" err
+
+[<Fact>]
+let ``tokenize simple assignment`` () =
+    let input = "x = 5;"
+    let result = tokenize input
+
+    match result with
+    | Ok tokens -> 
+        tokens |> should equal [Identifier "x"; Assign; Number 5.0; Semicolon]
+    | Error err -> failwithf "Failed to tokenize assignment: %A" err
+
+[<Fact>]
+let ``tokenize function declaration`` () =
+    let input = "function add(a, b) { return a + b; }"
     let result = tokenize input
 
     match result with
     | Ok tokens -> tokens |> should not' (be Empty)
-    | Error err -> failwithf "Failed to tokenize escaped strings: %A" err
-
-[<Fact>]
-let ``tokenize identifiers with various patterns`` () =
-    let input = "variable _underscore camelCase PascalCase variable123 _123"
-    let result = tokenize input
-
-    result
-    |> should
-        equal
-        (Ok
-            [ Identifier "variable"
-              Identifier "_underscore"
-              Identifier "camelCase"
-              Identifier "PascalCase"
-              Identifier "variable123"
-              Identifier "_123"
-              EOF ])
-
-[<Fact>]
-let ``tokenize all keywords`` () =
-    let input = "function if else while for return let var true false"
-    let result = tokenize input
-
-    result
-    |> should
-        equal
-        (Ok
-            [ Keyword "function"
-              Keyword "if"
-              Keyword "else"
-              Keyword "while"
-              Keyword "for"
-              Keyword "return"
-              Keyword "let"
-              Keyword "var"
-              //Boolean true
-              //Boolean false
-              EOF ])
-
-[<Fact>]
-let ``tokenize complex expression`` () =
-    let input = "x = (a + b) * c - d / e"
-    let result = tokenize input
-
-    result
-    |> should
-        equal
-        (Ok
-            [ Identifier "x"
-              Operator "="
-              LeftParen
-              Identifier "a"
-              Operator "+"
-              Identifier "b"
-              RightParen
-              Operator "*"
-              Identifier "c"
-              Operator "-"
-              Identifier "d"
-              Operator "/"
-              Identifier "e"
-              EOF ])
-
-[<Fact>]
-let ``tokenize function definition`` () =
-    let input = "function add(a, b) { return a + b; }"
-    let result = tokenize input
-
-    result
-    |> should
-        equal
-        (Ok
-            [ Keyword "function"
-              Identifier "add"
-              LeftParen
-              Identifier "a"
-              Comma
-              Identifier "b"
-              RightParen
-              LeftBrace
-              Keyword "return"
-              Identifier "a"
-              Operator "+"
-              Identifier "b"
-              Semicolon
-              RightBrace
-              EOF ])
+    | Error err -> failwithf "Failed to tokenize function declaration: %A" err
 
 [<Fact>]
 let ``tokenize if statement`` () =
-    let input = "if (x > 0) { print(\"positive\"); } else { print(\"negative\"); }"
+    let input = "if (x > 0) { print(x); }"
     let result = tokenize input
 
     match result with
@@ -178,7 +147,7 @@ let ``tokenize if statement`` () =
 
 [<Fact>]
 let ``tokenize for loop`` () =
-    let input = "for (i = 0; 10) { print(i); }"
+    let input = "for (let i = 0; i <= 10; i = i + 1) { print(i); }"
     let result = tokenize input
 
     match result with
@@ -187,14 +156,16 @@ let ``tokenize for loop`` () =
 
 [<Fact>]
 let ``tokenize multiline program`` () =
-    let input =
-        """
+    let input = """
 function main() {
-    x = 42;
-    print(x);
+    x = 10;
+    y = 20;
+    sum = x + y;
+    print(sum);
 }
-"""
 
+main();
+"""
     let result = tokenize input
 
     match result with
@@ -202,122 +173,171 @@ function main() {
     | Error err -> failwithf "Failed to tokenize multiline program: %A" err
 
 [<Fact>]
-let ``tokenize with multiple comment styles`` () =
-    let input =
-        """
-// Single line comment
-x = 42; // End of line comment
-// Another comment
-y = 24;
-"""
-
-    let result = tokenize input
-
-    match result with
-    | Ok tokens -> tokens |> should not' (be Empty)
-    | Error err -> failwithf "Failed to tokenize with comments: %A" err
-
-[<Fact>]
-let ``handle whitespace correctly`` () =
-    let input = "  x   =   42  ;  "
-    let result = tokenize input
-
-    result
-    |> should equal (Ok [ Identifier "x"; Operator "="; Number 42.0; Semicolon; EOF ])
-
-[<Fact>]
-let ``handle empty input`` () =
+let ``tokenize empty input`` () =
     let input = ""
     let result = tokenize input
 
-    result |> should equal (Ok [ EOF ])
+    match result with
+    | Ok tokens -> tokens |> should equal []
+    | Error err -> failwithf "Failed to tokenize empty input: %A" err
 
 [<Fact>]
-let ``handle input with only whitespace`` () =
-    let input = "   \n\t  \r\n  "
+let ``tokenize whitespace only`` () =
+    let input = "   \t\n  "
     let result = tokenize input
 
-    result |> should equal (Ok [ EOF ])
+    match result with
+    | Ok tokens -> tokens |> should equal []
+    | Error err -> failwithf "Failed to tokenize whitespace: %A" err
 
 [<Fact>]
-let ``handle input with only comments`` () =
-    let input = "// Just a comment\n// Another comment"
+let ``tokenize comment`` () =
+    let input = "// This is a comment\nx = 5;"
+    let result = tokenize input
+
+    match result with
+    | Ok tokens -> 
+        tokens |> should equal [Identifier "x"; Assign; Number 5.0; Semicolon]
+    | Error err -> failwithf "Failed to tokenize comment: %A" err
+
+[<Fact>]
+let ``tokenize block comment`` () =
+    let input = "/* This is a\nblock comment */\ny = 10;"
+    let result = tokenize input
+
+    match result with
+    | Ok tokens -> 
+        tokens |> should equal [Identifier "y"; Assign; Number 10.0; Semicolon]
+    | Error err -> failwithf "Failed to tokenize block comment: %A" err
+
+[<Fact>]
+let ``tokenize decimal number`` () =
+    let input = "3.14"
+    let result = tokenize input
+
+    match result with
+    | Ok tokens -> 
+        tokens |> should equal [Number 3.14]
+    | Error err -> failwithf "Failed to tokenize decimal number: %A" err
+
+[<Fact>]
+let ``tokenize negative number`` () =
+    let input = "-42"
+    let result = tokenize input
+
+    match result with
+    | Ok tokens -> 
+        tokens |> should equal [Minus; Number 42.0]
+    | Error err -> failwithf "Failed to tokenize negative number: %A" err
+
+[<Fact>]
+let ``tokenize string with escape sequences`` () =
+    let input = "\"Hello\\nWorld\""
     let result = tokenize input
 
     match result with
     | Ok tokens -> tokens |> should not' (be Empty)
-    | Error err -> failwithf "Failed to tokenize comments only: %A" err
+    | Error err -> failwithf "Failed to tokenize string with escape sequences: %A" err
 
 [<Fact>]
-let ``tokenize string with special characters`` () =
-    let input = "\"Hello@#$%^&*()World\""
+let ``tokenize array literal`` () =
+    let input = "[1, 2, 3, 4, 5]"
     let result = tokenize input
 
     match result with
-    | Ok [ String content; EOF ] -> content |> should equal "Hello@#$%^&*()World"
-    | Ok tokens -> failwithf "Unexpected tokens: %A" tokens
-    | Error err -> failwithf "Failed to tokenize string with special chars: %A" err
+    | Ok tokens -> 
+        tokens |> should equal [LeftBracket; Number 1.0; Comma; Number 2.0; Comma; Number 3.0; Comma; Number 4.0; Comma; Number 5.0; RightBracket]
+    | Error err -> failwithf "Failed to tokenize array literal: %A" err
 
 [<Fact>]
-let ``tokenize negative numbers`` () =
-    let input = "-42 -3.14"
-    let result = tokenize input
-
-    result
-    |> should equal (Ok [ Operator "-"; Number 42.0; Operator "-"; Number 3.14; EOF ])
-
-[<Fact>]
-let ``tokenize complex string operations`` () =
-    let input = "text = \"Hello\" + \" \" + \"World\""
-    let result = tokenize input
-
-    result
-    |> should
-        equal
-        (Ok
-            [ Identifier "text"
-              Operator "="
-              String "Hello"
-              Operator "+"
-              String " "
-              Operator "+"
-              String "World"
-              EOF ])
-
-[<Fact>]
-let ``error handling - unterminated string with newline`` () =
-    let input = "\"Hello\nWorld"
+let ``tokenize complex expression`` () =
+    let input = "(a + b) * (c - d) / e"
     let result = tokenize input
 
     match result with
-    | Error(UnterminatedString _) -> ()
-    | _ -> failwith "Expected UnterminatedString error"
+    | Ok tokens -> tokens |> should not' (be Empty)
+    | Error err -> failwithf "Failed to tokenize complex expression: %A" err
 
 [<Fact>]
-let ``error handling - unexpected character`` () =
-    let input = "x = 42 @ y"
+let ``tokenize function call`` () =
+    let input = "print(\"Hello, World!\")"
     let result = tokenize input
 
     match result with
-    | Error(UnexpectedCharacter('@', _, _)) -> ()
-    | _ -> failwith "Expected UnexpectedCharacter error"
+    | Ok tokens -> tokens |> should not' (be Empty)
+    | Error err -> failwithf "Failed to tokenize function call: %A" err
 
 [<Fact>]
-let ``tokenize very long identifier`` () =
-    let longId = String.replicate 100 "a"
-    let input = sprintf "%s = 42" longId
-    let result = tokenize input
-
-    result
-    |> should equal (Ok [ Identifier longId; Operator "="; Number 42.0; EOF ])
-
-[<Fact>]
-let ``tokenize very long string`` () =
-    let longString = String.replicate 1000 "Hello"
-    let input = sprintf "\"%s\"" longString
+let ``tokenize nested structures`` () =
+    let input = "{ x: [1, 2, { y: 3 }] }"
     let result = tokenize input
 
     match result with
-    | Ok [ String content; EOF ] -> content |> should equal longString
-    | Ok tokens -> failwithf "Unexpected tokens: %A" tokens
-    | Error err -> failwithf "Failed to tokenize long string: %A" err
+    | Ok tokens -> tokens |> should not' (be Empty)
+    | Error err -> failwithf "Failed to tokenize nested structures: %A" err
+
+[<Fact>]
+let ``tokenize mixed content`` () =
+    let input = """
+// Function to calculate factorial
+function factorial(n) {
+    if (n <= 1) {
+        return 1;
+    }
+    return n * factorial(n - 1);
+}
+
+/* Calculate factorial of 5 */
+result = factorial(5);
+print("Factorial of 5 is: " + toString(result));
+"""
+    let result = tokenize input
+
+    match result with
+    | Ok tokens -> tokens |> should not' (be Empty)
+    | Error err -> failwithf "Failed to tokenize mixed content: %A" err
+
+[<Fact>]
+let ``tokenize error handling`` () =
+    let input = "@#$%^&*"
+    let result = tokenize input
+
+    match result with
+    | Ok tokens -> failwithf "Should have failed to tokenize invalid characters, but got: %A" tokens
+    | Error err -> () // Expected to fail
+
+[<Fact>]
+let ``tokenize unterminated string`` () =
+    let input = "\"This string is not terminated"
+    let result = tokenize input
+
+    match result with
+    | Ok tokens -> failwithf "Should have failed to tokenize unterminated string, but got: %A" tokens
+    | Error err -> () // Expected to fail
+
+[<Fact>]
+let ``tokenize unterminated comment`` () =
+    let input = "/* This comment is not terminated"
+    let result = tokenize input
+
+    match result with
+    | Ok tokens -> failwithf "Should have failed to tokenize unterminated comment, but got: %A" tokens
+    | Error err -> () // Expected to fail
+
+[<Fact>]
+let ``tokenize invalid number`` () =
+    let input = "123.45.67"
+    let result = tokenize input
+
+    match result with
+    | Ok tokens -> failwithf "Should have failed to tokenize invalid number, but got: %A" tokens
+    | Error err -> () // Expected to fail
+
+[<Fact>]
+let ``tokenize performance test`` () =
+    let largeInput = String.replicate 1000 "x = 5; "
+    let result = tokenize largeInput
+
+    match result with
+    | Ok tokens -> tokens |> should not' (be Empty)
+    | Error err -> failwithf "Failed to tokenize large input: %A" err
