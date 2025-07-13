@@ -1,8 +1,8 @@
 ---
 on:
   schedule:
-    # Every 5 minutes
-    - cron: "*/10 * * * *"
+    # Every 10 minutes, starting 6 minutes past the hour
+    - cron: "6/10 * * * *"
   workflow_dispatch:
 
 timeout_minutes: 15
