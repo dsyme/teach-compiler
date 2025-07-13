@@ -1,0 +1,76 @@
+// Simple Banking System - Complete problem-solving example
+// This example demonstrates how to combine all programming concepts
+// to solve a real-world problem
+
+function main() {
+    let balance = 100.0;  // Starting balance
+    let choice = "";
+    
+    print("=== Welcome to Simple Bank ===");
+    print("Starting balance: $" + toString(balance));
+    print("");
+    
+    while (choice != "quit") {
+        displayMenu();
+        choice = input("Enter your choice: ");
+        
+        if (choice == "deposit") {
+            balance = processDeposit(balance);
+        } else if (choice == "withdraw") {
+            balance = processWithdrawal(balance);
+        } else if (choice == "balance") {
+            displayBalance(balance);
+        } else if (choice == "quit") {
+            print("Thank you for using Simple Bank!");
+        } else {
+            print("Invalid choice. Please try again.");
+        }
+        
+        print("");
+    }
+}
+
+function displayMenu() {
+    print("=== Simple Bank Menu ===");
+    print("1. deposit - Add money to account");
+    print("2. withdraw - Remove money from account");
+    print("3. balance - Check current balance");
+    print("4. quit - Exit the program");
+}
+
+function processDeposit(currentBalance) {
+    let amount = toNumber(input("Enter deposit amount: $"));
+    
+    if (amount > 0) {
+        let newBalance = currentBalance + amount;
+        print("Deposited $" + toString(amount));
+        print("New balance: $" + toString(newBalance));
+        return newBalance;
+    } else {
+        print("Invalid deposit amount. Must be positive.");
+        return currentBalance;
+    }
+}
+
+function processWithdrawal(currentBalance) {
+    let amount = toNumber(input("Enter withdrawal amount: $"));
+    
+    if (amount > 0 && amount <= currentBalance) {
+        let newBalance = currentBalance - amount;
+        print("Withdrew $" + toString(amount));
+        print("New balance: $" + toString(newBalance));
+        return newBalance;
+    } else if (amount > currentBalance) {
+        print("Insufficient funds. Current balance: $" + toString(currentBalance));
+        return currentBalance;
+    } else {
+        print("Invalid withdrawal amount. Must be positive.");
+        return currentBalance;
+    }
+}
+
+function displayBalance(balance) {
+    print("Current balance: $" + toString(balance));
+}
+
+main();

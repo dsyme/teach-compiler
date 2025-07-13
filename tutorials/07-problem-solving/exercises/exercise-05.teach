@@ -1,0 +1,72 @@
+// Exercise 5: Study Session Tracker
+// Create a study session tracking system for students
+
+// Your task:
+// 1. Track study sessions for different subjects
+// 2. Record session duration and effectiveness rating
+// 3. Calculate total study time per subject
+// 4. Provide study statistics and recommendations
+// 5. Set and track study goals
+// 6. Generate study reports
+
+// Features to implement:
+// - Add study session (subject, duration, effectiveness 1-10)
+// - View study statistics by subject
+// - Set daily/weekly study goals
+// - Track goal progress
+// - Generate study recommendations
+// - Display study history
+// - Calculate average effectiveness scores
+
+// Example interaction:
+// === Study Session Tracker ===
+// 1. Add study session
+// 2. View study statistics
+// 3. Set study goal
+// 4. Check goal progress
+// 5. Generate recommendations
+// 6. Quit
+// 
+// Choice: 1
+// Subject: Math
+// Duration (minutes): 45
+// Effectiveness (1-10): 8
+// Session recorded!
+// 
+// Choice: 2
+// === Study Statistics ===
+// Math: 45 minutes (1 session, avg effectiveness: 8.0)
+// Science: 30 minutes (1 session, avg effectiveness: 7.0)
+// Total study time: 75 minutes
+// 
+// Choice: 3
+// Set daily goal (minutes): 60
+// Goal set: 60 minutes per day
+// 
+// Choice: 4
+// === Goal Progress ===
+// Today's goal: 60 minutes
+// Time studied: 75 minutes
+// Status: 🎉 Goal exceeded by 15 minutes!
+// 
+// Choice: 5
+// === Study Recommendations ===
+// - Great job on Math! High effectiveness (8.0)
+// - Consider longer Science sessions (current: 30 min)
+// - You're meeting your daily goals - keep it up!
+
+// Data to track:
+// - Subject names and total minutes
+// - Number of sessions per subject
+// - Average effectiveness scores
+// - Daily goals and progress
+// - Session history
+
+// TODO: Write your solution here
+function main() {
+    // Your code goes here
+    // Consider: session tracking, statistics, goal management
+    // Think about: data storage, calculations, recommendations
+}
+
+main();

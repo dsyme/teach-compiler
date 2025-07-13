@@ -1,0 +1,55 @@
+// Exercise 3: Number Guessing Game Plus
+// Create an enhanced version of the number guessing game with multiple features
+
+// Your task:
+// 1. Create a guessing game where the computer picks a random number
+// 2. Give the user hints (too high, too low)
+// 3. Track the number of attempts
+// 4. Provide different difficulty levels
+// 5. Keep score across multiple rounds
+// 6. Allow user to play multiple rounds
+
+// Features to implement:
+// - Difficulty selection (Easy: 1-10, Medium: 1-50, Hard: 1-100)
+// - Limited attempts based on difficulty
+// - Hint system (too high/low, and special hints after many attempts)
+// - Score tracking (points based on attempts used)
+// - Play again functionality
+// - Game statistics (rounds played, rounds won, best score)
+
+// Example interaction:
+// === Number Guessing Game Plus ===
+// Select difficulty:
+// 1. Easy (1-10, 4 attempts)
+// 2. Medium (1-50, 7 attempts)
+// 3. Hard (1-100, 10 attempts)
+// Choice: 2
+// 
+// I'm thinking of a number between 1 and 50.
+// You have 7 attempts to guess it!
+// 
+// Attempt 1/7: 25
+// Too high!
+// 
+// Attempt 2/7: 10
+// Too low!
+// 
+// Attempt 3/7: 17
+// Correct! You got it in 3 attempts!
+// Score: 50 points
+// 
+// Play again? (yes/no): yes
+
+// Scoring system:
+// - Easy: 10 points per remaining attempt
+// - Medium: 20 points per remaining attempt  
+// - Hard: 30 points per remaining attempt
+
+// TODO: Write your solution here
+function main() {
+    // Your code goes here
+    // Consider: difficulty levels, scoring, multiple rounds
+    // Think about: range validation, attempt tracking, statistics
+}
+
+main();

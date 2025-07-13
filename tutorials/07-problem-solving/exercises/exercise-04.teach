@@ -1,0 +1,70 @@
+// Exercise 4: Simple Restaurant Order System
+// Create a restaurant ordering system that calculates bills and manages orders
+
+// Your task:
+// 1. Create a menu with different food items and prices
+// 2. Allow customers to place orders
+// 3. Calculate total bill including tax and tip
+// 4. Handle multiple orders in one session
+// 5. Provide order summary and receipt
+// 6. Track daily sales
+
+// Features to implement:
+// - Menu display with items and prices
+// - Order taking system (item selection and quantities)
+// - Bill calculation (subtotal, tax, tip, total)
+// - Order summary display
+// - Multiple order support
+// - Daily sales tracking
+// - Input validation for menu choices
+
+// Menu items (you can modify these):
+// 1. Burger - $8.99
+// 2. Pizza - $12.99
+// 3. Salad - $7.99
+// 4. Fries - $3.99
+// 5. Soda - $2.99
+
+// Example interaction:
+// === Restaurant Order System ===
+// 
+// === MENU ===
+// 1. Burger - $8.99
+// 2. Pizza - $12.99
+// 3. Salad - $7.99
+// 4. Fries - $3.99
+// 5. Soda - $2.99
+// 6. Finish order
+// 
+// Select item (1-6): 1
+// Quantity: 2
+// Added: 2 × Burger
+// 
+// Select item (1-6): 5
+// Quantity: 1
+// Added: 1 × Soda
+// 
+// Select item (1-6): 6
+// 
+// === ORDER SUMMARY ===
+// 2 × Burger: $17.98
+// 1 × Soda: $2.99
+// Subtotal: $20.97
+// Tax (8%): $1.68
+// Tip (15%): $3.40
+// TOTAL: $26.05
+// 
+// Process another order? (yes/no): no
+// 
+// === DAILY SALES ===
+// Orders processed: 1
+// Total sales: $26.05
+
+// TODO: Write your solution here
+function main() {
+    // Your code goes here
+    // Consider: menu system, order tracking, calculations
+    // Think about: price calculations, tax/tip, multiple orders
+}
+
+main();

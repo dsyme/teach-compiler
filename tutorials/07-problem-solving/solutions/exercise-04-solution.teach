@@ -1,0 +1,191 @@
+// Solution 4: Simple Restaurant Order System
+// Complete solution with menu, ordering, billing, and sales tracking
+
+function main() {
+    print("=== Restaurant Order System ===");
+    print("Welcome to our restaurant!");
+    print("");
+    
+    let ordersProcessed = 0;
+    let totalSales = 0.0;
+    let processMoreOrders = true;
+    
+    while (processMoreOrders) {
+        let orderTotal = processOrder();
+        
+        if (orderTotal > 0) {
+            ordersProcessed = ordersProcessed + 1;
+            totalSales = totalSales + orderTotal;
+        }
+        
+        print("");
+        let choice = input("Process another order? (yes/no): ");
+        processMoreOrders = (choice == "yes" || choice == "y");
+        
+        if (processMoreOrders) {
+            print("");
+        }
+    }
+    
+    showDailySales(ordersProcessed, totalSales);
+}
+
+function processOrder() {
+    print("=== New Order ===");
+    
+    // Order tracking
+    let burgerCount = 0;
+    let pizzaCount = 0;
+    let saladCount = 0;
+    let friesCount = 0;
+    let sodaCount = 0;
+    
+    let orderComplete = false;
+    
+    while (!orderComplete) {
+        displayMenu();
+        let choice = input("Select item (1-6): ");
+        
+        if (choice == "1") {
+            let quantity = toNumber(input("Quantity: "));
+            if (quantity > 0) {
+                burgerCount = burgerCount + quantity;
+                print("Added: " + toString(quantity) + " × Burger");
+            } else {
+                print("Invalid quantity.");
+            }
+        } else if (choice == "2") {
+            let quantity = toNumber(input("Quantity: "));
+            if (quantity > 0) {
+                pizzaCount = pizzaCount + quantity;
+                print("Added: " + toString(quantity) + " × Pizza");
+            } else {
+                print("Invalid quantity.");
+            }
+        } else if (choice == "3") {
+            let quantity = toNumber(input("Quantity: "));
+            if (quantity > 0) {
+                saladCount = saladCount + quantity;
+                print("Added: " + toString(quantity) + " × Salad");
+            } else {
+                print("Invalid quantity.");
+            }
+        } else if (choice == "4") {
+            let quantity = toNumber(input("Quantity: "));
+            if (quantity > 0) {
+                friesCount = friesCount + quantity;
+                print("Added: " + toString(quantity) + " × Fries");
+            } else {
+                print("Invalid quantity.");
+            }
+        } else if (choice == "5") {
+            let quantity = toNumber(input("Quantity: "));
+            if (quantity > 0) {
+                sodaCount = sodaCount + quantity;
+                print("Added: " + toString(quantity) + " × Soda");
+            } else {
+                print("Invalid quantity.");
+            }
+        } else if (choice == "6") {
+            orderComplete = true;
+        } else {
+            print("Invalid choice. Please try again.");
+        }
+        
+        print("");
+    }
+    
+    return calculateBill(burgerCount, pizzaCount, saladCount, friesCount, sodaCount);
+}
+
+function displayMenu() {
+    print("=== MENU ===");
+    print("1. Burger - $8.99");
+    print("2. Pizza - $12.99");
+    print("3. Salad - $7.99");
+    print("4. Fries - $3.99");
+    print("5. Soda - $2.99");
+    print("6. Finish order");
+}
+
+function calculateBill(burgers, pizzas, salads, fries, sodas) {
+    let subtotal = 0.0;
+    
+    print("=== ORDER SUMMARY ===");
+    
+    if (burgers > 0) {
+        let burgerTotal = burgers * 8.99;
+        print(toString(burgers) + " × Burger: $" + toString(burgerTotal));
+        subtotal = subtotal + burgerTotal;
+    }
+    
+    if (pizzas > 0) {
+        let pizzaTotal = pizzas * 12.99;
+        print(toString(pizzas) + " × Pizza: $" + toString(pizzaTotal));
+        subtotal = subtotal + pizzaTotal;
+    }
+    
+    if (salads > 0) {
+        let saladTotal = salads * 7.99;
+        print(toString(salads) + " × Salad: $" + toString(saladTotal));
+        subtotal = subtotal + saladTotal;
+    }
+    
+    if (fries > 0) {
+        let friesTotal = fries * 3.99;
+        print(toString(fries) + " × Fries: $" + toString(friesTotal));
+        subtotal = subtotal + friesTotal;
+    }
+    
+    if (sodas > 0) {
+        let sodaTotal = sodas * 2.99;
+        print(toString(sodas) + " × Soda: $" + toString(sodaTotal));
+        subtotal = subtotal + sodaTotal;
+    }
+    
+    if (subtotal == 0) {
+        print("No items ordered.");
+        return 0;
+    }
+    
+    print("---");
+    print("Subtotal: $" + toString(subtotal));
+    
+    let tax = subtotal * 0.08;
+    print("Tax (8%): $" + toString(tax));
+    
+    let tip = subtotal * 0.15;
+    print("Tip (15%): $" + toString(tip));
+    
+    let total = subtotal + tax + tip;
+    print("---");
+    print("TOTAL: $" + toString(total));
+    
+    return total;
+}
+
+function showDailySales(orders, sales) {
+    print("=== DAILY SALES REPORT ===");
+    print("Orders processed: " + toString(orders));
+    print("Total sales: $" + toString(sales));
+    
+    if (orders > 0) {
+        let averageOrder = sales / orders;
+        print("Average order: $" + toString(averageOrder));
+        
+        if (sales > 500) {
+            print("🎉 Excellent sales day!");
+        } else if (sales > 200) {
+            print("👍 Good sales day!");
+        } else if (sales > 50) {
+            print("📈 Steady sales day!");
+        } else {
+            print("📊 Start of the day!");
+        }
+    }
+    
+    print("");
+    print("Thank you for using Restaurant Order System!");
+}
+
+main();

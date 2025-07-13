@@ -1,0 +1,149 @@
+// Text Adventure Game - Complex problem-solving example
+// This demonstrates game logic, state management, and user interaction
+
+function main() {
+    let playerLocation = "forest";
+    let playerHealth = 100;
+    let hasKey = false;
+    let gameRunning = true;
+    
+    print("=== Adventure Game ===");
+    print("You wake up in a dark forest...");
+    print("Type 'help' for commands.");
+    print("");
+    
+    while (gameRunning && playerHealth > 0) {
+        describeLocation(playerLocation);
+        let command = input("What do you want to do? ");
+        
+        if (command == "help") {
+            showHelp();
+        } else if (command == "look") {
+            lookAround(playerLocation);
+        } else if (command == "north" || command == "south" || command == "east" || command == "west") {
+            playerLocation = movePlayer(playerLocation, command);
+        } else if (command == "take key") {
+            hasKey = takeKey(playerLocation, hasKey);
+        } else if (command == "open door") {
+            gameRunning = openDoor(hasKey);
+        } else if (command == "quit") {
+            gameRunning = false;
+            print("Thanks for playing!");
+        } else {
+            print("I don't understand that command. Type 'help' for available commands.");
+        }
+        
+        print("");
+    }
+    
+    if (playerHealth <= 0) {
+        print("Game Over! You ran out of health.");
+    }
+}
+
+function describeLocation(location) {
+    if (location == "forest") {
+        print("You are in a dark forest. There are paths to the north and east.");
+    } else if (location == "clearing") {
+        print("You are in a sunny clearing. There are paths to the south and east.");
+    } else if (location == "cave") {
+        print("You are in a mysterious cave. There's a path to the west.");
+    } else if (location == "castle") {
+        print("You are at a grand castle. There are paths to the west and south.");
+    }
+}
+
+function lookAround(location) {
+    if (location == "forest") {
+        print("You see tall trees and hear mysterious sounds.");
+    } else if (location == "clearing") {
+        print("You see a golden key glinting in the sunlight!");
+    } else if (location == "cave") {
+        print("The cave walls are covered in strange symbols.");
+    } else if (location == "castle") {
+        print("There's a large wooden door with a keyhole.");
+    }
+}
+
+function movePlayer(currentLocation, direction) {
+    if (currentLocation == "forest") {
+        if (direction == "north") {
+            print("You walk north to a clearing.");
+            return "clearing";
+        } else if (direction == "east") {
+            print("You walk east to a cave.");
+            return "cave";
+        } else {
+            print("You can't go that way.");
+            return currentLocation;
+        }
+    } else if (currentLocation == "clearing") {
+        if (direction == "south") {
+            print("You walk south back to the forest.");
+            return "forest";
+        } else if (direction == "east") {
+            print("You walk east to a castle.");
+            return "castle";
+        } else {
+            print("You can't go that way.");
+            return currentLocation;
+        }
+    } else if (currentLocation == "cave") {
+        if (direction == "west") {
+            print("You walk west back to the forest.");
+            return "forest";
+        } else {
+            print("You can't go that way.");
+            return currentLocation;
+        }
+    } else if (currentLocation == "castle") {
+        if (direction == "west") {
+            print("You walk west back to the clearing.");
+            return "clearing";
+        } else if (direction == "south") {
+            print("You walk south to the cave.");
+            return "cave";
+        } else {
+            print("You can't go that way.");
+            return currentLocation;
+        }
+    }
+    
+    return currentLocation;
+}
+
+function takeKey(location, hasKey) {
+    if (location == "clearing" && !hasKey) {
+        print("You pick up the golden key!");
+        return true;
+    } else if (hasKey) {
+        print("You already have the key.");
+        return hasKey;
+    } else {
+        print("There's no key here.");
+        return hasKey;
+    }
+}
+
+function openDoor(hasKey) {
+    if (hasKey) {
+        print("You unlock the door and enter the castle!");
+        print("🏆 Congratulations! You've won the game!");
+        return false;  // End the game
+    } else {
+        print("The door is locked. You need a key.");
+        return true;   // Continue the game
+    }
+}
+
+function showHelp() {
+    print("Available commands:");
+    print("- look: Examine your surroundings");
+    print("- north, south, east, west: Move in that direction");
+    print("- take key: Pick up the key (if present)");
+    print("- open door: Try to open a door (if present)");
+    print("- help: Show this help message");
+    print("- quit: Exit the game");
+}
+
+main();

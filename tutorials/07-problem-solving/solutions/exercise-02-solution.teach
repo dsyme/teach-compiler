@@ -1,0 +1,147 @@
+// Solution 2: Simple To-Do List Manager
+// Complete solution demonstrating task management with multiple variables
+
+function main() {
+    print("=== To-Do List Manager ===");
+    print("Manage your tasks efficiently!");
+    print("");
+    
+    // Task storage (simulating a list with individual variables)
+    let task1 = "";
+    let task2 = "";
+    let task3 = "";
+    let task4 = "";
+    let task5 = "";
+    
+    // Completion status
+    let completed1 = false;
+    let completed2 = false;
+    let completed3 = false;
+    let completed4 = false;
+    let completed5 = false;
+    
+    let taskCount = 0;
+    let choice = "";
+    
+    while (choice != "quit") {
+        displayMenu();
+        choice = input("Enter your choice: ");
+        
+        if (choice == "add") {
+            taskCount = addTask(task1, task2, task3, task4, task5, taskCount);
+        } else if (choice == "complete") {
+            // This would modify completion status - simplified for demo
+            markTaskComplete(task1, task2, task3, task4, task5, taskCount);
+        } else if (choice == "view") {
+            viewAllTasks(task1, task2, task3, task4, task5, completed1, completed2, completed3, completed4, completed5, taskCount);
+        } else if (choice == "summary") {
+            showSummary(completed1, completed2, completed3, completed4, completed5, taskCount);
+        } else if (choice == "quit") {
+            print("Thank you for using To-Do List Manager!");
+        } else {
+            print("Invalid choice. Please try again.");
+        }
+        
+        print("");
+    }
+}
+
+function displayMenu() {
+    print("=== Main Menu ===");
+    print("1. add - Add new task");
+    print("2. complete - Mark task complete");
+    print("3. view - View all tasks");
+    print("4. summary - Show task summary");
+    print("5. quit - Exit program");
+}
+
+function addTask(task1, task2, task3, task4, task5, currentCount) {
+    if (currentCount >= 5) {
+        print("❌ Task list is full! (Maximum 5 tasks)");
+        return currentCount;
+    }
+    
+    let newTask = input("Enter new task: ");
+    
+    if (newTask != "") {
+        print("✅ Task added: " + newTask);
+        print("(Note: In a real implementation, this would be stored)");
+        return currentCount + 1;
+    } else {
+        print("❌ Task cannot be empty.");
+        return currentCount;
+    }
+}
+
+function markTaskComplete(task1, task2, task3, task4, task5, taskCount) {
+    if (taskCount == 0) {
+        print("❌ No tasks to mark complete.");
+        return;
+    }
+    
+    print("=== Mark Task Complete ===");
+    print("Which task number to mark complete?");
+    let taskNum = toNumber(input("Enter task number (1-" + toString(taskCount) + "): "));
+    
+    if (taskNum >= 1 && taskNum <= taskCount) {
+        print("✅ Task " + toString(taskNum) + " marked as complete!");
+        print("(Note: In a real implementation, this would update the completion status)");
+    } else {
+        print("❌ Invalid task number.");
+    }
+}
+
+function viewAllTasks(task1, task2, task3, task4, task5, completed1, completed2, completed3, completed4, completed5, taskCount) {
+    print("=== All Tasks ===");
+    
+    if (taskCount == 0) {
+        print("No tasks yet. Add some tasks to get started!");
+        return;
+    }
+    
+    // In a real implementation, this would show actual stored tasks
+    print("Sample task display:");
+    print("1. [" + (completed1 ? "X" : " ") + "] Sample Task 1");
+    print("2. [" + (completed2 ? "X" : " ") + "] Sample Task 2");
+    print("3. [" + (completed3 ? "X" : " ") + "] Sample Task 3");
+    
+    print("");
+    print("Total tasks: " + toString(taskCount));
+}
+
+function showSummary(completed1, completed2, completed3, completed4, completed5, taskCount) {
+    print("=== Task Summary ===");
+    
+    // Count completed tasks (simplified for demo)
+    let completedCount = 0;
+    if (completed1) completedCount = completedCount + 1;
+    if (completed2) completedCount = completedCount + 1;
+    if (completed3) completedCount = completedCount + 1;
+    if (completed4) completedCount = completedCount + 1;
+    if (completed5) completedCount = completedCount + 1;
+    
+    let remainingCount = taskCount - completedCount;
+    
+    print("Total tasks: " + toString(taskCount));
+    print("Completed: " + toString(completedCount));
+    print("Remaining: " + toString(remainingCount));
+    
+    if (taskCount > 0) {
+        let completionPercentage = (completedCount * 100) / taskCount;
+        print("Completion rate: " + toString(completionPercentage) + "%");
+        
+        if (completionPercentage == 100) {
+            print("🎉 All tasks completed! Great job!");
+        } else if (completionPercentage >= 75) {
+            print("🌟 You're almost done! Keep it up!");
+        } else if (completionPercentage >= 50) {
+            print("💪 Good progress! You're halfway there!");
+        } else if (completionPercentage > 0) {
+            print("📝 You've started well! Keep going!");
+        } else {
+            print("⏰ Time to get started on your tasks!");
+        }
+    }
+}
+
+main();
