@@ -10,8 +10,11 @@ type Token =
     | RightParen
     | LeftBrace
     | RightBrace
+    | LeftBracket
+    | RightBracket
     | Semicolon
     | Comma
+    | Colon
     | EOF
     | Newline
     | Comment of string
@@ -46,10 +49,16 @@ let tokenize (input: string) : Result<Token list, LexerError> =
             tokenizeHelper rest line (col + 1) (LeftBrace :: acc)
         | '}' :: rest -> 
             tokenizeHelper rest line (col + 1) (RightBrace :: acc)
+        | '[' :: rest -> 
+            tokenizeHelper rest line (col + 1) (LeftBracket :: acc)
+        | ']' :: rest -> 
+            tokenizeHelper rest line (col + 1) (RightBracket :: acc)
         | ';' :: rest -> 
             tokenizeHelper rest line (col + 1) (Semicolon :: acc)
         | ',' :: rest -> 
             tokenizeHelper rest line (col + 1) (Comma :: acc)
+        | ':' :: rest -> 
+            tokenizeHelper rest line (col + 1) (Colon :: acc)
         | '/' :: '/' :: rest ->
             let rec readComment chars acc =
                 match chars with
