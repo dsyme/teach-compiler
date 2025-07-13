@@ -336,7 +336,7 @@ let ``interpret boolean comparisons`` () =
 [<Fact>]
 let ``interpret variable reassignment`` () =
     let program = [
-        Assignment ("x", NumberLiteral 10.0);
+        VarDeclaration ("x", NumberLiteral 10.0);
         Assignment ("x", NumberLiteral 20.0);
         Assignment ("x", BinaryOp (Identifier "x", "+", NumberLiteral 5.0))
     ]
@@ -369,6 +369,7 @@ let ``interpret early return from function`` () =
 [<Fact>]
 let ``interpret function without explicit return`` () =
     let program = [
+        VarDeclaration ("x", NumberLiteral 0.0);
         FunctionDef ("noReturn", [], [
             Assignment ("x", NumberLiteral 42.0)
         ]);
