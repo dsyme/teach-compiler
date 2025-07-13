@@ -27,16 +27,18 @@ let findRepoRoot () : string =
             dir
         else
             let parent = Directory.GetParent(dir)
+
             if parent = null then
                 failwith "Could not find repository root"
             else
                 findUp parent.FullName
+
     findUp (Directory.GetCurrentDirectory())
 
 // Helper function to run a Teach program file and capture output
 let runExampleProgram (filename: string) : Result<string, string> =
     try
-        let repoRoot = findRepoRoot()
+        let repoRoot = findRepoRoot ()
         let fullPath = Path.Combine(repoRoot, filename)
         let content = File.ReadAllText(fullPath)
 
@@ -72,7 +74,7 @@ let ``all examples compile without errors`` () =
           "examples/2-conditionals/03-logical-operators.teach" ]
 
     for filename in exampleFiles do
-        let repoRoot = findRepoRoot()
+        let repoRoot = findRepoRoot ()
         let fullPath = Path.Combine(repoRoot, filename)
         let content = File.ReadAllText(fullPath)
 
@@ -89,7 +91,8 @@ let ``all examples compile without errors`` () =
 
 // Helper function to load expected output from file
 let loadExpectedOutput (filename: string) : string =
-    let repoRoot = findRepoRoot()
+    let repoRoot = findRepoRoot ()
+
     let expectedFile =
         Path.Combine(repoRoot, sprintf "tests/expected-outputs/%s.expected" (Path.GetFileName(filename)))
 
@@ -209,7 +212,7 @@ let ``examples demonstrate core language features`` () =
     let mutable hasPrintStatements = false
 
     for filename in exampleFiles do
-        let repoRoot = findRepoRoot()
+        let repoRoot = findRepoRoot ()
         let fullPath = Path.Combine(repoRoot, filename)
         let content = File.ReadAllText(fullPath)
 
@@ -257,7 +260,7 @@ let ``examples follow learning progression`` () =
 
     // Basic examples should be shorter and simpler
     for basicFile in basicExamples do
-        let repoRoot = findRepoRoot()
+        let repoRoot = findRepoRoot ()
         let fullPath = Path.Combine(repoRoot, basicFile)
         let basicContent = File.ReadAllText(fullPath)
         let basicLines = basicContent.Split('\n').Length
@@ -267,7 +270,7 @@ let ``examples follow learning progression`` () =
 
     // Advanced examples can be longer and more complex
     for advancedFile in advancedExamples do
-        let repoRoot = findRepoRoot()
+        let repoRoot = findRepoRoot ()
         let fullPath = Path.Combine(repoRoot, advancedFile)
         let advancedContent = File.ReadAllText(fullPath)
 
@@ -285,7 +288,7 @@ let ``examples are well-commented and educational`` () =
           "examples/1-basics/03-arithmetic.teach" ]
 
     for filename in exampleFiles do
-        let repoRoot = findRepoRoot()
+        let repoRoot = findRepoRoot ()
         let fullPath = Path.Combine(repoRoot, filename)
         let content = File.ReadAllText(fullPath)
 
