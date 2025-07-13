@@ -27,7 +27,7 @@ let keywords =
     ["function"; "if"; "else"; "while"; "for"; "return"; "true"; "false"; "let"; "var"]
 
 let operators = 
-    ["+"; "-"; "*"; "/"; "="; "=="; "!="; "<"; ">"; "<="; ">="; "&&"; "||"; "!"]
+    ["+"; "-"; "*"; "/"; "%"; "="; "=="; "!="; "<"; ">"; "<="; ">="; "&&"; "||"; "!"]
 
 let tokenize (input: string) : Result<Token list, LexerError> =
     let rec tokenizeHelper (chars: char list) (line: int) (col: int) (acc: Token list) =
@@ -62,9 +62,9 @@ let tokenize (input: string) : Result<Token list, LexerError> =
         | '/' :: '/' :: rest ->
             let rec readComment chars acc =
                 match chars with
-                | '\n' :: rest -> (String.concat "" (List.rev acc), rest)
-                | '\r' :: '\n' :: rest -> (String.concat "" (List.rev acc), rest)
-                | '\r' :: rest -> (String.concat "" (List.rev acc), rest)
+                | '\n' :: rest -> (String.concat "" (List.rev acc), '\n' :: rest)
+                | '\r' :: '\n' :: rest -> (String.concat "" (List.rev acc), '\r' :: '\n' :: rest)
+                | '\r' :: rest -> (String.concat "" (List.rev acc), '\r' :: rest)
                 | [] -> (String.concat "" (List.rev acc), [])
                 | c :: rest -> readComment rest (string c :: acc)
             let (comment, remaining) = readComment rest []

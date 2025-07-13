@@ -144,6 +144,30 @@ let setupBuiltins () =
                     )
                 )
 
+    builtinFunctions.["ceil"] <-
+        fun args ->
+            match args with
+            | [ Number n ] -> Ok(Number(System.Math.Ceiling n))
+            | _ ->
+                Error(
+                    InvalidArguments(
+                        "ceil",
+                        "The ceil function needs exactly one number. Try: ceil(3.14) to get 4"
+                    )
+                )
+
+    builtinFunctions.["round"] <-
+        fun args ->
+            match args with
+            | [ Number n ] -> Ok(Number(System.Math.Round n))
+            | _ ->
+                Error(
+                    InvalidArguments(
+                        "round",
+                        "The round function needs exactly one number. Try: round(3.14) to get 3"
+                    )
+                )
+
     // String functions
     builtinFunctions.["length"] <-
         fun args ->
@@ -210,6 +234,18 @@ let setupBuiltins () =
                     InvalidArguments(
                         "toUpper",
                         "The toUpper function needs exactly one text string. Try: toUpper(\"hello\") to get \"HELLO\""
+                    )
+                )
+
+    builtinFunctions.["toLower"] <-
+        fun args ->
+            match args with
+            | [ String s ] -> Ok(String(s.ToLower()))
+            | _ ->
+                Error(
+                    InvalidArguments(
+                        "toLower",
+                        "The toLower function needs exactly one text string. Try: toLower(\"HELLO\") to get \"hello\""
                     )
                 )
 
@@ -301,6 +337,7 @@ let rec evaluateExpression (env: Environment) (expr: Expression) : Result<Value,
             | "-" -> Ok(Number(l - r))
             | "*" -> Ok(Number(l * r))
             | "/" -> if r = 0.0 then Error DivisionByZero else Ok(Number(l / r))
+            | "%" -> if r = 0.0 then Error DivisionByZero else Ok(Number(l % r))
             | "==" -> Ok(Boolean(l = r))
             | "!=" -> Ok(Boolean(l <> r))
             | "<" -> Ok(Boolean(l < r))
@@ -313,6 +350,10 @@ let rec evaluateExpression (env: Environment) (expr: Expression) : Result<Value,
             | "+" -> Ok(String(l + r))
             | "==" -> Ok(Boolean(l = r))
             | "!=" -> Ok(Boolean(l <> r))
+            | "<" -> Ok(Boolean(l < r))
+            | ">" -> Ok(Boolean(l > r))
+            | "<=" -> Ok(Boolean(l <= r))
+            | ">=" -> Ok(Boolean(l >= r))
             | _ -> Error(InvalidOperation op)
         | Ok(Boolean l), Ok(Boolean r) ->
             match op with
@@ -419,11 +460,8 @@ and executeStatement (env: Environment) (stmt: Statement) : Result<Value option,
     | Assignment(name, expr) ->
         match evaluateExpression env expr with
         | Ok value ->
-            if env.ContainsKey name then
-                env.[name] <- value
-                Ok None
-            else
-                Error (UndefinedVariable(name, None))
+            env.[name] <- value
+            Ok None
         | Error err -> Error err
     | LetDeclaration(name, expr) ->
         match evaluateExpression env expr with
