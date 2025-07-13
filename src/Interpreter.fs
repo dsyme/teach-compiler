@@ -132,6 +132,18 @@ let setupBuiltins () =
                     )
                 )
 
+    builtinFunctions.["floor"] <-
+        fun args ->
+            match args with
+            | [ Number n ] -> Ok(Number(System.Math.Floor n))
+            | _ ->
+                Error(
+                    InvalidArguments(
+                        "floor",
+                        "The floor function needs exactly one number. Try: floor(3.14) to get 3"
+                    )
+                )
+
     // String functions
     builtinFunctions.["length"] <-
         fun args ->
@@ -189,6 +201,18 @@ let setupBuiltins () =
                     )
                 )
 
+    builtinFunctions.["toUpper"] <-
+        fun args ->
+            match args with
+            | [ String s ] -> Ok(String(s.ToUpper()))
+            | _ ->
+                Error(
+                    InvalidArguments(
+                        "toUpper",
+                        "The toUpper function needs exactly one text string. Try: toUpper(\"hello\") to get \"HELLO\""
+                    )
+                )
+
     // Type conversion functions
     builtinFunctions.["toString"] <-
         fun args ->
@@ -232,6 +256,30 @@ let setupBuiltins () =
                     InvalidArguments(
                         "toNumber",
                         "The toNumber function needs exactly one string or number. Try: toNumber(\"42\") to get 42"
+                    )
+                )
+
+    builtinFunctions.["toBoolean"] <-
+        fun args ->
+            match args with
+            | [ String s ] ->
+                match s.ToLower() with
+                | "true" -> Ok(Boolean true)
+                | "false" -> Ok(Boolean false)
+                | _ ->
+                    Error(
+                        InvalidArguments(
+                            "toBoolean",
+                            sprintf "toBoolean: '%s' is not a valid boolean. Use \"true\" or \"false\"" s
+                        )
+                    )
+            | [ Number n ] -> Ok(Boolean(n <> 0.0))
+            | [ Boolean b ] -> Ok(Boolean b)
+            | _ ->
+                Error(
+                    InvalidArguments(
+                        "toBoolean",
+                        "The toBoolean function needs exactly one string, number, or boolean. Try: toBoolean(\"true\") or toBoolean(1)"
                     )
                 )
 
