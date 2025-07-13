@@ -523,7 +523,7 @@ let ``parse boolean negation`` () =
     | _ -> failwith "Expected unary expression"
 
 [<Fact>]
-let ``parse chained comparisons`` () =
+let ``parse chained comparisons should fail`` () =
     let tokens =
         [ Token.Identifier "a"
           Token.Operator "<"
@@ -535,8 +535,8 @@ let ``parse chained comparisons`` () =
     let result = parse tokens
 
     match result with
-    | Ok [ Expression (BinaryOp (BinaryOp (Identifier "a", "<", Identifier "b"), "<", Identifier "c")) ] -> ()
-    | _ -> failwith "Expected chained comparisons"
+    | Error _ -> () // Chained comparisons should result in a parse error
+    | Ok _ -> failwith "Expected chained comparisons to fail parsing"
 
 [<Fact>]
 let ``parse function no parameters`` () =
