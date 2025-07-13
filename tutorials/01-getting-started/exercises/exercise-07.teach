@@ -1,0 +1,24 @@
+// Exercise 7: Create a Story Program
+// Instructions: Write three functions and call them in order to tell a complete story
+// - beginning() - prints the start of a story
+// - middle() - prints what happens next
+// - ending() - prints how the story ends
+
+// A short story about [your topic]
+
+function beginning() {
+    // Print the opening of your story
+}
+
+function middle() {
+    // Print what happens in the middle
+}
+
+function ending() {
+    // Print how the story concludes
+}
+
+// Tell the complete story
+beginning();
+middle();
+ending();

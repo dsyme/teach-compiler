@@ -1,0 +1,16 @@
+// Exercise 6: Fix the Mistakes
+// Instructions: This program has several mistakes. Copy it to a file called `fix-me.teach` and correct all the errors
+// Hints:
+// - Check the quotes
+// - Check for missing semicolons  
+// - Check the capitalization
+// - Make sure the function gets called
+
+// This program has mistakes - can you fix them?
+function sayGoodbye() {
+    print('Goodbye!');
+    print("See you later!")
+    Print("Have a great day!");
+}
+
+// Missing function call here

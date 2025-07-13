@@ -1,0 +1,13 @@
+// Exercise 5: Add Comments
+// Instructions: Add helpful comments that explain:
+// - What the program does (at the top)
+// - What the function does
+// - What each print statement does
+
+function showMessages() {
+    print("Welcome to Teach!");
+    print("This is your second line.");
+    print("Programming is fun!");
+}
+
+showMessages();

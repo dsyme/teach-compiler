@@ -1,0 +1,14 @@
+// Exercise 2: Multiple Messages
+// Instructions: Create a program that prints exactly three different messages
+// Each message should be on its own line
+// Make the messages about something you enjoy (favorite food, hobby, etc.)
+
+function main() {
+    // Add your three print statements here
+    // Example:
+    // print("I love eating pizza!");
+    // print("My favorite hobby is drawing.");
+    // print("I enjoy listening to music.");
+}
+
+main();
