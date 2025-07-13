@@ -776,6 +776,51 @@ Consider exploring:
 - **Documentation**: Comments and explanations that help others understand code
 - **Best Practice**: Commonly accepted good techniques for writing code
 
+## Exercises
+
+Now it's time to apply what you've learned with these problem-solving exercises:
+
+### Exercise 1: Number Guessing Game
+Create a program that:
+- Generates a random number between 1 and 100
+- Asks the user to guess the number
+- Provides hints ("too high" or "too low")
+- Counts the number of guesses
+- Congratulates the user when they guess correctly
+
+### Exercise 2: Simple Calculator
+Build a calculator that:
+- Displays a menu of operations (+, -, *, /)
+- Takes two numbers as input
+- Performs the selected operation
+- Displays the result
+- Handles division by zero errors
+- Allows the user to perform multiple calculations
+
+### Exercise 3: Word Counter
+Create a program that:
+- Asks the user to enter a sentence
+- Counts the number of words in the sentence
+- Counts the number of characters (including spaces)
+- Counts the number of characters (excluding spaces)
+- Finds the longest word in the sentence
+
+### Exercise 4: Shopping List Manager
+Develop a program that:
+- Allows users to add items to a shopping list
+- Displays the current shopping list
+- Allows users to remove items from the list
+- Calculates the total number of items
+- Provides a menu system for easy navigation
+
+### Exercise 5: Grade Calculator
+Create a program that:
+- Asks for the number of students
+- For each student, collects their name and test scores
+- Calculates the average score for each student
+- Determines the letter grade based on the average
+- Displays a summary report of all students
+
 ## Practice Projects
 
 Try these increasingly complex projects to reinforce your learning:

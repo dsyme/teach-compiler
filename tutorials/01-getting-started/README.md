@@ -213,6 +213,43 @@ Use `//` for comments:
 print("This is code");  // This is also a comment
 ```
 
+## Examples
+
+Here are some basic examples to help you get started with Teach:
+
+### Example 1: Hello, World!
+```teach
+// Your first program in Teach!
+function main() {
+    print("Hello, World!");
+}
+
+main();
+```
+
+### Example 2: Multiple Print Statements
+```teach
+// A program that prints multiple lines
+function showMessages() {
+    print("Welcome to Teach!");
+    print("This is your second line.");
+    print("Programming is fun!");
+}
+
+showMessages();
+```
+
+### Example 3: Simple Comments
+```teach
+// This is a comment - it helps explain your code
+function example() {
+    print("This line will be executed");  // This is also a comment
+    // print("This line is commented out and won't run");
+}
+
+example();
+```
+
 ## Your Second Program: Personalized Greeting
 
 Let's create a slightly more complex program:

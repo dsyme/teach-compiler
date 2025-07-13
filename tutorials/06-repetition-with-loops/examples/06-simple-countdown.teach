@@ -1,18 +1,152 @@
-// Simple countdown example (without loops for now)
-// This demonstrates the concept until while loops are fully implemented
+// Advanced countdown example with loops and user interaction
+// This demonstrates multiple loop concepts and interactive features
 
 function countdown(n) {
-    if (n > 0) {
-        print("Count: " + toString(n));
-        countdown(n - 1);
-    } else {
-        print("Done!");
+    print("=== Countdown from " + toString(n) + " ===");
+    
+    // Use recursion to simulate a while loop until proper while loops are implemented
+    function countdownLoop(current) {
+        if (current > 0) {
+            print("Count: " + toString(current));
+            
+            // Add a visual countdown bar
+            let bar = "";
+            let i = 0;
+            function buildBar(remaining) {
+                if (remaining > 0) {
+                    bar = bar + "█";
+                    buildBar(remaining - 1);
+                } else {
+                    let j = current;
+                    function addSpaces(spacesLeft) {
+                        if (spacesLeft < n) {
+                            bar = bar + "░";
+                            addSpaces(spacesLeft + 1);
+                        }
+                    }
+                    addSpaces(current);
+                }
+            }
+            buildBar(current);
+            print("Progress: [" + bar + "]");
+            
+            countdownLoop(current - 1);
+        } else {
+            print("🎉 Countdown Complete! 🎉");
+        }
     }
+    
+    countdownLoop(n);
+}
+
+function multipleCountdowns() {
+    print("=== Multiple Countdowns Demo ===");
+    
+    let counts = [3, 5, 7]; // Multiple countdown values
+    let index = 0;
+    
+    function processCountdowns(currentIndex) {
+        if (currentIndex < 3) {
+            let currentCount = 0;
+            if (currentIndex == 0) {
+                currentCount = 3;
+            } else if (currentIndex == 1) {
+                currentCount = 5;
+            } else {
+                currentCount = 7;
+            }
+            
+            print("");
+            print("Starting countdown #" + toString(currentIndex + 1));
+            countdown(currentCount);
+            print("");
+            
+            processCountdowns(currentIndex + 1);
+        } else {
+            print("All countdowns completed!");
+        }
+    }
+    
+    processCountdowns(0);
+}
+
+function interactiveCountdown() {
+    print("=== Interactive Countdown ===");
+    print("Choose your countdown options:");
+    
+    let startNum = toNumber(input("Enter starting number (1-10): "));
+    if (startNum < 1 || startNum > 10) {
+        print("Invalid number! Using default of 5.");
+        startNum = 5;
+    }
+    
+    let showBars = input("Show progress bars? (yes/no): ");
+    let playSound = input("Play sound effects? (yes/no): ");
+    
+    function enhancedCountdown(n) {
+        function countLoop(current) {
+            if (current > 0) {
+                if (playSound == "yes") {
+                    print("🔊 BEEP! Count: " + toString(current));
+                } else {
+                    print("Count: " + toString(current));
+                }
+                
+                if (showBars == "yes") {
+                    let bar = "";
+                    function createBar(remaining) {
+                        if (remaining > 0) {
+                            bar = bar + "█";
+                            createBar(remaining - 1);
+                        } else {
+                            let spaces = n - current;
+                            function addSpaces(spacesLeft) {
+                                if (spacesLeft > 0) {
+                                    bar = bar + "░";
+                                    addSpaces(spacesLeft - 1);
+                                }
+                            }
+                            addSpaces(spaces);
+                        }
+                    }
+                    createBar(current);
+                    print("Progress: [" + bar + "]");
+                }
+                
+                countLoop(current - 1);
+            } else {
+                if (playSound == "yes") {
+                    print("🎺 TADA! 🎉 Countdown Complete! 🎉");
+                } else {
+                    print("🎉 Countdown Complete! 🎉");
+                }
+            }
+        }
+        countLoop(n);
+    }
+    
+    enhancedCountdown(startNum);
 }
 
 function main() {
-    print("=== Simple Countdown ===");
+    print("🚀 Advanced Countdown Program 🚀");
+    print("This program demonstrates various countdown techniques!");
+    print("");
+    
+    // Basic countdown
     countdown(5);
+    print("");
+    
+    // Multiple countdowns
+    multipleCountdowns();
+    print("");
+    
+    // Interactive countdown
+    interactiveCountdown();
+    print("");
+    
+    print("Thanks for using the Advanced Countdown Program!");
+    print("You've seen how loops can create repetitive patterns!");
 }
 
 main();
