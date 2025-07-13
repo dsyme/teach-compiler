@@ -80,7 +80,7 @@ dotnet run --project Teach.fsproj -- examples/hello.teach
 
 ## Language Features
 
-- **Variables**: Dynamic typing with assignment (`x = 10`)
+- **Variables**: Dynamic typing with `let` and `var` declarations (`let x = 10; var y = 20;`)
 - **Functions**: Function definitions with parameters and return values
 - **Control Structures**: 
   - If/else statements with boolean conditions

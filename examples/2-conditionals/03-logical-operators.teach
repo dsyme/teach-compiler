@@ -3,8 +3,8 @@
 
 function main() {
     // AND operator (&&)
-    age = 25;
-    hasLicense = true;
+    let age = 25;
+    let hasLicense = true;
     
     if (age >= 18 && hasLicense) {
         print("You can drive!");
@@ -13,8 +13,8 @@ function main() {
     }
     
     // OR operator (||)
-    isWeekend = true;
-    isVacation = false;
+    let isWeekend = true;
+    let isVacation = false;
     
     if (isWeekend || isVacation) {
         print("Time to relax!");
@@ -23,7 +23,7 @@ function main() {
     }
     
     // NOT operator (!)
-    isRaining = false;
+    let isRaining = false;
     
     if (!isRaining) {
         print("It's not raining - good day for a walk!");
@@ -32,9 +32,9 @@ function main() {
     }
     
     // Combining multiple operators
-    temperature = 22;
-    sunny = true;
-    windy = false;
+    let temperature = 22;
+    let sunny = true;
+    let windy = false;
     
     if (temperature > 20 && sunny && !windy) {
         print("Perfect day for outdoor activities!");
@@ -45,9 +45,9 @@ function main() {
     }
     
     // Using parentheses for complex conditions
-    score = 75;
-    extraCredit = 10;
-    passThreshold = 70;
+    let score = 75;
+    let extraCredit = 10;
+    let passThreshold = 70;
     
     if ((score + extraCredit) >= passThreshold && score >= 60) {
         print("You passed the test!");
