@@ -98,10 +98,11 @@ git clone https://github.com/githubnext/dsyme-swarm2.git
 cd dsyme-swarm2
 
 # Build the project
-dotnet build Teach.sln
+# Note: Test project configuration is currently being updated (see issue #78)
+dotnet build src/Teach.fsproj
 
-# Run tests (optional)
-dotnet test
+# Run tests (optional, once test project is configured)
+# dotnet test
 
 # Create release binaries
 ./scripts/build-release.sh
@@ -281,7 +282,7 @@ dotnet build
 dotnet test
 
 # Run the interpreter
-dotnet run --project Teach.fsproj -- --help
+dotnet run --project src/Teach.fsproj -- --help
 ```
 
 For more development information, see [BUILD.md](BUILD.md).

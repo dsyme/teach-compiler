@@ -35,30 +35,32 @@ The concepts in Teach are
 
 ### Building
 ```bash
-dotnet build Teach.sln
+# Build the main project (recommended until test project is configured)
+dotnet build src/Teach.fsproj
+
+# Build the full solution (requires test project configuration)
+# dotnet build Teach.sln
 ```
 
 ### Running Example Programs
 ```bash
-dotnet run --project Teach.fsproj -- examples/hello.teach
-dotnet run --project Teach.fsproj -- examples/calculator.teach
+dotnet run --project src/Teach.fsproj -- examples/hello.teach
+dotnet run --project src/Teach.fsproj -- examples/calculator.teach
 ```
 
 ### Running Tests
 ```bash
-# Run all tests
-dotnet test
+# Note: Test project configuration is currently being updated (see issue #78)
+# Once the test project is configured, you can run:
+# dotnet test
 
-# Run only example tests
-dotnet test --filter "FullyQualifiedName~ExampleTests"
-
-# Run example tests with script
+# For now, you can run the example validation script:
 ./run-example-tests.sh
 ```
 
 ### Interactive REPL
 ```bash
-dotnet run --project Teach.fsproj -- --interactive
+dotnet run --project src/Teach.fsproj -- --interactive
 ```
 
 For complete build and usage instructions, see [BUILD.md](BUILD.md).
@@ -75,7 +77,7 @@ main(); // Call the main function to execute the program
 
 *This example works with the current implementation! Try it by running:*
 ```bash
-dotnet run --project Teach.fsproj -- examples/hello.teach
+dotnet run --project src/Teach.fsproj -- examples/hello.teach
 ```
 
 ## Language Features
