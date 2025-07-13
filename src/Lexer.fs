@@ -27,7 +27,7 @@ let keywords =
     ["function"; "if"; "else"; "while"; "for"; "return"; "true"; "false"; "let"; "var"]
 
 let operators = 
-    ["+"; "-"; "*"; "/"; "="; "=="; "!="; "<"; ">"; "<="; ">="; "&&"; "||"; "!"]
+    ["&&"; "||"; "<="; ">="; "=="; "!="; "+"; "-"; "*"; "/"; "="; "<"; ">"; "!"]
 
 let tokenize (input: string) : Result<Token list, LexerError> =
     let rec tokenizeHelper (chars: char list) (line: int) (col: int) (acc: Token list) =
@@ -108,18 +108,16 @@ let tokenize (input: string) : Result<Token list, LexerError> =
                 else Identifier id
             tokenizeHelper remaining line (col + id.Length) (token :: acc)
         | c :: rest ->
-            let rec readOperator chars acc =
-                match chars with
-                | c :: rest when List.contains (List.rev (c :: acc) |> List.toArray |> System.String) operators ->
-                    readOperator rest (c :: acc)
-                | _ -> 
-                    let op = List.rev acc |> List.toArray |> System.String
-                    if List.contains op operators then (op, chars)
-                    else (List.rev acc |> List.tail |> List.rev |> List.toArray |> System.String, List.head acc :: chars)
-            let (op, remaining) = readOperator (c :: rest) []
-            if List.contains op operators then
+            // Try to match the longest possible operator first
+            let rec tryMatchOperator chars =
+                let remainingChars = chars |> List.toArray |> System.String
+                operators
+                |> List.tryFind (fun op -> remainingChars.StartsWith(op))
+                |> Option.map (fun op -> (op, chars |> List.skip op.Length))
+            match tryMatchOperator (c :: rest) with
+            | Some (op, remaining) ->
                 tokenizeHelper remaining line (col + op.Length) (Operator op :: acc)
-            else
+            | None ->
                 Error (UnexpectedCharacter (c, line, col))
     
     tokenizeHelper (input.ToCharArray() |> Array.toList) 1 0 []
