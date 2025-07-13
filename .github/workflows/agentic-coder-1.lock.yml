@@ -111,7 +111,10 @@ jobs:
           
           If you can't find any suitable issues or or pull requests to work on, just exit.
           
-          Then perform all the steps to complete the issue or pull request. You can read code, search the web and use other tools to help you understand the project and its requirements. You can also use the GitHub MCP tools. If appropriate, create a pull request with your changes. Include a "Fixes #ISSUE-NUMBER" note in the pull request description.
+          Then perform all the steps to complete the issue or pull request. You can read code, search the web and use other tools to help you understand the project and its requirements. You can also use the GitHub MCP tools.
+          
+          - If appropriate, create a pull request with your changes. If you write tests, documentation or other non-code changes, you can also create a pull request with those changes. Do not forget to create the pull request if needed!
+          - If appropriate include "Fixes #ISSUE-NUMBER" \*note in the pull request description.
           
           If you succeed with your work, add a new comment to the issue or pull request with exactly "STATUS: SUCCESS BY ${{ github.workflow }}". If you don't succeed in solving the issue or pull request, or hit an error, add a new comment with exactly "STATUS: CLAIM RELEASED BY ${{ github.workflow }}".
           
