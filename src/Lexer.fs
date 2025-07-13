@@ -75,6 +75,7 @@ let tokenize (input: string) : Result<Token list, LexerError> =
                 | '"' :: rest -> Ok (String.concat "" (List.rev acc), rest)
                 | '\\' :: 'n' :: rest -> readString rest ("\n" :: acc)
                 | '\\' :: 't' :: rest -> readString rest ("\t" :: acc)
+                | '\\' :: 'r' :: rest -> readString rest ("\r" :: acc)
                 | '\\' :: '\\' :: rest -> readString rest ("\\" :: acc)
                 | '\\' :: '"' :: rest -> readString rest ("\"" :: acc)
                 | [] -> Error (UnterminatedString (line, col))
