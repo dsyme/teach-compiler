@@ -1,0 +1,12 @@
+// Test comment scenarios that might cause issues
+let x = 5 + // comment between operands
+    3;
+print(x);
+
+// Test with function call
+print(x + 2); // comment after function call
+
+// Test with multiple comments
+let y = 10 // first comment
+    - 2; // second comment
+print(y);

@@ -279,6 +279,43 @@ main();
 
 In Tutorial 3, you'll learn about functions - a powerful way to organize your code and make it reusable. Functions will allow you to create your own custom operations that work with the variables you've learned about here.
 
+## Exercises
+
+Ready to practice? Try these exercises to reinforce your understanding of variables and data types:
+
+### Exercise 1: Personal Profile
+Create a program that stores and displays your personal information:
+- Your name (string)
+- Your age (number)
+- Your favorite color (string)
+- Whether you like programming (boolean)
+
+Display all this information in a formatted way.
+
+### Exercise 2: Simple Math
+Create variables for two numbers and perform all four basic operations (addition, subtraction, multiplication, division). Display the results with descriptive messages.
+
+### Exercise 3: Shopping List
+Create variables for three items you want to buy and their prices. Calculate and display:
+- Individual item costs
+- Total cost of all items
+- Average price per item
+
+### Exercise 4: Temperature Converter
+Create a program that converts temperatures:
+- Store a temperature in Celsius
+- Convert it to Fahrenheit using the formula: F = (C * 9/5) + 32
+- Display both temperatures with appropriate labels
+
+### Exercise 5: Story Generator
+Create variables for different parts of a simple story:
+- Character name
+- Setting (place)
+- Action (verb)
+- Object (noun)
+
+Use these variables to create and display a short story.
+
 ## Practice Time!
 
 Try modifying the examples above and create your own programs using variables. Experiment with different data types and operations to get comfortable with these concepts before moving on to the next tutorial.

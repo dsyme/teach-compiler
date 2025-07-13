@@ -1,0 +1,3 @@
+// Test problematic comment scenarios
+let x = 5 +; // Comment after incomplete expression
+print(x);
