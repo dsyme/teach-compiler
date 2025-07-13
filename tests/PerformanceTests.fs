@@ -3,9 +3,20 @@ module Teach.Tests.PerformanceTests
 open Xunit
 open FsUnit.Xunit
 open System.Diagnostics
+open System.IO
 open Teach.Lexer
 open Teach.Parser
 open Teach.Interpreter
+
+let captureConsoleOutput (action: unit -> unit) : string =
+    let originalOut = System.Console.Out
+    let stringWriter = new StringWriter()
+    try
+        System.Console.SetOut(stringWriter)
+        action ()
+        stringWriter.ToString().Trim()
+    finally
+        System.Console.SetOut(originalOut)
 
 let measureTime (action: unit -> 'a) =
     let stopwatch = Stopwatch.StartNew()
@@ -81,7 +92,12 @@ main();
     | Ok tokens ->
         match parse tokens with
         | Ok program ->
-            let (result, timeMs) = measureTime (fun () -> interpret program)
+            let (result, timeMs) = measureTime (fun () -> 
+                captureConsoleOutput (fun () -> 
+                    match interpret program with
+                    | Ok _ -> ()
+                    | Error err -> failwithf "Interpreter failed on fibonacci: %A" err) |> ignore
+                Ok ())
             
             match result with
             | Ok _ -> 
@@ -108,7 +124,12 @@ main();
     | Ok tokens ->
         match parse tokens with
         | Ok program ->
-            let (result, timeMs) = measureTime (fun () -> interpret program)
+            let (result, timeMs) = measureTime (fun () -> 
+                captureConsoleOutput (fun () -> 
+                    match interpret program with
+                    | Ok _ -> ()
+                    | Error err -> failwithf "Interpreter failed on large loop: %A" err) |> ignore
+                Ok ())
             
             match result with
             | Ok _ -> 
@@ -135,7 +156,12 @@ main();
     | Ok tokens ->
         match parse tokens with
         | Ok program ->
-            let (result, timeMs) = measureTime (fun () -> interpret program)
+            let (result, timeMs) = measureTime (fun () -> 
+                captureConsoleOutput (fun () -> 
+                    match interpret program with
+                    | Ok _ -> ()
+                    | Error err -> failwithf "Interpreter failed on string operations: %A" err) |> ignore
+                Ok ())
             
             match result with
             | Ok _ -> 
@@ -227,7 +253,12 @@ main();
         
         match parseResult with
         | Ok program ->
-            let (interpretResult, interpretTimeMs) = measureTime (fun () -> interpret program)
+            let (interpretResult, interpretTimeMs) = measureTime (fun () -> 
+                captureConsoleOutput (fun () -> 
+                    match interpret program with
+                    | Ok _ -> ()
+                    | Error err -> failwithf "Interpreter failed on comprehensive program: %A" err) |> ignore
+                Ok ())
             
             match interpretResult with
             | Ok _ -> 
