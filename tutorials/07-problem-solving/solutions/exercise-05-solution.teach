@@ -31,8 +31,8 @@ function main() {
             addStudySession();
         } else if (choice == "stats") {
             showStudyStatistics(mathTime, mathSessions, mathEffectiveness, 
-                                 scienceTime, scienceSessions, scienceEffectiveness,
-                                 historyTime, historySessions, historyEffectiveness);
+                                     scienceTime, scienceSessions, scienceEffectiveness,
+                                     historyTime, historySessions, historyEffectiveness);
         } else if (choice == "goal") {
             dailyGoal = setStudyGoal();
         } else if (choice == "progress") {

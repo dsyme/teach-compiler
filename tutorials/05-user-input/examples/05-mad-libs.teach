@@ -27,7 +27,8 @@ function main() {
     print("🌟 THE AMAZING ADVENTURE OF " + heroName + " 🌟");
     print("");
     print("Once upon a time, there was a " + adjective1 + " hero named " + heroName + ".");
-    print("Unlike other heroes, " + heroName + " had the amazing ability to talk to every " + animal + " in " + place + ".");
+    print("Unlike other heroes, " + heroName + " had the amazing ability to talk to every " + 
+          animal + " in " + place + ".");
     print("");
     print("One day, while " + heroName + " was trying to " + verb1 + ", a magical " + animal + " appeared!");
     print("The " + animal + " said, 'Help! Someone has stolen all the " + food + " in the kingdom!'");
@@ -35,11 +36,14 @@ function main() {
     print(heroName + " gasped. 'That's terrible! How much " + food + " was stolen?'");
     print("'Exactly " + toString(number) + " pounds of " + food + "!' cried the " + adjective2 + " " + animal + ".");
     print("");
-    print("Without hesitation, " + heroName + " jumped on a " + color + " " + animal + " and began to " + verb2 + " towards the villain's hideout.");
-    print("After an epic battle involving lots of " + verb1 + "ing and " + verb2 + "ing, " + heroName + " defeated the villain!");
+    print("Without hesitation, " + heroName + " jumped on a " + color + " " + animal + 
+          " and began to " + verb2 + " towards the villain's hideout.");
+    print("After an epic battle involving lots of " + verb1 + "ing and " + verb2 + "ing, " + 
+          heroName + " defeated the villain!");
     print("");
     print("All the " + food + " was returned to the kingdom, and everyone celebrated by learning to " + verb1 + ".");
-    print("The " + adjective1 + " hero " + heroName + " was declared the most " + adjective2 + " hero in all of " + place + "!");
+    print("The " + adjective1 + " hero " + heroName + " was declared the most " + adjective2 + 
+          " hero in all of " + place + "!");
     print("");
     print("And they all lived " + adjective1 + "ly ever after!");
     print("");
