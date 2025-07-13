@@ -1,0 +1,25 @@
+// Exercise 2: Sum Calculator
+// Write a program that calculates the sum of numbers from 1 to N (where N is entered by the user)
+
+// Your task:
+// 1. Ask the user for a positive number N
+// 2. Use a while loop to calculate the sum of numbers from 1 to N
+// 3. Show the running total as you add each number
+// 4. Display the final sum
+
+// Example output:
+// Enter a positive number: 5
+// Calculating sum from 1 to 5:
+// Adding 1, total: 1
+// Adding 2, total: 3
+// Adding 3, total: 6
+// Adding 4, total: 10
+// Adding 5, total: 15
+// Final sum: 15
+
+// TODO: Write your solution here
+function main() {
+    // Your code goes here
+}
+
+main();

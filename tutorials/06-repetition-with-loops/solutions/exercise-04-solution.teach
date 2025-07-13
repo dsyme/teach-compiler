@@ -1,0 +1,44 @@
+// Solution for Exercise 4: Countdown Timer
+// This solution demonstrates countdown loops with input validation
+
+function main() {
+    print("=== Countdown Timer ===");
+    
+    // Get starting number from user
+    let startNumber = toNumber(input("Enter starting number for countdown: "));
+    
+    // Input validation
+    if (startNumber < 0) {
+        print("Cannot countdown from negative numbers!");
+        return;
+    }
+    
+    if (startNumber == 0) {
+        print("Already at zero!");
+        return;
+    }
+    
+    // Perform countdown
+    print("Starting countdown:");
+    
+    let current = startNumber;
+    while (current >= 0) {
+        print(toString(current));
+        
+        if (current == 0) {
+            break; // Exit before decrementing
+        }
+        
+        current = current - 1;
+    }
+    
+    print("Time's up!");
+    
+    // Bonus: Show summary
+    print("");
+    print("Countdown completed!");
+    print("Started from: " + toString(startNumber));
+    print("Total steps: " + toString(startNumber + 1));
+}
+
+main();

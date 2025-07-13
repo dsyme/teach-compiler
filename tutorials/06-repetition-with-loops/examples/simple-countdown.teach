@@ -1,0 +1,18 @@
+// Simple countdown example (without loops for now)
+// This demonstrates the concept until while loops are fully implemented
+
+function countdown(n) {
+    if (n > 0) {
+        print("Count: " + toString(n));
+        countdown(n - 1);
+    } else {
+        print("Done!");
+    }
+}
+
+function main() {
+    print("=== Simple Countdown ===");
+    countdown(5);
+}
+
+main();

@@ -1,0 +1,28 @@
+// Solution for Exercise 1: Number Printer
+// This solution demonstrates basic while loop with user input
+
+function main() {
+    print("=== Number Printer ===");
+    
+    // Get number from user
+    let n = toNumber(input("Enter a positive number: "));
+    
+    // Input validation
+    if (n <= 0) {
+        print("Please enter a positive number!");
+        return;
+    }
+    
+    // Print numbers from 1 to n
+    print("Printing numbers from 1 to " + toString(n) + ":");
+    
+    let current = 1;
+    while (current <= n) {
+        print(toString(current));
+        current = current + 1;
+    }
+    
+    print("Done!");
+}
+
+main();

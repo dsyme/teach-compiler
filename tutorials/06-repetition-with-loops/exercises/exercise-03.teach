@@ -1,0 +1,30 @@
+// Exercise 3: Even Number Finder
+// Write a program that finds and prints all even numbers between 1 and 50
+
+// Your task:
+// 1. Use a while loop to go through numbers 1 to 50
+// 2. Check if each number is even (use the modulo operator %)
+// 3. Print only the even numbers
+// 4. Count how many even numbers you found
+// 5. Display the total count at the end
+
+// Example output:
+// Finding even numbers between 1 and 50:
+// 2
+// 4
+// 6
+// 8
+// 10
+// ...
+// 48
+// 50
+// Found 25 even numbers.
+
+// Hint: A number is even if number % 2 == 0
+
+// TODO: Write your solution here
+function main() {
+    // Your code goes here
+}
+
+main();

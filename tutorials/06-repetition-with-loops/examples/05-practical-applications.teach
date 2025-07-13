@@ -1,0 +1,166 @@
+// Practical applications - real-world uses of loops
+// This example shows how loops solve real problems
+
+function main() {
+    print("=== Practical Loop Applications ===");
+    print("");
+    
+    // Example 1: Multiplication table
+    print("1. Multiplication Table:");
+    let tableNumber = 7;
+    let multiplier = 1;
+    
+    print("Multiplication table for " + toString(tableNumber) + ":");
+    while (multiplier <= 10) {
+        let result = tableNumber * multiplier;
+        print(toString(tableNumber) + " × " + toString(multiplier) + " = " + toString(result));
+        multiplier = multiplier + 1;
+    }
+    print("");
+    
+    // Example 2: Grade calculator
+    print("2. Grade Calculator:");
+    let totalPoints = 0;
+    let examCount = 0;
+    let maxExams = 4;
+    
+    // Simulate exam scores
+    let exam1 = 85;
+    let exam2 = 92;
+    let exam3 = 78;
+    let exam4 = 88;
+    
+    print("Processing exam scores:");
+    while (examCount < maxExams) {
+        let score = 0;
+        
+        // Simulate getting different scores
+        if (examCount == 0) {
+            score = exam1;
+        } else if (examCount == 1) {
+            score = exam2;
+        } else if (examCount == 2) {
+            score = exam3;
+        } else {
+            score = exam4;
+        }
+        
+        totalPoints = totalPoints + score;
+        examCount = examCount + 1;
+        
+        print("Exam " + toString(examCount) + ": " + toString(score) + " points");
+    }
+    
+    let average = totalPoints / maxExams;
+    print("Average score: " + toString(average));
+    
+    if (average >= 90) {
+        print("Grade: A - Excellent!");
+    } else if (average >= 80) {
+        print("Grade: B - Good job!");
+    } else if (average >= 70) {
+        print("Grade: C - Satisfactory");
+    } else if (average >= 60) {
+        print("Grade: D - Needs improvement");
+    } else {
+        print("Grade: F - Must retake");
+    }
+    print("");
+    
+    // Example 3: Simple inventory system
+    print("3. Inventory Counter:");
+    let itemCount = 0;
+    let item = 1;
+    let maxItems = 6;
+    
+    print("Checking inventory:");
+    while (item <= maxItems) {
+        // Simulate item availability (some items in stock, some not)
+        let inStock = (item % 2 == 1); // Odd items are in stock
+        
+        if (inStock) {
+            itemCount = itemCount + 1;
+            print("Item " + toString(item) + ": IN STOCK");
+        } else {
+            print("Item " + toString(item) + ": OUT OF STOCK");
+        }
+        
+        item = item + 1;
+    }
+    
+    print("Total items in stock: " + toString(itemCount));
+    
+    if (itemCount < maxItems / 2) {
+        print("Warning: Low inventory! Need to restock.");
+    } else {
+        print("Inventory levels are good.");
+    }
+    print("");
+    
+    // Example 4: Password strength checker
+    print("4. Password Strength Checker:");
+    let password = "MyPass123!";
+    let position = 0;
+    let length = 10; // Length of password
+    
+    let hasNumber = false;
+    let hasUpper = false;
+    let hasLower = false;
+    let hasSpecial = false;
+    
+    print("Analyzing password: " + password);
+    
+    while (position < length) {
+        print("Checking position " + toString(position + 1) + "...");
+        
+        // Simulate character checking (in real code, you'd check actual characters)
+        if (position == 6 || position == 7 || position == 8) { // Positions with numbers
+            hasNumber = true;
+            print("  Found number");
+        }
+        
+        if (position == 0 || position == 2) { // Positions with uppercase
+            hasUpper = true;
+            print("  Found uppercase letter");
+        }
+        
+        if (position == 1 || position == 3 || position == 4 || position == 5) { // Lowercase positions
+            hasLower = true;
+            print("  Found lowercase letter");
+        }
+        
+        if (position == 9) { // Special character position
+            hasSpecial = true;
+            print("  Found special character");
+        }
+        
+        position = position + 1;
+    }
+    
+    print("Password analysis complete:");
+    print("  Has numbers: " + toString(hasNumber));
+    print("  Has uppercase: " + toString(hasUpper));
+    print("  Has lowercase: " + toString(hasLower));
+    print("  Has special chars: " + toString(hasSpecial));
+    print("  Length: " + toString(length));
+    
+    let strength = 0;
+    if (hasNumber) strength = strength + 1;
+    if (hasUpper) strength = strength + 1;
+    if (hasLower) strength = strength + 1;
+    if (hasSpecial) strength = strength + 1;
+    if (length >= 8) strength = strength + 1;
+    
+    if (strength >= 4) {
+        print("Password strength: STRONG");
+    } else if (strength >= 3) {
+        print("Password strength: MEDIUM");
+    } else {
+        print("Password strength: WEAK");
+    }
+    
+    print("");
+    print("All practical examples completed!");
+}
+
+main();
