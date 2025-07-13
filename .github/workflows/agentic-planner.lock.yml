@@ -74,6 +74,8 @@ jobs:
           
           ## Job Description
           
+          0. If a label "${{ github.workflow }}" doesn't exist in the repository, create it. This will be used to label issues and pull requests that you work on. You can list or search labels using the `gh label list` command.
+          
           
           Your job is to act as an agentic planner for the GitHub repository `${{ env.GITHUB_REPOSITORY }}`.
           

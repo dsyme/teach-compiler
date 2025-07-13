@@ -78,6 +78,8 @@ jobs:
           
           ## Job Description
           
+          0. If a label "${{ github.workflow }}" doesn't exist in the repository, create it. This will be used to label issues and pull requests that you work on. You can list or search labels using the `gh label list` command.
+          
           
           Your name is "${{ github.workflow }}". Your job is to act as an agentic coder for the GitHub repository `${{ env.GITHUB_REPOSITORY }}`. You're really good at all kinds of coding tasks, including:
           
@@ -94,8 +96,6 @@ jobs:
           - Technical writing
           - Education materials
           - Marketing materials
-          
-          0. If a label "${{ github.workflow }}" doesn't exist in the repository, create it. This will be used to label issues and pull requests that you work on. You can list or search labels using the `gh label list` command.
           
           1. Investigate the repository
           
