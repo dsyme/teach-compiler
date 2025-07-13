@@ -1,0 +1,67 @@
+# Site settings
+title: "Teach Programming Language"
+description: "A simple programming language designed for educational purposes"
+baseurl: "/dsyme-swarm2"
+url: "https://githubnext.github.io"
+
+# Build settings
+markdown: kramdown
+highlighter: rouge
+theme: minima
+
+# Plugins
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+# Navigation
+nav_links:
+  - title: "Home"
+    url: "/"
+  - title: "Getting Started"
+    url: "/getting-started/"
+  - title: "Tutorials"
+    url: "/tutorials/"
+  - title: "Reference"
+    url: "/reference/"
+  - title: "Examples"
+    url: "/examples/"
+  - title: "Installation"
+    url: "/installation/"
+
+# Collections
+collections:
+  tutorials:
+    output: true
+    permalink: /:collection/:name/
+
+# Exclude from processing
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+
+# Syntax highlighting
+kramdown:
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    css_class: 'highlight'
+    span:
+      line_numbers: false
+    block:
+      line_numbers: true
+      start_line: 1
+
+# SEO
+twitter:
+  username: github
+  card: summary
+
+github:
+  username: githubnext
+  repository_name: dsyme-swarm2
