@@ -7,7 +7,7 @@ open Teach.Parser
 open Teach.Interpreter
 
 type Arguments =
-    | [<MainCommand; Last>] File of string
+    | [<MainCommand>] File of string
     | [<AltCommandLine("-i")>] Interactive
     | [<AltCommandLine("-v")>] Verbose
     
@@ -168,23 +168,28 @@ let repl () =
 let run (args: string array) =
     let parser = ArgumentParser.Create<Arguments>(programName = "teach")
     
-    try
-        let results = parser.Parse(args)
-        
-        if results.Contains Interactive then
-            repl ()
-        elif results.Contains File then
-            let filename = results.GetResult File
-            let verbose = results.Contains Verbose
-            executeFile filename verbose
-        else
-            printfn "%s" (parser.PrintUsage())
-            0
-    with
-    | :? ArguParseException as ex ->
-        printError ex.Message
+    // Handle help explicitly before parsing
+    if args.Length > 0 && (args.[0] = "--help" || args.[0] = "-h") then
         printfn "%s" (parser.PrintUsage())
-        1
-    | ex ->
-        printError ex.Message
-        1
+        0
+    else
+        try
+            let results = parser.Parse(args)
+            
+            if results.Contains Interactive then
+                repl ()
+            elif results.Contains File then
+                let filename = results.GetResult File
+                let verbose = results.Contains Verbose
+                executeFile filename verbose
+            else
+                printfn "%s" (parser.PrintUsage())
+                0
+        with
+        | :? ArguParseException as ex ->
+            printError ex.Message
+            printfn "%s" (parser.PrintUsage())
+            1
+        | ex ->
+            printError ex.Message
+            1
