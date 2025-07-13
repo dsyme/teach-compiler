@@ -1,0 +1,36 @@
+// Exercise 4: Recipe Calculator
+// TODO: Calculate ingredient amounts for different serving sizes
+
+function main() {
+    print("=== Recipe Calculator ===");
+    print("Original recipe serves 4 people");
+    print("");
+    
+    // Original recipe for 4 people
+    let originalServings = 4;
+    let flour = 2.0;        // cups
+    let sugar = 1.5;        // cups  
+    let eggs = 3;           // whole eggs
+    let butter = 0.5;       // cups
+    
+    print("Original recipe ingredients:");
+    print("Flour: " + toString(flour) + " cups");
+    print("Sugar: " + toString(sugar) + " cups");
+    print("Eggs: " + toString(eggs) + " eggs");
+    print("Butter: " + toString(butter) + " cups");
+    print("");
+    
+    // TODO: Calculate ingredients needed for 6 people
+    let newServings = 6;
+    
+    // TODO: Calculate the scaling factor (newServings / originalServings)
+    // TODO: Multiply each ingredient by the scaling factor
+    // TODO: Store results in new variables (flourFor6, sugarFor6, etc.)
+    // TODO: Print the new recipe amounts
+    
+    print("Recipe for " + toString(newServings) + " people:");
+    // Add your calculations and print statements here
+    
+}
+
+main();

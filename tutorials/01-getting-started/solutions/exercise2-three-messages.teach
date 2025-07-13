@@ -1,0 +1,10 @@
+// Solution to Exercise 2: Multiple Messages
+// This program prints three different messages about things I enjoy
+
+function main() {
+    print("I love eating chocolate ice cream!");
+    print("My favorite hobby is playing guitar.");
+    print("I enjoy reading science fiction books.");
+}
+
+main();

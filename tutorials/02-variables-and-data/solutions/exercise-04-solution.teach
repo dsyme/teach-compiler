@@ -1,0 +1,43 @@
+// Exercise 4 Solution: Recipe Calculator
+
+function main() {
+    print("=== Recipe Calculator ===");
+    print("Original recipe serves 4 people");
+    print("");
+    
+    // Original recipe for 4 people
+    let originalServings = 4;
+    let flour = 2.0;        // cups
+    let sugar = 1.5;        // cups  
+    let eggs = 3;           // whole eggs
+    let butter = 0.5;       // cups
+    
+    print("Original recipe ingredients:");
+    print("Flour: " + toString(flour) + " cups");
+    print("Sugar: " + toString(sugar) + " cups");
+    print("Eggs: " + toString(eggs) + " eggs");
+    print("Butter: " + toString(butter) + " cups");
+    print("");
+    
+    // Calculate ingredients needed for 6 people
+    let newServings = 6;
+    
+    // Calculate the scaling factor
+    let scalingFactor = newServings / originalServings;
+    
+    // Multiply each ingredient by the scaling factor
+    let flourFor6 = flour * scalingFactor;
+    let sugarFor6 = sugar * scalingFactor;
+    let eggsFor6 = eggs * scalingFactor;
+    let butterFor6 = butter * scalingFactor;
+    
+    // Print the new recipe amounts
+    print("Recipe for " + toString(newServings) + " people:");
+    print("Scaling factor: " + toString(scalingFactor));
+    print("Flour: " + toString(flourFor6) + " cups");
+    print("Sugar: " + toString(sugarFor6) + " cups");
+    print("Eggs: " + toString(eggsFor6) + " eggs");
+    print("Butter: " + toString(butterFor6) + " cups");
+}
+
+main();

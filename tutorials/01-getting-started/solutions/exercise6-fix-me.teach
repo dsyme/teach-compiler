@@ -1,0 +1,11 @@
+// Solution to Exercise 6: Fix the Mistakes
+// This program says goodbye in multiple ways
+
+function sayGoodbye() {
+    print("Goodbye!");           // Fixed: Changed single quotes to double quotes
+    print("See you later!");     // Fixed: Added missing semicolon
+    print("Have a great day!");  // Fixed: Changed "Print" to "print" (lowercase)
+}
+
+// Fixed: Added the missing function call
+sayGoodbye();

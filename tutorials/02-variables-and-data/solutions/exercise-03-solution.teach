@@ -1,0 +1,32 @@
+// Exercise 3 Solution: String Building Challenge
+
+function main() {
+    // Given word variables
+    let adjective1 = "amazing";
+    let adjective2 = "difficult";  
+    let noun1 = "programming";
+    let noun2 = "student";
+    let verb = "learns";
+    
+    print("=== String Building Challenge ===");
+    
+    // Build and print sentences
+    
+    // Sentence 1: "Programming is amazing!"
+    let sentence1 = noun1 + " is " + adjective1 + "!";
+    print("Sentence 1: " + sentence1);
+    
+    // Sentence 2: "The student learns programming."
+    let sentence2 = "The " + noun2 + " " + verb + " " + noun1 + ".";
+    print("Sentence 2: " + sentence2);
+    
+    // Sentence 3: "Amazing programming is difficult."
+    let sentence3 = adjective1 + " " + noun1 + " is " + adjective2 + ".";
+    print("Sentence 3: " + sentence3);
+    
+    // Creative sentence using multiple variables
+    let sentence4 = "Every " + adjective1 + " " + noun2 + " " + verb + " that " + noun1 + " can be " + adjective2 + ".";
+    print("Creative sentence: " + sentence4);
+}
+
+main();

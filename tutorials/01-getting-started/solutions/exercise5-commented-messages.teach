@@ -1,0 +1,21 @@
+// Solution to Exercise 5: Add Comments
+// This program displays multiple encouraging messages
+// Each message is printed on its own line
+
+// Define a function to display welcome messages
+function showMessages() {
+    // Print a welcoming message to new programmers
+    print("Welcome to the world of programming!");
+    
+    // Encourage students that today is perfect for learning
+    print("Today is a great day to learn something new.");
+    
+    // Emphasize that we're learning together
+    print("Let's start our coding journey together.");
+    
+    // Remind students that everyone starts as a beginner
+    print("Remember: every expert was once a beginner!"); // This is an inline comment
+}
+
+// Call the function to display all messages
+showMessages();

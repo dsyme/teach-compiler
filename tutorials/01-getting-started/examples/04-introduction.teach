@@ -1,0 +1,13 @@
+// A program that introduces someone
+// This demonstrates creating and calling your own function
+
+function introduction() {
+    print("Hi! Let me introduce myself:");
+    print("My name is Alex");
+    print("I am 16 years old");
+    print("My favorite hobby is reading books");
+    print("I'm excited to learn programming!");
+}
+
+// Call the function to run the introduction
+introduction();

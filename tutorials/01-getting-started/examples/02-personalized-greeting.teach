@@ -1,0 +1,8 @@
+// A program that greets someone by name
+function greetPerson() {
+    print("Hello, Alice!");
+    print("Welcome to programming!");
+    print("I hope you enjoy learning Teach.");
+}
+
+greetPerson();

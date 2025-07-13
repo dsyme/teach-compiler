@@ -1,0 +1,20 @@
+// This program demonstrates how to use comments effectively
+// Comments help explain what your code does
+
+// Define a function to display a welcome message
+function welcomeMessage() {
+    // Print the main welcome message
+    print("Welcome to Teach Programming!");
+    
+    // Print some encouraging words
+    print("You're about to learn something amazing!");
+    
+    // Print a final message
+    print("Let's get started!"); // This comment is at the end of a line
+}
+
+// Call the function to display the welcome message
+welcomeMessage();
+
+// Remember: Good comments explain WHY you're doing something,
+// not just WHAT you're doing
