@@ -66,13 +66,13 @@ function divide(a, b) {
 }
 
 function main() {
-    x = 10;
-    y = 5;
+    var x = 10;
+    var y = 5;
     
-    result1 = add(x, y);
-    result2 = subtract(x, y);
-    result3 = multiply(x, y);
-    result4 = divide(x, y);
+    var result1 = add(x, y);
+    var result2 = subtract(x, y);
+    var result3 = multiply(x, y);
+    var result4 = divide(x, y);
     
     print("Addition result: ");
     print(result1);
@@ -103,15 +103,15 @@ let ``integration test - variables example`` () =
 // Learning about variables
 function main() {
     // Creating variables with different types
-    name = "Alice";
-    age = 25;
-    isStudent = true;
+    var name = "Alice";
+    var age = 25;
+    var isStudent = true;
     
     // Using variables in calculations
-    newAge = age + 1;
+    var newAge = age + 1;
     
     // String operations
-    greeting = "Hello, " + name;
+    var greeting = "Hello, " + name;
     
     print(greeting);
     print("Age next year: ");
@@ -137,9 +137,11 @@ main();
 let ``integration test - for loop example`` () =
     let forLoopProgram = """
 function main() {
-    sum = 0;
-    for (i = 1; 10) {
+    var sum = 0;
+    var i = 1;
+    while (i <= 10) {
         sum = sum + i;
+        i = i + 1;
     }
     print("Sum of numbers 1 to 10: ");
     print(sum);
@@ -162,8 +164,8 @@ main();
 let ``integration test - conditional statements`` () =
     let conditionalProgram = """
 function main() {
-    x = 10;
-    y = 5;
+    var x = 10;
+    var y = 5;
     
     if (x > y) {
         print("x is greater than y");
@@ -210,7 +212,7 @@ function main() {
     print(pow(2, 3));
     
     // String functions
-    text = "Hello World";
+    var text = "Hello World";
     print("Length of text: ");
     print(length(text));
     

@@ -144,6 +144,30 @@ let setupBuiltins () =
                     )
                 )
 
+    builtinFunctions.["ceil"] <-
+        fun args ->
+            match args with
+            | [ Number n ] -> Ok(Number(System.Math.Ceiling n))
+            | _ ->
+                Error(
+                    InvalidArguments(
+                        "ceil",
+                        "The ceil function needs exactly one number. Try: ceil(3.14) to get 4"
+                    )
+                )
+
+    builtinFunctions.["round"] <-
+        fun args ->
+            match args with
+            | [ Number n ] -> Ok(Number(System.Math.Round n))
+            | _ ->
+                Error(
+                    InvalidArguments(
+                        "round",
+                        "The round function needs exactly one number. Try: round(3.14) to get 3"
+                    )
+                )
+
     // String functions
     builtinFunctions.["length"] <-
         fun args ->
@@ -210,6 +234,18 @@ let setupBuiltins () =
                     InvalidArguments(
                         "toUpper",
                         "The toUpper function needs exactly one text string. Try: toUpper(\"hello\") to get \"HELLO\""
+                    )
+                )
+
+    builtinFunctions.["toLower"] <-
+        fun args ->
+            match args with
+            | [ String s ] -> Ok(String(s.ToLower()))
+            | _ ->
+                Error(
+                    InvalidArguments(
+                        "toLower",
+                        "The toLower function needs exactly one text string. Try: toLower(\"HELLO\") to get \"hello\""
                     )
                 )
 
