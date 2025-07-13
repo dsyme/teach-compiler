@@ -1,0 +1,8 @@
+// Solution to Exercise 1: Modify the Greeting
+// This program prints a personalized greeting
+
+function main() {
+    print("Hello, Sarah!");
+}
+
+main();
