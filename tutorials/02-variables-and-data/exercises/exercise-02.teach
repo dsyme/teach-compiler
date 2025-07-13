@@ -1,5 +1,5 @@
 // Exercise 2: Math Practice
-// TODO: Complete the missing calculations
+// Complete the missing calculations
 
 function main() {
     // Given values
@@ -9,18 +9,21 @@ function main() {
     print("Given: x = " + toString(x) + ", y = " + toString(y));
     print("");
     
-    // TODO: Calculate and store the following in variables:
-    // 1. The sum of x and y
-    // 2. The difference of x and y  
-    // 3. The product of x and y
-    // 4. The quotient of x divided by y
-    // 5. Double the value of x
-    // 6. Half the value of y
+    // Calculate and store the following in variables:
+    let sum = x + y;
+    let difference = x - y;
+    let product = x * y;
+    let quotient = x / y;
+    let doubleX = x * 2;
+    let halfY = y / 2;
     
-    // TODO: Print each result with a descriptive message
-    // Example: "Sum: 15 + 4 = 19"
-    
-    // Add your calculations here
+    // Print each result with a descriptive message
+    print("Sum: " + toString(x) + " + " + toString(y) + " = " + toString(sum));
+    print("Difference: " + toString(x) + " - " + toString(y) + " = " + toString(difference));
+    print("Product: " + toString(x) + " × " + toString(y) + " = " + toString(product));
+    print("Quotient: " + toString(x) + " ÷ " + toString(y) + " = " + toString(quotient));
+    print("Double x: " + toString(x) + " × 2 = " + toString(doubleX));
+    print("Half y: " + toString(y) + " ÷ 2 = " + toString(halfY));
     
 }
 

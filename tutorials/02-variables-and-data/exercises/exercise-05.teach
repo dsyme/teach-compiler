@@ -1,5 +1,5 @@
 // Exercise 5: Score Tracker
-// TODO: Track and update game scores
+// Track and update game scores
 
 function main() {
     print("=== Game Score Tracker ===");
@@ -17,29 +17,36 @@ function main() {
     print("Lives: " + toString(livesRemaining));
     print("");
     
-    // TODO: Simulate game events and update the variables
+    // Simulate game events and update the variables
     
     // Event 1: Player scores 150 points
     print("Event 1: Collected power-up for 150 points!");
-    // TODO: Add 150 to currentScore
-    // TODO: Print new score
+    currentScore = currentScore + 150;
+    print("New score: " + toString(currentScore));
+    print("");
     
     // Event 2: Player completes level and gets bonus
     print("Event 2: Level completed! Bonus points awarded.");
-    // TODO: Add 300 bonus points to currentScore
-    // TODO: Increase level by 1
-    // TODO: Print updated score and level
+    currentScore = currentScore + 300;
+    level = level + 1;
+    print("New score: " + toString(currentScore));
+    print("New level: " + toString(level));
+    print("");
     
     // Event 3: Player loses a life but gets some points
     print("Event 3: Hit obstacle! Lost a life but gained 50 points.");
-    // TODO: Subtract 1 from livesRemaining
-    // TODO: Add 50 to currentScore  
-    // TODO: Print updated lives and score
+    livesRemaining = livesRemaining - 1;
+    currentScore = currentScore + 50;
+    print("Lives remaining: " + toString(livesRemaining));
+    print("New score: " + toString(currentScore));
+    print("");
     
     // Final status
-    print("");
     print("=== Final Game Status ===");
-    // TODO: Print final values of all variables
+    print("Player: " + playerName);
+    print("Final Score: " + toString(currentScore));
+    print("Level: " + toString(level));
+    print("Lives Remaining: " + toString(livesRemaining));
     
 }
 
