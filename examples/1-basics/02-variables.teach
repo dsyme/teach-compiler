@@ -3,9 +3,9 @@
 
 function main() {
     // Creating variables with different types
-    name = "Alice";
-    age = 25;
-    isStudent = true;
+    let name = "Alice";
+    let age = 25;
+    let isStudent = true;
     
     // Using variables in print statements
     print("Name: ");

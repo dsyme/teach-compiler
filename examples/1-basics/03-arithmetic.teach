@@ -3,8 +3,8 @@
 
 function main() {
     // Basic arithmetic
-    a = 10;
-    b = 3;
+    let a = 10;
+    let b = 3;
     
     print("a = ");
     print(a);
@@ -13,29 +13,29 @@ function main() {
     print("");
     
     // Addition
-    sum = a + b;
+    let sum = a + b;
     print("a + b = ");
     print(sum);
     
     // Subtraction
-    difference = a - b;
+    let difference = a - b;
     print("a - b = ");
     print(difference);
     
     // Multiplication
-    product = a * b;
+    let product = a * b;
     print("a * b = ");
     print(product);
     
     // Division
-    quotient = a / b;
+    let quotient = a / b;
     print("a / b = ");
     print(quotient);
     
     // Working with decimals
-    pi = 3.14159;
-    radius = 5;
-    area = pi * radius * radius;
+    let pi = 3.14159;
+    let radius = 5;
+    let area = pi * radius * radius;
     print("Area of circle with radius 5: ");
     print(area);
 }
