@@ -3,8 +3,8 @@
 
 function main() {
     // Numeric comparisons
-    x = 10;
-    y = 5;
+    let x = 10;
+    let y = 5;
     
     print("x = ");
     print(x);
@@ -51,8 +51,8 @@ function main() {
     }
     
     // Comparing strings
-    name1 = "Alice";
-    name2 = "Bob";
+    let name1 = "Alice";
+    let name2 = "Bob";
     
     if (name1 == name2) {
         print("Same name");
@@ -61,8 +61,8 @@ function main() {
     }
     
     // Comparing booleans
-    isTrue = true;
-    isFalse = false;
+    let isTrue = true;
+    let isFalse = false;
     
     if (isTrue == true) {
         print("isTrue is true");
