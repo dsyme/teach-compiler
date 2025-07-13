@@ -1,0 +1,270 @@
+// Solution 3: Refactored Student Grade Processing
+// This solution breaks down the large function into smaller, focused functions
+
+// === Constants ===
+let numberOfSubjects = 5;
+let subjects = ["Math", "English", "Science", "History", "Art"];
+let minScore = 0;
+let maxScore = 100;
+
+// === Input Functions ===
+function getStudentName() {
+    return input("Enter student name: ");
+}
+
+function getSubjectScores() {
+    let scores = [];
+    let i = 0;
+    
+    while (i < numberOfSubjects) {
+        let score = parseFloat(input("Enter " + subjects[i] + " score: "));
+        scores[i] = score;
+        i = i + 1;
+    }
+    
+    return scores;
+}
+
+// === Validation Functions ===
+function isValidScore(score) {
+    return score >= minScore && score <= maxScore;
+}
+
+function validateAllScores(scores) {
+    let i = 0;
+    while (i < scores.length) {
+        if (!isValidScore(scores[i])) {
+            return false;
+        }
+        i = i + 1;
+    }
+    return true;
+}
+
+// === Calculation Functions ===
+function calculateTotal(scores) {
+    let total = 0;
+    let i = 0;
+    
+    while (i < scores.length) {
+        total = total + scores[i];
+        i = i + 1;
+    }
+    
+    return total;
+}
+
+function calculateAverage(scores) {
+    let total = calculateTotal(scores);
+    return total / scores.length;
+}
+
+function convertToLetterGrade(average) {
+    if (average >= 90) {
+        return "A";
+    } else if (average >= 80) {
+        return "B";
+    } else if (average >= 70) {
+        return "C";
+    } else if (average >= 60) {
+        return "D";
+    } else {
+        return "F";
+    }
+}
+
+function findHighestScore(scores) {
+    let highest = scores[0];
+    let i = 1;
+    
+    while (i < scores.length) {
+        if (scores[i] > highest) {
+            highest = scores[i];
+        }
+        i = i + 1;
+    }
+    
+    return highest;
+}
+
+function findLowestScore(scores) {
+    let lowest = scores[0];
+    let i = 1;
+    
+    while (i < scores.length) {
+        if (scores[i] < lowest) {
+            lowest = scores[i];
+        }
+        i = i + 1;
+    }
+    
+    return lowest;
+}
+
+function findStrongestSubject(scores) {
+    let highest = findHighestScore(scores);
+    let i = 0;
+    
+    while (i < scores.length) {
+        if (scores[i] == highest) {
+            return subjects[i];
+        }
+        i = i + 1;
+    }
+    
+    return "Unknown";
+}
+
+function findWeakestSubject(scores) {
+    let lowest = findLowestScore(scores);
+    let i = 0;
+    
+    while (i < scores.length) {
+        if (scores[i] == lowest) {
+            return subjects[i];
+        }
+        i = i + 1;
+    }
+    
+    return "Unknown";
+}
+
+// === Recommendation Functions ===
+function generateSubjectRecommendations(scores) {
+    let recommendations = [];
+    let i = 0;
+    
+    while (i < scores.length) {
+        if (scores[i] < 70) {
+            let subject = subjects[i];
+            let recommendation = "";
+            
+            if (subject == "Math") {
+                recommendation = "Consider extra math tutoring";
+            } else if (subject == "English") {
+                recommendation = "Practice reading and writing exercises";
+            } else if (subject == "Science") {
+                recommendation = "Review science fundamentals";
+            } else if (subject == "History") {
+                recommendation = "Study historical events and timelines";
+            } else if (subject == "Art") {
+                recommendation = "Practice creative exercises";
+            }
+            
+            recommendations.push(recommendation);
+        }
+        i = i + 1;
+    }
+    
+    return recommendations;
+}
+
+function generateOverallRecommendation(average) {
+    if (average >= 90) {
+        return "Excellent work! Keep up the great performance!";
+    } else if (average >= 80) {
+        return "Good performance! Focus on weaker areas for improvement.";
+    } else if (average >= 70) {
+        return "Satisfactory work. Consider additional study time.";
+    } else if (average >= 60) {
+        return "Needs improvement. Consider seeking help from teachers.";
+    } else {
+        return "Significant improvement needed. Please meet with academic advisor.";
+    }
+}
+
+// === Display Functions ===
+function displayIndividualScores(scores) {
+    print("Individual Scores:");
+    let i = 0;
+    
+    while (i < scores.length) {
+        print(subjects[i] + ": " + toString(scores[i]));
+        i = i + 1;
+    }
+}
+
+function displaySummaryStatistics(total, average, letterGrade, highest, lowest, strongestSubject, weakestSubject) {
+    print("Summary:");
+    print("Total: " + toString(total));
+    print("Average: " + toString(average));
+    print("Letter Grade: " + letterGrade);
+    print("Highest Score: " + toString(highest) + " (" + strongestSubject + ")");
+    print("Lowest Score: " + toString(lowest) + " (" + weakestSubject + ")");
+}
+
+function displayRecommendations(recommendations) {
+    print("Recommendations:");
+    let i = 0;
+    
+    while (i < recommendations.length) {
+        print("- " + recommendations[i]);
+        i = i + 1;
+    }
+}
+
+function displayCompleteReport(name, scores, total, average, letterGrade, highest, lowest, strongestSubject, weakestSubject, recommendations) {
+    print("=== Student Grade Report ===");
+    print("Student: " + name);
+    print("");
+    
+    displayIndividualScores(scores);
+    print("");
+    
+    displaySummaryStatistics(total, average, letterGrade, highest, lowest, strongestSubject, weakestSubject);
+    print("");
+    
+    displayRecommendations(recommendations);
+    print("========================");
+}
+
+// === Main Processing Function ===
+function processStudentGrades() {
+    // Collect student data
+    let name = getStudentName();
+    let scores = getSubjectScores();
+    
+    // Validate input
+    if (!validateAllScores(scores)) {
+        print("Error: All scores must be between 0 and 100");
+        return;
+    }
+    
+    // Calculate statistics
+    let total = calculateTotal(scores);
+    let average = calculateAverage(scores);
+    let letterGrade = convertToLetterGrade(average);
+    let highest = findHighestScore(scores);
+    let lowest = findLowestScore(scores);
+    
+    // Determine strongest and weakest subjects
+    let strongestSubject = findStrongestSubject(scores);
+    let weakestSubject = findWeakestSubject(scores);
+    
+    // Generate recommendations
+    let subjectRecommendations = generateSubjectRecommendations(scores);
+    let overallRecommendation = generateOverallRecommendation(average);
+    
+    // Combine all recommendations
+    let allRecommendations = subjectRecommendations;
+    allRecommendations.push(overallRecommendation);
+    
+    // Display comprehensive report
+    displayCompleteReport(name, scores, total, average, letterGrade, highest, lowest, strongestSubject, weakestSubject, allRecommendations);
+}
+
+function main() {
+    processStudentGrades();
+}
+
+// Key refactoring improvements made:
+// 1. Separated input collection into focused functions
+// 2. Created dedicated validation functions
+// 3. Split calculations into individual functions
+// 4. Separated display logic into multiple functions
+// 5. Created specialized functions for recommendations
+// 6. Each function has a single, clear responsibility
+// 7. Code is more maintainable and testable
+// 8. Functions can be reused in other contexts
+
+main();

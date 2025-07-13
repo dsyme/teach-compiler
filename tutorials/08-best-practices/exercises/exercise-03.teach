@@ -1,0 +1,143 @@
+// Exercise 3: Refactor Complex Function
+// Break this large function into smaller, focused functions
+
+function processStudentGrades() {
+    // This function does too many things - it needs to be broken down
+    
+    // Get student information
+    let name = input("Enter student name: ");
+    let math = parseFloat(input("Enter math score: "));
+    let english = parseFloat(input("Enter english score: "));
+    let science = parseFloat(input("Enter science score: "));
+    let history = parseFloat(input("Enter history score: "));
+    let art = parseFloat(input("Enter art score: "));
+    
+    // Validate scores
+    if (math < 0 || math > 100 || english < 0 || english > 100 || 
+        science < 0 || science > 100 || history < 0 || history > 100 || 
+        art < 0 || art > 100) {
+        print("Error: All scores must be between 0 and 100");
+        return;
+    }
+    
+    // Calculate total and average
+    let total = math + english + science + history + art;
+    let average = total / 5;
+    
+    // Determine letter grade
+    let letterGrade = "";
+    if (average >= 90) {
+        letterGrade = "A";
+    } else if (average >= 80) {
+        letterGrade = "B";
+    } else if (average >= 70) {
+        letterGrade = "C";
+    } else if (average >= 60) {
+        letterGrade = "D";
+    } else {
+        letterGrade = "F";
+    }
+    
+    // Find highest and lowest scores
+    let highest = math;
+    let lowest = math;
+    
+    if (english > highest) highest = english;
+    if (science > highest) highest = science;
+    if (history > highest) highest = history;
+    if (art > highest) highest = art;
+    
+    if (english < lowest) lowest = english;
+    if (science < lowest) lowest = science;
+    if (history < lowest) lowest = history;
+    if (art < lowest) lowest = art;
+    
+    // Determine strongest and weakest subjects
+    let strongestSubject = "";
+    let weakestSubject = "";
+    
+    if (math == highest) strongestSubject = "Math";
+    else if (english == highest) strongestSubject = "English";
+    else if (science == highest) strongestSubject = "Science";
+    else if (history == highest) strongestSubject = "History";
+    else if (art == highest) strongestSubject = "Art";
+    
+    if (math == lowest) weakestSubject = "Math";
+    else if (english == lowest) weakestSubject = "English";
+    else if (science == lowest) weakestSubject = "Science";
+    else if (history == lowest) weakestSubject = "History";
+    else if (art == lowest) weakestSubject = "Art";
+    
+    // Generate recommendations
+    let recommendations = [];
+    
+    if (math < 70) {
+        recommendations.push("Consider extra math tutoring");
+    }
+    if (english < 70) {
+        recommendations.push("Practice reading and writing exercises");
+    }
+    if (science < 70) {
+        recommendations.push("Review science fundamentals");
+    }
+    if (history < 70) {
+        recommendations.push("Study historical events and timelines");
+    }
+    if (art < 70) {
+        recommendations.push("Practice creative exercises");
+    }
+    
+    if (average >= 90) {
+        recommendations.push("Excellent work! Keep up the great performance!");
+    } else if (average >= 80) {
+        recommendations.push("Good performance! Focus on weaker areas for improvement.");
+    } else if (average >= 70) {
+        recommendations.push("Satisfactory work. Consider additional study time.");
+    } else if (average >= 60) {
+        recommendations.push("Needs improvement. Consider seeking help from teachers.");
+    } else {
+        recommendations.push("Significant improvement needed. Please meet with academic advisor.");
+    }
+    
+    // Display comprehensive report
+    print("=== Student Grade Report ===");
+    print("Student: " + name);
+    print("");
+    print("Individual Scores:");
+    print("Math: " + toString(math));
+    print("English: " + toString(english));
+    print("Science: " + toString(science));
+    print("History: " + toString(history));
+    print("Art: " + toString(art));
+    print("");
+    print("Summary:");
+    print("Total: " + toString(total));
+    print("Average: " + toString(average));
+    print("Letter Grade: " + letterGrade);
+    print("Highest Score: " + toString(highest) + " (" + strongestSubject + ")");
+    print("Lowest Score: " + toString(lowest) + " (" + weakestSubject + ")");
+    print("");
+    print("Recommendations:");
+    let i = 0;
+    while (i < recommendations.length) {
+        print("- " + recommendations[i]);
+        i = i + 1;
+    }
+    print("========================");
+}
+
+function main() {
+    processStudentGrades();
+}
+
+// TODO: Break down processStudentGrades() into smaller functions:
+// TODO: - Function to collect student input
+// TODO: - Function to validate scores
+// TODO: - Function to calculate statistics
+// TODO: - Function to determine letter grade
+// TODO: - Function to find highest/lowest scores
+// TODO: - Function to generate recommendations
+// TODO: - Function to display the report
+// TODO: Each function should have a single, clear responsibility
+
+main();

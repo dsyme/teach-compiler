@@ -1,0 +1,137 @@
+// Solution 2: Meaningful Comments Added
+// This solution demonstrates effective commenting practices
+
+// Calculate the average of positive numbers in an array
+// This function filters out negative numbers and zeros, then calculates
+// the average of only the positive values
+// Parameters: numbers - array of numeric values
+// Returns: average of positive numbers, or 0 if no positive numbers exist
+function processData(numbers) {
+    let sum = 0;
+    let count = 0;
+    
+    // Loop through all numbers in the array
+    let i = 0;
+    while (i < numbers.length) {
+        // Only include positive numbers in the calculation
+        // This excludes zero and negative values
+        if (numbers[i] > 0) {
+            sum = sum + numbers[i];
+            count = count + 1;
+        }
+        i = i + 1;
+    }
+    
+    // Avoid division by zero if no positive numbers were found
+    if (count > 0) {
+        return sum / count;
+    } else {
+        return 0;
+    }
+}
+
+// Analyze student test scores and generate statistics
+// This function calculates various metrics for educational reporting
+// Parameters: studentScores - array of test scores (0-100)
+// Returns: object with average, highest score, pass/fail counts, and pass rate
+function analyzeScores(studentScores) {
+    let passing = 0;
+    let failing = 0;
+    let totalScore = 0;
+    let highestScore = 0;
+    
+    // Process each student's score
+    let i = 0;
+    while (i < studentScores.length) {
+        totalScore = totalScore + studentScores[i];
+        
+        // Track the highest score for recognition purposes
+        if (studentScores[i] > highestScore) {
+            highestScore = studentScores[i];
+        }
+        
+        // Use 60 as the passing threshold (standard in many educational systems)
+        if (studentScores[i] >= 60) {
+            passing = passing + 1;
+        } else {
+            failing = failing + 1;
+        }
+        
+        i = i + 1;
+    }
+    
+    // Calculate derived statistics
+    let averageScore = totalScore / studentScores.length;
+    let passRate = (passing / studentScores.length) * 100;  // Convert to percentage
+    
+    return {
+        average: averageScore,
+        highest: highestScore,
+        passing: passing,
+        failing: failing,
+        passRate: passRate
+    };
+}
+
+// Process inventory data to identify low stock items and calculate total value
+// This function helps with inventory management by flagging items that need restocking
+// Parameters: items - array of inventory items with name, price, and quantity
+// Returns: object with low stock items and total inventory value
+function processInventory(items) {
+    let lowStock = [];
+    let totalValue = 0;
+    
+    let i = 0;
+    while (i < items.length) {
+        let item = items[i];
+        
+        // Calculate total value: price × quantity for each item
+        totalValue = totalValue + (item.price * item.quantity);
+        
+        // Flag items with quantity below 10 as low stock
+        // This threshold can be adjusted based on business needs
+        if (item.quantity < 10) {
+            lowStock.push(item);
+        }
+        
+        i = i + 1;
+    }
+    
+    return {
+        lowStockItems: lowStock,
+        totalInventoryValue: totalValue
+    };
+}
+
+function main() {
+    // Test data processing with mixed positive and negative numbers
+    let testNumbers = [5, -2, 10, 0, 8, -1, 12];
+    let result1 = processData(testNumbers);
+    print("Average of positive numbers: " + toString(result1));
+    
+    // Test score analysis with sample student grades
+    let scores = [85, 92, 67, 45, 78, 88, 91, 52];
+    let analysis = analyzeScores(scores);
+    print("Class Average: " + toString(analysis.average));
+    print("Pass Rate: " + toString(analysis.passRate) + "%");
+    
+    // Test inventory processing with sample products
+    let inventory = [
+        { name: "Widget A", price: 10.50, quantity: 5 },   // Low stock
+        { name: "Widget B", price: 15.75, quantity: 20 },  // Good stock
+        { name: "Widget C", price: 8.25, quantity: 8 }     // Low stock
+    ];
+    let inventoryReport = processInventory(inventory);
+    print("Total Inventory Value: $" + toString(inventoryReport.totalInventoryValue));
+    print("Items Needing Restock: " + toString(inventoryReport.lowStockItems.length));
+}
+
+// Key commenting improvements made:
+// 1. Function purpose clearly explained at the top
+// 2. Parameters and return values documented
+// 3. Complex logic explained with inline comments
+// 4. Business rules and thresholds explained
+// 5. Edge cases and error handling noted
+// 6. Comments explain WHY, not just WHAT
+
+main();

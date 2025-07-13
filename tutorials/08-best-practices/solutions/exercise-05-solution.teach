@@ -1,0 +1,408 @@
+// Solution 5: Best Practices Showcase - Personal Task Manager
+// This program demonstrates all the best practices covered in the tutorial
+
+// === Constants and Configuration ===
+let maxTasksAllowed = 50;
+let maxTaskNameLength = 100;
+let maxTaskDescriptionLength = 200;
+
+// Task priority levels
+let priorityLevels = ["Low", "Medium", "High", "Critical"];
+
+// Task status options
+let statusOptions = ["Pending", "In Progress", "Completed", "Cancelled"];
+
+// === Input Validation Functions ===
+function isValidTaskName(taskName) {
+    // Check for empty or whitespace-only names
+    if (taskName.trim().length == 0) {
+        return false;
+    }
+    
+    // Check for reasonable length
+    if (taskName.length > maxTaskNameLength) {
+        return false;
+    }
+    
+    return true;
+}
+
+function isValidTaskDescription(description) {
+    // Description can be empty, but if provided, must be within length limit
+    if (description.length > maxTaskDescriptionLength) {
+        return false;
+    }
+    
+    return true;
+}
+
+function isValidPriority(priority) {
+    let i = 0;
+    while (i < priorityLevels.length) {
+        if (priority == priorityLevels[i]) {
+            return true;
+        }
+        i = i + 1;
+    }
+    return false;
+}
+
+function isValidStatus(status) {
+    let i = 0;
+    while (i < statusOptions.length) {
+        if (status == statusOptions[i]) {
+            return true;
+        }
+        i = i + 1;
+    }
+    return false;
+}
+
+// === Input Collection Functions ===
+function getTaskName() {
+    let taskName = input("Enter task name: ");
+    
+    while (!isValidTaskName(taskName)) {
+        if (taskName.trim().length == 0) {
+            print("Error: Task name cannot be empty.");
+        } else {
+            print("Error: Task name too long (max " + toString(maxTaskNameLength) + " characters).");
+        }
+        taskName = input("Enter task name: ");
+    }
+    
+    return taskName.trim();
+}
+
+function getTaskDescription() {
+    let description = input("Enter task description (optional): ");
+    
+    while (!isValidTaskDescription(description)) {
+        print("Error: Description too long (max " + toString(maxTaskDescriptionLength) + " characters).");
+        description = input("Enter task description (optional): ");
+    }
+    
+    return description.trim();
+}
+
+function getTaskPriority() {
+    print("Priority options: " + priorityLevels.join(", "));
+    let priority = input("Enter task priority: ");
+    
+    while (!isValidPriority(priority)) {
+        print("Error: Invalid priority. Please choose from: " + priorityLevels.join(", "));
+        priority = input("Enter task priority: ");
+    }
+    
+    return priority;
+}
+
+// === Task Management Functions ===
+function createTask(taskName, taskDescription, taskPriority) {
+    // Create a new task object with all required properties
+    return {
+        id: generateTaskId(),
+        name: taskName,
+        description: taskDescription,
+        priority: taskPriority,
+        status: "Pending",  // Default status for new tasks
+        createdDate: getCurrentDate(),
+        completedDate: null
+    };
+}
+
+function generateTaskId() {
+    // Simple ID generation based on current timestamp
+    // In a real application, this would be more sophisticated
+    return Date.now();
+}
+
+function getCurrentDate() {
+    // Simplified date representation for this example
+    return "2025-07-13";
+}
+
+function addTaskToList(taskList, newTask) {
+    // Check if we've reached the maximum number of tasks
+    if (taskList.length >= maxTasksAllowed) {
+        print("Error: Maximum number of tasks (" + toString(maxTasksAllowed) + ") reached.");
+        return false;
+    }
+    
+    // Add the task to the list
+    taskList.push(newTask);
+    print("Task '" + newTask.name + "' added successfully!");
+    return true;
+}
+
+function findTaskById(taskList, taskId) {
+    let i = 0;
+    while (i < taskList.length) {
+        if (taskList[i].id == taskId) {
+            return taskList[i];
+        }
+        i = i + 1;
+    }
+    return null;
+}
+
+function updateTaskStatus(task, newStatus) {
+    if (!isValidStatus(newStatus)) {
+        print("Error: Invalid status '" + newStatus + "'");
+        return false;
+    }
+    
+    let oldStatus = task.status;
+    task.status = newStatus;
+    
+    // Mark completion date if task is completed
+    if (newStatus == "Completed") {
+        task.completedDate = getCurrentDate();
+    }
+    
+    print("Task '" + task.name + "' status updated from '" + oldStatus + "' to '" + newStatus + "'");
+    return true;
+}
+
+// === Display Functions ===
+function displayTaskDetails(task) {
+    print("=== Task Details ===");
+    print("ID: " + toString(task.id));
+    print("Name: " + task.name);
+    print("Description: " + (task.description || "No description"));
+    print("Priority: " + task.priority);
+    print("Status: " + task.status);
+    print("Created: " + task.createdDate);
+    
+    if (task.completedDate) {
+        print("Completed: " + task.completedDate);
+    }
+    
+    print("==================");
+}
+
+function displayTaskSummary(task) {
+    let statusIndicator = "";
+    
+    // Use different indicators based on status
+    if (task.status == "Completed") {
+        statusIndicator = "✓";
+    } else if (task.status == "In Progress") {
+        statusIndicator = "→";
+    } else if (task.status == "Cancelled") {
+        statusIndicator = "✗";
+    } else {
+        statusIndicator = "○";
+    }
+    
+    print(statusIndicator + " " + task.name + " [" + task.priority + "] - " + task.status);
+}
+
+function displayTaskList(taskList) {
+    if (taskList.length == 0) {
+        print("No tasks found.");
+        return;
+    }
+    
+    print("=== Task List ===");
+    let i = 0;
+    while (i < taskList.length) {
+        displayTaskSummary(taskList[i]);
+        i = i + 1;
+    }
+    print("================");
+}
+
+function displayTaskStatistics(taskList) {
+    let totalTasks = taskList.length;
+    let completedTasks = 0;
+    let pendingTasks = 0;
+    let inProgressTasks = 0;
+    let cancelledTasks = 0;
+    
+    // Priority distribution
+    let highPriorityTasks = 0;
+    let mediumPriorityTasks = 0;
+    let lowPriorityTasks = 0;
+    let criticalPriorityTasks = 0;
+    
+    // Count tasks by status and priority
+    let i = 0;
+    while (i < taskList.length) {
+        let task = taskList[i];
+        
+        // Count by status
+        if (task.status == "Completed") {
+            completedTasks = completedTasks + 1;
+        } else if (task.status == "Pending") {
+            pendingTasks = pendingTasks + 1;
+        } else if (task.status == "In Progress") {
+            inProgressTasks = inProgressTasks + 1;
+        } else if (task.status == "Cancelled") {
+            cancelledTasks = cancelledTasks + 1;
+        }
+        
+        // Count by priority
+        if (task.priority == "High") {
+            highPriorityTasks = highPriorityTasks + 1;
+        } else if (task.priority == "Medium") {
+            mediumPriorityTasks = mediumPriorityTasks + 1;
+        } else if (task.priority == "Low") {
+            lowPriorityTasks = lowPriorityTasks + 1;
+        } else if (task.priority == "Critical") {
+            criticalPriorityTasks = criticalPriorityTasks + 1;
+        }
+        
+        i = i + 1;
+    }
+    
+    print("=== Task Statistics ===");
+    print("Total Tasks: " + toString(totalTasks));
+    print("");
+    print("By Status:");
+    print("  Completed: " + toString(completedTasks));
+    print("  In Progress: " + toString(inProgressTasks));
+    print("  Pending: " + toString(pendingTasks));
+    print("  Cancelled: " + toString(cancelledTasks));
+    print("");
+    print("By Priority:");
+    print("  Critical: " + toString(criticalPriorityTasks));
+    print("  High: " + toString(highPriorityTasks));
+    print("  Medium: " + toString(mediumPriorityTasks));
+    print("  Low: " + toString(lowPriorityTasks));
+    print("======================");
+}
+
+// === Menu and User Interface Functions ===
+function displayMainMenu() {
+    print("");
+    print("=== Personal Task Manager ===");
+    print("1. Add new task");
+    print("2. View all tasks");
+    print("3. Update task status");
+    print("4. View task details");
+    print("5. View statistics");
+    print("6. Exit");
+    print("============================");
+}
+
+function getUserChoice() {
+    let choice = input("Enter your choice (1-6): ");
+    return parseInt(choice);
+}
+
+function handleAddTask(taskList) {
+    print("--- Adding New Task ---");
+    
+    let taskName = getTaskName();
+    let taskDescription = getTaskDescription();
+    let taskPriority = getTaskPriority();
+    
+    let newTask = createTask(taskName, taskDescription, taskPriority);
+    addTaskToList(taskList, newTask);
+}
+
+function handleViewTasks(taskList) {
+    print("--- All Tasks ---");
+    displayTaskList(taskList);
+}
+
+function handleUpdateTaskStatus(taskList) {
+    print("--- Update Task Status ---");
+    
+    if (taskList.length == 0) {
+        print("No tasks available to update.");
+        return;
+    }
+    
+    // Show current tasks
+    displayTaskList(taskList);
+    
+    let taskId = parseInt(input("Enter task ID to update: "));
+    let task = findTaskById(taskList, taskId);
+    
+    if (task == null) {
+        print("Error: Task not found.");
+        return;
+    }
+    
+    print("Current status: " + task.status);
+    print("Status options: " + statusOptions.join(", "));
+    
+    let newStatus = input("Enter new status: ");
+    updateTaskStatus(task, newStatus);
+}
+
+function handleViewTaskDetails(taskList) {
+    print("--- Task Details ---");
+    
+    if (taskList.length == 0) {
+        print("No tasks available.");
+        return;
+    }
+    
+    // Show task list for reference
+    displayTaskList(taskList);
+    
+    let taskId = parseInt(input("Enter task ID to view details: "));
+    let task = findTaskById(taskList, taskId);
+    
+    if (task == null) {
+        print("Error: Task not found.");
+        return;
+    }
+    
+    displayTaskDetails(task);
+}
+
+function handleViewStatistics(taskList) {
+    print("--- Task Statistics ---");
+    displayTaskStatistics(taskList);
+}
+
+// === Main Program Logic ===
+function runTaskManager() {
+    let taskList = [];
+    let continueRunning = true;
+    
+    print("Welcome to Personal Task Manager!");
+    print("This application demonstrates programming best practices.");
+    
+    while (continueRunning) {
+        displayMainMenu();
+        let userChoice = getUserChoice();
+        
+        if (userChoice == 1) {
+            handleAddTask(taskList);
+        } else if (userChoice == 2) {
+            handleViewTasks(taskList);
+        } else if (userChoice == 3) {
+            handleUpdateTaskStatus(taskList);
+        } else if (userChoice == 4) {
+            handleViewTaskDetails(taskList);
+        } else if (userChoice == 5) {
+            handleViewStatistics(taskList);
+        } else if (userChoice == 6) {
+            continueRunning = false;
+            print("Thank you for using Personal Task Manager!");
+        } else {
+            print("Invalid choice. Please enter a number between 1 and 6.");
+        }
+    }
+}
+
+function main() {
+    runTaskManager();
+}
+
+// This program demonstrates all the best practices covered in Tutorial 8:
+// 1. ✓ Well-named variables and functions (descriptive, consistent)
+// 2. ✓ Clear code organization (logical grouping of related functions)
+// 3. ✓ Meaningful comments (explain why and purpose, not just what)
+// 4. ✓ Consistent formatting and spacing throughout
+// 5. ✓ Proper error handling and validation for all inputs
+// 6. ✓ Functions with single responsibilities (each does one thing well)
+// 7. ✓ Reusable code patterns (validation, display, input functions)
+// 8. ✓ Self-documenting code (names and structure make purpose clear)
+
+main();

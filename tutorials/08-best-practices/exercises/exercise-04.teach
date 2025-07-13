@@ -1,0 +1,89 @@
+// Exercise 4: Code Review and Cleanup
+// Review this code and identify at least 8 improvements that could be made
+
+function thing(a,b,c) {
+let x=a+b+c;
+if(x>100){
+print("high");
+}else{
+print("low");
+}
+let y=x/3;
+print(y);
+}
+
+function calc(data){
+let result=0;
+for(let i=0;i<data.length;i++){
+if(data[i]>0){
+result+=data[i];
+}
+}
+return result;
+}
+
+function process(input){
+let output=[];
+let i=0;
+while(i<input.length){
+if(input[i]%2==0){
+output.push(input[i]*2);
+}else{
+output.push(input[i]);
+}
+i++;
+}
+return output;
+}
+
+function validate(str){
+if(str==""||str==null){
+return false;
+}
+if(str.length>50){
+return false;
+}
+return true;
+}
+
+function analyze(numbers){
+let sum=0;
+let count=0;
+let max=numbers[0];
+let min=numbers[0];
+for(let i=0;i<numbers.length;i++){
+sum+=numbers[i];
+count++;
+if(numbers[i]>max)max=numbers[i];
+if(numbers[i]<min)min=numbers[i];
+}
+let avg=sum/count;
+return{sum:sum,avg:avg,max:max,min:min,count:count};
+}
+
+function main(){
+let arr=[1,2,3,4,5];
+thing(10,20,30);
+let result=calc(arr);
+print("Result: "+result);
+let processed=process(arr);
+print("Processed: "+processed);
+let valid=validate("test");
+print("Valid: "+valid);
+let analysis=analyze(arr);
+print("Analysis: "+analysis.avg);
+}
+
+// TODO: Identify and fix the following issues:
+// TODO: 1. Poor function names
+// TODO: 2. Poor variable names
+// TODO: 3. Inconsistent formatting and spacing
+// TODO: 4. Missing comments
+// TODO: 5. Unclear logic
+// TODO: 6. No input validation
+// TODO: 7. Magic numbers without explanation
+// TODO: 8. Inconsistent coding style
+// TODO: 9. Functions doing too many things
+// TODO: 10. Hard to read conditional statements
+
+main();

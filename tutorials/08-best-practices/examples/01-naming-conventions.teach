@@ -1,0 +1,84 @@
+// Example 1: Naming Conventions Demonstration
+// This example shows good vs bad naming practices
+
+// Bad naming examples (commented out)
+// let x = 18;
+// let y = "Alice";
+// function calc(a, b) {
+//     return a + b;
+// }
+
+// Good naming examples
+let studentAge = 18;
+let studentName = "Alice";
+let currentYear = 2025;
+let birthYear = currentYear - studentAge;
+
+// Functions with clear, descriptive names
+function calculateAgeFromBirthYear(birthYear, currentYear) {
+    return currentYear - birthYear;
+}
+
+function isEligibleToVote(age) {
+    let votingAge = 18;
+    return age >= votingAge;
+}
+
+function formatStudentInfo(name, age, eligibleToVote) {
+    let eligibilityStatus = "";
+    if (eligibleToVote) {
+        eligibilityStatus = "eligible to vote";
+    } else {
+        eligibilityStatus = "not eligible to vote";
+    }
+    
+    return name + " is " + toString(age) + " years old and is " + eligibilityStatus;
+}
+
+// Consistent naming for related variables
+let mathScore = 85;
+let englishScore = 92;
+let scienceScore = 78;
+let totalScore = mathScore + englishScore + scienceScore;
+let averageScore = totalScore / 3;
+
+// Constants with descriptive names
+let passingGrade = 60;
+let honorRollGrade = 90;
+let maxScore = 100;
+let minScore = 0;
+
+function determineGradeLevel(score) {
+    if (score >= honorRollGrade) {
+        return "Honor Roll";
+    } else if (score >= passingGrade) {
+        return "Passing";
+    } else {
+        return "Needs Improvement";
+    }
+}
+
+function main() {
+    print("=== Naming Conventions Example ===");
+    print("");
+    
+    // Display student information
+    let isEligible = isEligibleToVote(studentAge);
+    let studentInfo = formatStudentInfo(studentName, studentAge, isEligible);
+    print(studentInfo);
+    print("");
+    
+    // Display grade information
+    print("=== Grade Information ===");
+    print("Math Score: " + toString(mathScore) + " - " + determineGradeLevel(mathScore));
+    print("English Score: " + toString(englishScore) + " - " + determineGradeLevel(englishScore));
+    print("Science Score: " + toString(scienceScore) + " - " + determineGradeLevel(scienceScore));
+    print("Average Score: " + toString(averageScore) + " - " + determineGradeLevel(averageScore));
+    print("");
+    
+    // Demonstrate age calculation
+    let calculatedAge = calculateAgeFromBirthYear(birthYear, currentYear);
+    print("Calculated age from birth year " + toString(birthYear) + ": " + toString(calculatedAge));
+}
+
+main();

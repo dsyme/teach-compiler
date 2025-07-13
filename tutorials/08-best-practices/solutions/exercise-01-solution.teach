@@ -1,0 +1,75 @@
+// Solution 1: Improved Variable Names
+// This solution demonstrates proper naming conventions
+
+// Calculate the average of three test scores and return a letter grade
+function calculateLetterGrade(mathScore, englishScore, scienceScore) {
+    let totalScore = mathScore + englishScore + scienceScore;
+    let averageScore = totalScore / 3;
+    let letterGrade = "";
+    
+    if (averageScore >= 90) {
+        letterGrade = "A";
+    } else if (averageScore >= 80) {
+        letterGrade = "B";
+    } else if (averageScore >= 70) {
+        letterGrade = "C";
+    } else if (averageScore >= 60) {
+        letterGrade = "D";
+    } else {
+        letterGrade = "F";
+    }
+    
+    return letterGrade;
+}
+
+// Process a bank account transaction (deposit or withdrawal)
+function processBankTransaction(transactionType, transactionAmount, currentBalance) {
+    let newBalance = 0;
+    
+    if (transactionType == "deposit") {
+        newBalance = currentBalance + transactionAmount;
+    } else if (transactionType == "withdraw") {
+        if (transactionAmount <= currentBalance) {
+            newBalance = currentBalance - transactionAmount;
+        } else {
+            print("Error: Insufficient funds for withdrawal");
+            newBalance = currentBalance;
+        }
+    }
+    
+    return newBalance;
+}
+
+// Calculate compound interest over a specified time period
+function calculateCompoundInterest(principalAmount, interestRate, timePeriodYears) {
+    let finalAmount = principalAmount;
+    let yearCounter = 0;
+    
+    while (yearCounter < timePeriodYears) {
+        finalAmount = finalAmount * (1 + interestRate);
+        yearCounter = yearCounter + 1;
+    }
+    
+    return finalAmount;
+}
+
+function main() {
+    // Test the functions with improved variable names
+    let studentGrade = calculateLetterGrade(85, 90, 78);
+    print("Student Grade: " + studentGrade);
+    
+    let updatedBalance = processBankTransaction("deposit", 100, 500);
+    print("Updated Balance: $" + toString(updatedBalance));
+    
+    let investmentValue = calculateCompoundInterest(1000, 0.05, 3);
+    print("Investment Value after 3 years: $" + toString(investmentValue));
+}
+
+// Key improvements made:
+// 1. Function names clearly describe what they do
+// 2. Parameter names are descriptive and meaningful
+// 3. Local variables have clear, specific names
+// 4. Consistent naming conventions throughout
+// 5. Names indicate the type of data or purpose of the variable
+
+main();
