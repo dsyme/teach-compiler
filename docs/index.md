@@ -17,6 +17,10 @@ Welcome to **Teach**, a simple programming language designed specifically for ed
   </a>
 </div>
 
+<div class="alert alert-info">
+  <i class="fas fa-info-circle"></i> <strong>New Features:</strong> Enhanced search functionality, improved mobile navigation, and better accessibility features are now available! Use <kbd>Ctrl+K</kbd> to quickly search the documentation.
+</div>
+
 ### Install Locally
 ```bash
 # Install Teach
