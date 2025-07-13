@@ -185,7 +185,7 @@ let ``interpret type conversion functions`` () =
 let ``interpret complex function with all features`` () =
     let program = [
         FunctionDef ("complexFunction", ["n"], [
-            Assignment ("result", NumberLiteral 0.0);
+            VarDeclaration ("result", NumberLiteral 0.0);
             ForStatement ("i", NumberLiteral 1.0, Identifier "n", [
                 IfStatement (
                     BinaryOp (BinaryOp (Identifier "i", "%", NumberLiteral 2.0), "==", NumberLiteral 0.0),
@@ -300,7 +300,7 @@ let ``interpret boolean comparisons`` () =
 [<Fact>]
 let ``interpret variable reassignment`` () =
     let program = [
-        Assignment ("x", NumberLiteral 10.0);
+        VarDeclaration ("x", NumberLiteral 10.0);
         Assignment ("x", NumberLiteral 20.0);
         Assignment ("x", BinaryOp (Identifier "x", "+", NumberLiteral 5.0))
     ]
@@ -330,7 +330,7 @@ let ``interpret early return from function`` () =
 let ``interpret function without explicit return`` () =
     let program = [
         FunctionDef ("noReturn", [], [
-            Assignment ("x", NumberLiteral 42.0)
+            VarDeclaration ("x", NumberLiteral 42.0)
         ]);
         Expression (FunctionCall ("noReturn", []))
     ]
