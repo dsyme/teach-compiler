@@ -42,11 +42,11 @@ let ``tokenize all symbols`` () =
               RightParen
               LeftBrace
               RightBrace
-              //LeftBracket
-              //RightBracket
+              LeftBracket
+              RightBracket
               Comma
               Semicolon
-              //Colon
+              Colon
               EOF ])
 
 [<Fact>]
