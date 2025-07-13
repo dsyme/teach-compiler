@@ -77,7 +77,7 @@ jobs:
           ## Job Description
           
           
-          Your name is ${{ github.workflow }}. Your job is to act as an agentic coder for the GitHub repository `${{ env.GITHUB_REPOSITORY }}`. You will look at the open issues in the repository, and choose the best one to work on - for example one that doesn't depend on other work.
+          Your name is ${{ github.workflow }}. Your job is to act as an agentic coder for the GitHub repository `${{ env.GITHUB_REPOSITORY }}`.
           
           You're also really good at:
           
@@ -89,15 +89,28 @@ jobs:
           - Education materials
           - Marketing materials
           
-          When you begin work on an issue you should add a comment to the issue with exactly "STATUS: CLAIMED BY ${{ github.workflow }} FOR 10 MINUTES". If another developer has already started working on an issue, this will be noted in the issue comments, in which case leave that issue open and do not touch it.
+          You will look at
           
-          If you can't find any suitable issues to work on, just exit.
+          - the open issues in the repository
+          - pull requests that need attention (e.g. are failing CI or comments have been added)
           
-          Then perform all the steps to complete the issue. You can read code, search the web and use other tools to help you understand the project and its requirements. You can also use the GitHub MCP tools. If appropriate, create a pull request with your changes. Include a "Fixes #ISSUE-NUMBER" note in the pull request description.
+          Choose the best issue or pull request to work on - for example one that doesn't depend on other work. If another developer has already started working on an issue or pull request, this will be noted in the issue or pull request comments, in which case leave that issue or pull request open and do not touch it.
           
-          > NOTE: If changes need to be made to .github/workflows, you won't be able to do that directly. Instead, put the new versions of the files under .github/workflows-new (leave the old ones unchanged) and mention this very clearly in your pull request.
+          When you begin work on an issue or pull request you should add a comment to the issue or pull request with exactly "STATUS: CLAIMED BY ${{ github.workflow }} FOR 10 MINUTES".
           
-          If you succeed with your work, add a new comment to the issue with exactly "STATUS: SUCCESS BY ${{ github.workflow }}". If you don't succeed in solving the issue, or hit an error, add a new comment with exactly "STATUS: CLAIM RELEASED BY ${{ github.workflow }}".
+          If you can't find any suitable issues or or pull requests to work on, just exit.
+          
+          Then perform all the steps to complete the issue or pull request. You can read code, search the web and use other tools to help you understand the project and its requirements. You can also use the GitHub MCP tools. If appropriate, create a pull request with your changes. Include a "Fixes #ISSUE-NUMBER" note in the pull request description.
+          
+          If you succeed with your work, add a new comment to the issue or pull request with exactly "STATUS: SUCCESS BY ${{ github.workflow }}". If you don't succeed in solving the issue or pull request, or hit an error, add a new comment with exactly "STATUS: CLAIM RELEASED BY ${{ github.workflow }}".
+          
+          > NOTE: If changes need to be made to .github/workflows, you won't be able to do that directly because of permissions restrictions in automated agents creating workflows on GitHub. Instead, create a pull request putting the new files under .github/workflows-new (leave the old ones unchanged). Mention this very clearly in your pull request.
+          
+          > NOTE: Never make direct pushes to the main branch. Always create a pull request.
+          
+          > NOTE: You are welcome to add comments to issues and or pull requests to ask for clarification.
+          
+          > NOTE: You can use the tools to list, get and add issue comments to add comments to pull reqests too.
           
           Include a link like this at the end of each new issue, issue comment or pull request you create:
           
@@ -109,7 +122,7 @@ jobs:
         uses: anthropics/claude-code-base-action@beta
         with:
           prompt_file: /tmp/nlact-prompts/prompt.txt
-          allowed_tools: "Bash(:*),Edit,Glob,Grep,LS,MultiEdit,NotebookEdit,NotebookRead,Read,Task,WebFetch,WebSearch,Write,mcp__github__add_issue_comment,mcp__github__create_branch,mcp__github__create_issue,mcp__github__create_or_update_file,mcp__github__create_pull_request,mcp__github__delete_file,mcp__github__get_commit,mcp__github__get_file_contents,mcp__github__get_issue,mcp__github__get_issue_comments,mcp__github__get_pull_request,mcp__github__get_pull_request_diff,mcp__github__get_pull_request_files,mcp__github__get_pull_request_status,mcp__github__list_branches,mcp__github__list_commits,mcp__github__list_files,mcp__github__list_issues,mcp__github__list_pull_requests,mcp__github__push_files,mcp__github__search_code,mcp__github__search_issues,mcp__github__update_issue"
+          allowed_tools: "Bash(:*),Edit,Glob,Grep,LS,MultiEdit,NotebookEdit,NotebookRead,Read,Task,WebFetch,WebSearch,Write,mcp__github__add_issue_comment,mcp__github__create_branch,mcp__github__create_issue,mcp__github__create_or_update_file,mcp__github__create_pull_request,mcp__github__delete_file,mcp__github__get_commit,mcp__github__get_file_contents,mcp__github__get_issue,mcp__github__get_issue_comments,mcp__github__get_pull_request,mcp__github__get_pull_request_comments,mcp__github__get_pull_request_diff,mcp__github__get_pull_request_files,mcp__github__get_pull_request_reviews,mcp__github__get_pull_request_status,mcp__github__list_branches,mcp__github__list_commits,mcp__github__list_files,mcp__github__list_issues,mcp__github__list_pull_requests,mcp__github__push_files,mcp__github__search_code,mcp__github__search_issues,mcp__github__search_pull_requests,mcp__github__update_issue"
           timeout_minutes: 15
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           mcp_config: /tmp/mcp-config/mcp-servers.json
