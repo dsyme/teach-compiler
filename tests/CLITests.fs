@@ -19,7 +19,7 @@ let ``CLI short help command works`` () =
 
 [<Fact>]
 let ``CLI with no arguments shows usage`` () =
-    let args = [| |]
+    let args = [||]
     let result = run args
     result |> should equal 0
 
@@ -33,14 +33,16 @@ let ``CLI with non-existent file returns error`` () =
 let ``CLI executes valid hello world file`` () =
     // Create a temporary test file
     let testFile = Path.GetTempFileName()
-    let testContent = """
+
+    let testContent =
+        """
 function main() {
     print("Hello, World!");
 }
 
 main();
 """
-    
+
     try
         File.WriteAllText(testFile, testContent)
         let args = [| testFile |]
@@ -54,14 +56,16 @@ main();
 let ``CLI executes file with verbose output`` () =
     // Create a temporary test file
     let testFile = Path.GetTempFileName()
-    let testContent = """
+
+    let testContent =
+        """
 function main() {
     print("Hello, World!");
 }
 
 main();
 """
-    
+
     try
         File.WriteAllText(testFile, testContent)
         let args = [| testFile; "--verbose" |]
@@ -75,14 +79,16 @@ main();
 let ``CLI executes file with short verbose flag`` () =
     // Create a temporary test file
     let testFile = Path.GetTempFileName()
-    let testContent = """
+
+    let testContent =
+        """
 function main() {
     print("Hello, World!");
 }
 
 main();
 """
-    
+
     try
         File.WriteAllText(testFile, testContent)
         let args = [| testFile; "-v" |]
@@ -96,7 +102,9 @@ main();
 let ``CLI handles syntax error in file`` () =
     // Create a temporary test file with syntax error
     let testFile = Path.GetTempFileName()
-    let testContent = """
+
+    let testContent =
+        """
 function main() {
     print("Hello, World!"
     // Missing closing parenthesis
@@ -104,7 +112,7 @@ function main() {
 
 main();
 """
-    
+
     try
         File.WriteAllText(testFile, testContent)
         let args = [| testFile |]
@@ -118,7 +126,9 @@ main();
 let ``CLI handles runtime error in file`` () =
     // Create a temporary test file with runtime error
     let testFile = Path.GetTempFileName()
-    let testContent = """
+
+    let testContent =
+        """
 function main() {
     // This will cause a division by zero error
     result = 10 / 0;
@@ -126,7 +136,7 @@ function main() {
 
 main();
 """
-    
+
     try
         File.WriteAllText(testFile, testContent)
         let args = [| testFile |]
@@ -147,7 +157,7 @@ let ``CLI handles empty file`` () =
     // Create a temporary empty file
     let testFile = Path.GetTempFileName()
     let testContent = ""
-    
+
     try
         File.WriteAllText(testFile, testContent)
         let args = [| testFile |]
@@ -161,11 +171,13 @@ let ``CLI handles empty file`` () =
 let ``CLI handles file with only comments`` () =
     // Create a temporary file with only comments
     let testFile = Path.GetTempFileName()
-    let testContent = """
+
+    let testContent =
+        """
 // This is a comment
 // Another comment
 """
-    
+
     try
         File.WriteAllText(testFile, testContent)
         let args = [| testFile |]

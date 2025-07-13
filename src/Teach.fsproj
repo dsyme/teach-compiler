@@ -10,15 +10,14 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="src/Lexer.fs" />
-    <Compile Include="src/Parser.fs" />
-    <Compile Include="src/Interpreter.fs" />
-    <Compile Include="src/CLI.fs" />
-    <Compile Include="src/Program.fs" />
+    <Compile Include="Lexer.fs" />
+    <Compile Include="Parser.fs" />
+    <Compile Include="Interpreter.fs" />
+    <Compile Include="CLI.fs" />
+    <Compile Include="Program.fs" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="FSharp.Core" Version="8.0.0" />
     <PackageReference Include="Argu" Version="6.2.4" />
   </ItemGroup>
 
