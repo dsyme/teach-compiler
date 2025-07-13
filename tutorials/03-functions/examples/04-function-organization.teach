@@ -1,0 +1,111 @@
+// Example 4: Function Organization and Code Structure
+// This example shows how to organize code using functions
+
+// Mathematical helper functions
+function calculateCircleArea(radius) {
+    return 3.14159 * radius * radius;
+}
+
+function calculateCircleCircumference(radius) {
+    return 2 * 3.14159 * radius;
+}
+
+function calculateRectangleArea(length, width) {
+    return length * width;
+}
+
+function calculateRectanglePerimeter(length, width) {
+    return 2 * (length + width);
+}
+
+// Display functions
+function displayCircleInfo(radius) {
+    let area = calculateCircleArea(radius);
+    let circumference = calculateCircleCircumference(radius);
+    
+    print("=== Circle Information ===");
+    print("Radius: " + toString(radius));
+    print("Area: " + toString(area));
+    print("Circumference: " + toString(circumference));
+    print("=========================");
+}
+
+function displayRectangleInfo(length, width) {
+    let area = calculateRectangleArea(length, width);
+    let perimeter = calculateRectanglePerimeter(length, width);
+    
+    print("=== Rectangle Information ===");
+    print("Length: " + toString(length));
+    print("Width: " + toString(width));
+    print("Area: " + toString(area));
+    print("Perimeter: " + toString(perimeter));
+    print("=============================");
+}
+
+// Validation functions
+function isPositive(number) {
+    return number > 0;
+}
+
+function isValidRectangle(length, width) {
+    return isPositive(length) && isPositive(width);
+}
+
+function isValidCircle(radius) {
+    return isPositive(radius);
+}
+
+// Main calculation functions
+function processCircle(radius) {
+    if (isValidCircle(radius)) {
+        displayCircleInfo(radius);
+    } else {
+        print("Error: Circle radius must be positive");
+    }
+}
+
+function processRectangle(length, width) {
+    if (isValidRectangle(length, width)) {
+        displayRectangleInfo(length, width);
+    } else {
+        print("Error: Rectangle dimensions must be positive");
+    }
+}
+
+function main() {
+    print("=== Geometry Calculator ===");
+    print("");
+    
+    // Process valid shapes
+    processCircle(5);
+    print("");
+    
+    processRectangle(8, 6);
+    print("");
+    
+    // Process invalid shapes to show error handling
+    processCircle(-3);
+    print("");
+    
+    processRectangle(10, -5);
+    print("");
+    
+    // Compare different circles
+    print("=== Circle Comparison ===");
+    let radius1 = 3;
+    let radius2 = 6;
+    
+    let area1 = calculateCircleArea(radius1);
+    let area2 = calculateCircleArea(radius2);
+    
+    print("Circle 1 (radius " + toString(radius1) + ") area: " + toString(area1));
+    print("Circle 2 (radius " + toString(radius2) + ") area: " + toString(area2));
+    
+    if (area2 > area1) {
+        print("Circle 2 has a larger area");
+    } else {
+        print("Circle 1 has a larger area");
+    }
+}
+
+main();

@@ -1,0 +1,146 @@
+// Example 5: Practical Functions for Real-World Tasks
+// This example shows functions that solve common problems
+
+// Temperature conversion functions
+function celsiusToFahrenheit(celsius) {
+    return (celsius * 9/5) + 32;
+}
+
+function fahrenheitToCelsius(fahrenheit) {
+    return (fahrenheit - 32) * 5/9;
+}
+
+// Grade calculation functions
+function calculateGrade(score) {
+    if (score >= 90) {
+        return "A";
+    } else if (score >= 80) {
+        return "B";
+    } else if (score >= 70) {
+        return "C";
+    } else if (score >= 60) {
+        return "D";
+    } else {
+        return "F";
+    }
+}
+
+function calculateGPA(grade) {
+    if (grade == "A") {
+        return 4.0;
+    } else if (grade == "B") {
+        return 3.0;
+    } else if (grade == "C") {
+        return 2.0;
+    } else if (grade == "D") {
+        return 1.0;
+    } else {
+        return 0.0;
+    }
+}
+
+// Financial calculation functions
+function calculateTip(billAmount, tipPercentage) {
+    return billAmount * (tipPercentage / 100);
+}
+
+function calculateTotalWithTip(billAmount, tipPercentage) {
+    let tip = calculateTip(billAmount, tipPercentage);
+    return billAmount + tip;
+}
+
+function calculateSimpleInterest(principal, rate, time) {
+    return principal * (rate / 100) * time;
+}
+
+// String utility functions
+function makeTitle(text) {
+    return "=== " + text + " ===";
+}
+
+function formatDecimal(number, places) {
+    // Simple formatting - multiply by 100, round, divide by 100
+    if (places == 1) {
+        return number;  // Simplified for this example
+    }
+    return number;
+}
+
+// Time utility functions
+function convertMinutesToHours(minutes) {
+    let hours = minutes / 60;
+    let remainingMinutes = minutes % 60;
+    return "Hours: " + toString(hours) + ", Minutes: " + toString(remainingMinutes);
+}
+
+function calculateAge(currentYear, birthYear) {
+    return currentYear - birthYear;
+}
+
+function main() {
+    print(makeTitle("Temperature Converter"));
+    
+    let tempC = 25;
+    let tempF = celsiusToFahrenheit(tempC);
+    print(toString(tempC) + "°C = " + toString(tempF) + "°F");
+    
+    let tempF2 = 77;
+    let tempC2 = fahrenheitToCelsius(tempF2);
+    print(toString(tempF2) + "°F = " + toString(tempC2) + "°C");
+    
+    print("");
+    print(makeTitle("Grade Calculator"));
+    
+    let score1 = 85;
+    let score2 = 92;
+    let score3 = 78;
+    
+    let grade1 = calculateGrade(score1);
+    let grade2 = calculateGrade(score2);
+    let grade3 = calculateGrade(score3);
+    
+    print("Score " + toString(score1) + " = Grade " + grade1 + " (GPA: " + toString(calculateGPA(grade1)) + ")");
+    print("Score " + toString(score2) + " = Grade " + grade2 + " (GPA: " + toString(calculateGPA(grade2)) + ")");
+    print("Score " + toString(score3) + " = Grade " + grade3 + " (GPA: " + toString(calculateGPA(grade3)) + ")");
+    
+    print("");
+    print(makeTitle("Restaurant Bill Calculator"));
+    
+    let billAmount = 45.50;
+    let tipPercent = 18;
+    let tip = calculateTip(billAmount, tipPercent);
+    let total = calculateTotalWithTip(billAmount, tipPercent);
+    
+    print("Bill Amount: $" + toString(billAmount));
+    print("Tip (" + toString(tipPercent) + "%): $" + toString(tip));
+    print("Total Amount: $" + toString(total));
+    
+    print("");
+    print(makeTitle("Investment Calculator"));
+    
+    let principal = 1000;
+    let interestRate = 5;
+    let years = 3;
+    let interest = calculateSimpleInterest(principal, interestRate, years);
+    
+    print("Principal: $" + toString(principal));
+    print("Interest Rate: " + toString(interestRate) + "%");
+    print("Time: " + toString(years) + " years");
+    print("Simple Interest: $" + toString(interest));
+    print("Total Amount: $" + toString(principal + interest));
+    
+    print("");
+    print(makeTitle("Time and Age Calculator"));
+    
+    let totalMinutes = 150;
+    let timeBreakdown = convertMinutesToHours(totalMinutes);
+    print("Total minutes: " + toString(totalMinutes));
+    print(timeBreakdown);
+    
+    let currentYear = 2025;
+    let birthYear = 2008;
+    let age = calculateAge(currentYear, birthYear);
+    print("If born in " + toString(birthYear) + ", age in " + toString(currentYear) + " is " + toString(age));
+}
+
+main();

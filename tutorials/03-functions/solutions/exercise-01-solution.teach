@@ -1,0 +1,17 @@
+// Exercise 1 Solution: Basic Function Creation
+// Create a function called 'introduceSelf' that takes a name and age as parameters
+// and prints a personalized introduction
+
+function introduceSelf(name, age) {
+    print("Hi, my name is " + name + " and I am " + toString(age) + " years old.");
+    print("It's great to meet you!");
+}
+
+function main() {
+    // Test your function with different values
+    introduceSelf("Alice", 16);
+    introduceSelf("Bob", 17);
+    introduceSelf("Charlie", 15);
+}
+
+main();

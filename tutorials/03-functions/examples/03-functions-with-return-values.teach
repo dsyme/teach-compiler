@@ -1,0 +1,86 @@
+// Example 3: Functions with Return Values
+// This example demonstrates how functions can return values
+
+function double(x) {
+    return x * 2;
+}
+
+function add(a, b) {
+    return a + b;
+}
+
+function multiply(a, b) {
+    return a * b;
+}
+
+function calculateRectangleArea(length, width) {
+    return length * width;
+}
+
+function formatCurrency(amount) {
+    return "$" + toString(amount);
+}
+
+function isEven(number) {
+    return (number % 2) == 0;
+}
+
+function getGreeting(name) {
+    return "Hello, " + name + "! Welcome to programming.";
+}
+
+function main() {
+    // Using return values in calculations
+    let originalNumber = 7;
+    let doubledNumber = double(originalNumber);
+    print("Original: " + toString(originalNumber));
+    print("Doubled: " + toString(doubledNumber));
+    
+    print("");
+    
+    // Combining function calls
+    let x = 5;
+    let y = 8;
+    let sum = add(x, y);
+    let product = multiply(x, y);
+    let totalArea = add(sum, product);
+    
+    print("Sum: " + toString(sum));
+    print("Product: " + toString(product));
+    print("Total: " + toString(totalArea));
+    
+    print("");
+    
+    // Practical calculations
+    let roomLength = 12;
+    let roomWidth = 10;
+    let area = calculateRectangleArea(roomLength, roomWidth);
+    print("Room area: " + toString(area) + " square feet");
+    
+    print("");
+    
+    // String formatting
+    let price = 29.99;
+    let formattedPrice = formatCurrency(price);
+    print("Item price: " + formattedPrice);
+    
+    print("");
+    
+    // Boolean returns
+    let testNumber = 24;
+    let evenResult = isEven(testNumber);
+    print(toString(testNumber) + " is even: " + toString(evenResult));
+    
+    let oddNumber = 15;
+    let oddResult = isEven(oddNumber);
+    print(toString(oddNumber) + " is even: " + toString(oddResult));
+    
+    print("");
+    
+    // String returns
+    let userName = "Alex";
+    let greeting = getGreeting(userName);
+    print(greeting);
+}
+
+main();

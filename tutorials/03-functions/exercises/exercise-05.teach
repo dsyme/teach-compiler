@@ -1,0 +1,58 @@
+// Exercise 5: Validation and Logic Functions
+// Create functions that make decisions and validate data
+
+// TODO: Create isAdult function
+// function isAdult(age) {
+//     // Return true if age >= 18, false otherwise
+//     // Your code here
+// }
+
+// TODO: Create canVote function
+// function canVote(age, country) {
+//     // For this exercise, assume voting age is 18 for all countries
+//     // Return true if person can vote, false otherwise
+//     // Your code here
+// }
+
+// TODO: Create calculateGrade function
+// function calculateGrade(score) {
+//     // Return letter grade based on score:
+//     // 90-100: "A"
+//     // 80-89: "B"
+//     // 70-79: "C"
+//     // 60-69: "D"
+//     // Below 60: "F"
+//     // Your code here
+// }
+
+function main() {
+    // Test isAdult function
+    let age1 = 16;
+    let age2 = 18;
+    let age3 = 25;
+    
+    print(toString(age1) + " is adult: " + toString(isAdult(age1)));
+    print(toString(age2) + " is adult: " + toString(isAdult(age2)));
+    print(toString(age3) + " is adult: " + toString(isAdult(age3)));
+    
+    print("");
+    
+    // Test canVote function
+    print(toString(age1) + " can vote in USA: " + toString(canVote(age1, "USA")));
+    print(toString(age2) + " can vote in Canada: " + toString(canVote(age2, "Canada")));
+    print(toString(age3) + " can vote in UK: " + toString(canVote(age3, "UK")));
+    
+    print("");
+    
+    // Test calculateGrade function
+    let scores = [95, 85, 75, 65, 55];
+    let i = 0;
+    while (i < 5) {
+        let score = scores[i];
+        let grade = calculateGrade(score);
+        print("Score " + toString(score) + " = Grade " + grade);
+        i = i + 1;
+    }
+}
+
+main();

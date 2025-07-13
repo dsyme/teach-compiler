@@ -1,0 +1,53 @@
+// Example 2: Functions with Parameters
+// This example shows how to pass information to functions
+
+function greetPerson(name) {
+    print("Hello, " + name + "! Nice to meet you.");
+}
+
+function calculateSquare(number) {
+    let result = number * number;
+    print(toString(number) + " squared equals " + toString(result));
+}
+
+function addTwoNumbers(a, b) {
+    let sum = a + b;
+    print(toString(a) + " + " + toString(b) + " = " + toString(sum));
+}
+
+function displayPersonInfo(name, age, city) {
+    print("=== Person Information ===");
+    print("Name: " + name);
+    print("Age: " + toString(age));
+    print("City: " + city);
+    print("==========================");
+}
+
+function main() {
+    // Single parameter functions
+    greetPerson("Alice");
+    greetPerson("Bob");
+    greetPerson("Charlie");
+    
+    print("");
+    
+    // Numeric parameter functions
+    calculateSquare(5);
+    calculateSquare(8);
+    calculateSquare(12);
+    
+    print("");
+    
+    // Multiple parameter functions
+    addTwoNumbers(10, 25);
+    addTwoNumbers(7, 13);
+    addTwoNumbers(100, 200);
+    
+    print("");
+    
+    // Mixed parameter types
+    displayPersonInfo("Diana", 16, "Seattle");
+    displayPersonInfo("Ethan", 17, "Portland");
+}
+
+main();

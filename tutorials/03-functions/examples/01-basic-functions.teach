@@ -1,0 +1,30 @@
+// Example 1: Basic Function Creation and Calling
+// This example demonstrates how to create and call simple functions
+
+function sayHello() {
+    print("Hello from my first function!");
+}
+
+function sayGoodbye() {
+    print("Goodbye from another function!");
+}
+
+function displayWelcome() {
+    print("=== Welcome to Functions! ===");
+    print("Functions help organize your code.");
+    print("They make programs easier to read and maintain.");
+}
+
+function main() {
+    // Call our functions in order
+    displayWelcome();
+    print("");  // Empty line for spacing
+    
+    sayHello();
+    sayGoodbye();
+    
+    print("");
+    print("=== Function Demo Complete ===");
+}
+
+main();
