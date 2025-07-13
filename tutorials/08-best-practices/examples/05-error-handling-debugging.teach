@@ -1,0 +1,461 @@
+// Example 5: Error Handling and Debugging Best Practices
+// This example shows how to write defensive code with good error handling
+
+// === Configuration Constants ===
+let maxAttempts = 3;
+let minAge = 0;
+let maxAge = 120;
+let minGrade = 0;
+let maxGrade = 100;
+
+// === Input Validation Functions ===
+function isValidAge(age) {
+    return age >= minAge && age <= maxAge;
+}
+
+function isValidGrade(grade) {
+    return grade >= minGrade && grade <= maxGrade;
+}
+
+function isValidName(name) {
+    // Check for empty string or only whitespace
+    if (name.trim().length == 0) {
+        return false;
+    }
+    
+    // Check for reasonable length (basic validation)
+    if (name.length > 50) {
+        return false;
+    }
+    
+    return true;
+}
+
+function isValidEmail(email) {
+    // Basic email validation - contains @ and at least one dot after @
+    if (!email.includes("@")) {
+        return false;
+    }
+    
+    let atIndex = email.indexOf("@");
+    let dotIndex = email.lastIndexOf(".");
+    
+    // @ should come before the last dot
+    if (atIndex >= dotIndex) {
+        return false;
+    }
+    
+    // Should have characters before @, between @ and dot, and after dot
+    if (atIndex == 0 || dotIndex == atIndex + 1 || dotIndex == email.length - 1) {
+        return false;
+    }
+    
+    return true;
+}
+
+// === Error Handling Functions ===
+function displayValidationError(field, value, requirement) {
+    print("ERROR: Invalid " + field + " '" + toString(value) + "'");
+    print("Requirement: " + requirement);
+    print("Please try again.");
+    print("");
+}
+
+function handleInputError(field, requirement) {
+    print("ERROR: Invalid input for " + field);
+    print("Requirement: " + requirement);
+    print("Please try again.");
+    print("");
+}
+
+function logError(functionName, errorType, details) {
+    print("DEBUG: Error in " + functionName + "()");
+    print("Type: " + errorType);
+    print("Details: " + details);
+    print("");
+}
+
+// === Robust Input Functions ===
+function getValidatedName() {
+    let attempts = 0;
+    
+    while (attempts < maxAttempts) {
+        let name = input("Enter full name: ");
+        
+        if (isValidName(name)) {
+            return name.trim();
+        }
+        
+        attempts = attempts + 1;
+        
+        if (name.trim().length == 0) {
+            displayValidationError("name", name, "Name cannot be empty");
+        } else if (name.length > 50) {
+            displayValidationError("name", name, "Name must be 50 characters or less");
+        }
+        
+        if (attempts < maxAttempts) {
+            print("Attempts remaining: " + toString(maxAttempts - attempts));
+        }
+    }
+    
+    // If we get here, all attempts were exhausted
+    print("ERROR: Maximum attempts reached for name input.");
+    return "";
+}
+
+function getValidatedAge() {
+    let attempts = 0;
+    
+    while (attempts < maxAttempts) {
+        let ageInput = input("Enter age (" + toString(minAge) + "-" + toString(maxAge) + "): ");
+        let age = parseInt(ageInput);
+        
+        // Check if parsing was successful
+        if (isNaN(age)) {
+            attempts = attempts + 1;
+            handleInputError("age", "Must be a valid number");
+            continue;
+        }
+        
+        if (isValidAge(age)) {
+            return age;
+        }
+        
+        attempts = attempts + 1;
+        displayValidationError("age", age, "Must be between " + toString(minAge) + " and " + toString(maxAge));
+        
+        if (attempts < maxAttempts) {
+            print("Attempts remaining: " + toString(maxAttempts - attempts));
+        }
+    }
+    
+    // If we get here, all attempts were exhausted
+    print("ERROR: Maximum attempts reached for age input.");
+    return -1;
+}
+
+function getValidatedEmail() {
+    let attempts = 0;
+    
+    while (attempts < maxAttempts) {
+        let email = input("Enter email address: ");
+        
+        if (isValidEmail(email)) {
+            return email.trim().toLowerCase();
+        }
+        
+        attempts = attempts + 1;
+        displayValidationError("email", email, "Must be a valid email format (example@domain.com)");
+        
+        if (attempts < maxAttempts) {
+            print("Attempts remaining: " + toString(maxAttempts - attempts));
+        }
+    }
+    
+    // If we get here, all attempts were exhausted
+    print("ERROR: Maximum attempts reached for email input.");
+    return "";
+}
+
+function getValidatedGrades(numberOfGrades) {
+    let grades = [];
+    let i = 0;
+    
+    while (i < numberOfGrades) {
+        let attempts = 0;
+        let gradeObtained = false;
+        
+        while (attempts < maxAttempts && !gradeObtained) {
+            let subject = "Subject " + toString(i + 1);
+            let gradeInput = input("Enter grade for " + subject + " (0-100): ");
+            let grade = parseFloat(gradeInput);
+            
+            // Check if parsing was successful
+            if (isNaN(grade)) {
+                attempts = attempts + 1;
+                handleInputError("grade", "Must be a valid number");
+                continue;
+            }
+            
+            if (isValidGrade(grade)) {
+                grades[i] = grade;
+                gradeObtained = true;
+            } else {
+                attempts = attempts + 1;
+                displayValidationError("grade", grade, "Must be between 0 and 100");
+                
+                if (attempts < maxAttempts) {
+                    print("Attempts remaining: " + toString(maxAttempts - attempts));
+                }
+            }
+        }
+        
+        if (!gradeObtained) {
+            print("ERROR: Could not obtain valid grade for " + subject);
+            return [];
+        }
+        
+        i = i + 1;
+    }
+    
+    return grades;
+}
+
+// === Data Processing Functions with Error Handling ===
+function calculateGradeStatistics(grades) {
+    // Defensive programming: check for empty array
+    if (grades.length == 0) {
+        logError("calculateGradeStatistics", "EmptyArray", "No grades provided");
+        return {
+            isValid: false,
+            error: "No grades to calculate statistics for"
+        };
+    }
+    
+    let total = 0;
+    let highest = grades[0];
+    let lowest = grades[0];
+    let i = 0;
+    
+    while (i < grades.length) {
+        // Defensive programming: validate each grade
+        if (!isValidGrade(grades[i])) {
+            logError("calculateGradeStatistics", "InvalidGrade", "Grade " + toString(grades[i]) + " at index " + toString(i));
+            return {
+                isValid: false,
+                error: "Invalid grade found in array: " + toString(grades[i])
+            };
+        }
+        
+        total = total + grades[i];
+        
+        if (grades[i] > highest) {
+            highest = grades[i];
+        }
+        
+        if (grades[i] < lowest) {
+            lowest = grades[i];
+        }
+        
+        i = i + 1;
+    }
+    
+    return {
+        isValid: true,
+        total: total,
+        average: total / grades.length,
+        highest: highest,
+        lowest: lowest,
+        count: grades.length
+    };
+}
+
+function determineLetterGrade(average) {
+    // Defensive programming: validate input
+    if (!isValidGrade(average)) {
+        logError("determineLetterGrade", "InvalidAverage", "Average " + toString(average) + " is not valid");
+        return "ERROR";
+    }
+    
+    if (average >= 90) {
+        return "A";
+    } else if (average >= 80) {
+        return "B";
+    } else if (average >= 70) {
+        return "C";
+    } else if (average >= 60) {
+        return "D";
+    } else {
+        return "F";
+    }
+}
+
+// === Testing Functions ===
+function testValidationFunctions() {
+    print("=== Testing Validation Functions ===");
+    
+    // Test name validation
+    print("Testing name validation:");
+    print("  '' (empty): " + toString(isValidName("")));  // Should be false
+    print("  'John Doe': " + toString(isValidName("John Doe")));  // Should be true
+    print("  '   ': " + toString(isValidName("   ")));  // Should be false
+    
+    // Test age validation
+    print("Testing age validation:");
+    print("  -5: " + toString(isValidAge(-5)));  // Should be false
+    print("  25: " + toString(isValidAge(25)));  // Should be true
+    print("  150: " + toString(isValidAge(150)));  // Should be false
+    
+    // Test grade validation
+    print("Testing grade validation:");
+    print("  -10: " + toString(isValidGrade(-10)));  // Should be false
+    print("  85: " + toString(isValidGrade(85)));  // Should be true
+    print("  120: " + toString(isValidGrade(120)));  // Should be false
+    
+    // Test email validation
+    print("Testing email validation:");
+    print("  'test@example.com': " + toString(isValidEmail("test@example.com")));  // Should be true
+    print("  'invalid.email': " + toString(isValidEmail("invalid.email")));  // Should be false
+    print("  'test@': " + toString(isValidEmail("test@")));  // Should be false
+    
+    print("============================");
+    print("");
+}
+
+function testGradeCalculation() {
+    print("=== Testing Grade Calculation ===");
+    
+    // Test with valid grades
+    let testGrades1 = [85, 90, 78, 92, 88];
+    let result1 = calculateGradeStatistics(testGrades1);
+    
+    if (result1.isValid) {
+        print("Test 1 - Valid grades:");
+        print("  Average: " + toString(result1.average));
+        print("  Highest: " + toString(result1.highest));
+        print("  Lowest: " + toString(result1.lowest));
+        print("  Letter Grade: " + determineLetterGrade(result1.average));
+    } else {
+        print("Test 1 - Error: " + result1.error);
+    }
+    
+    // Test with empty array
+    let testGrades2 = [];
+    let result2 = calculateGradeStatistics(testGrades2);
+    
+    if (result2.isValid) {
+        print("Test 2 - Empty array: Unexpected success");
+    } else {
+        print("Test 2 - Empty array: " + result2.error);
+    }
+    
+    // Test with invalid grade
+    let testGrades3 = [85, 120, 78];  // 120 is invalid
+    let result3 = calculateGradeStatistics(testGrades3);
+    
+    if (result3.isValid) {
+        print("Test 3 - Invalid grade: Unexpected success");
+    } else {
+        print("Test 3 - Invalid grade: " + result3.error);
+    }
+    
+    print("===============================");
+    print("");
+}
+
+// === Main Student Processing Function ===
+function processStudentWithErrorHandling() {
+    print("=== Student Information Collection ===");
+    print("Please enter the following information:");
+    print("");
+    
+    // Collect basic information
+    let name = getValidatedName();
+    if (name == "") {
+        print("FATAL ERROR: Could not obtain valid name. Exiting.");
+        return false;
+    }
+    
+    let age = getValidatedAge();
+    if (age == -1) {
+        print("FATAL ERROR: Could not obtain valid age. Exiting.");
+        return false;
+    }
+    
+    let email = getValidatedEmail();
+    if (email == "") {
+        print("FATAL ERROR: Could not obtain valid email. Exiting.");
+        return false;
+    }
+    
+    // Collect grades
+    let numberOfGrades = 4;  // Fixed number for this example
+    print("Now entering " + toString(numberOfGrades) + " grades:");
+    let grades = getValidatedGrades(numberOfGrades);
+    
+    if (grades.length == 0) {
+        print("FATAL ERROR: Could not obtain valid grades. Exiting.");
+        return false;
+    }
+    
+    // Process the data
+    let statistics = calculateGradeStatistics(grades);
+    
+    if (!statistics.isValid) {
+        print("FATAL ERROR: " + statistics.error);
+        return false;
+    }
+    
+    let letterGrade = determineLetterGrade(statistics.average);
+    
+    if (letterGrade == "ERROR") {
+        print("FATAL ERROR: Could not determine letter grade.");
+        return false;
+    }
+    
+    // Display results
+    print("");
+    print("=== Student Report ===");
+    print("Name: " + name);
+    print("Age: " + toString(age));
+    print("Email: " + email);
+    print("");
+    print("Grades: ");
+    let i = 0;
+    while (i < grades.length) {
+        print("  Subject " + toString(i + 1) + ": " + toString(grades[i]));
+        i = i + 1;
+    }
+    print("");
+    print("Statistics:");
+    print("  Total: " + toString(statistics.total));
+    print("  Average: " + toString(statistics.average));
+    print("  Highest: " + toString(statistics.highest));
+    print("  Lowest: " + toString(statistics.lowest));
+    print("  Letter Grade: " + letterGrade);
+    print("=====================");
+    
+    return true;
+}
+
+// === Main Program ===
+function main() {
+    print("=== Error Handling and Debugging Example ===");
+    print("This example demonstrates robust error handling practices.");
+    print("");
+    
+    // Run tests first
+    testValidationFunctions();
+    testGradeCalculation();
+    
+    // Process actual student data
+    let continueProcessing = true;
+    
+    while (continueProcessing) {
+        let success = processStudentWithErrorHandling();
+        
+        if (success) {
+            print("");
+            print("Student processed successfully!");
+        } else {
+            print("");
+            print("Student processing failed due to errors.");
+        }
+        
+        print("");
+        let continueInput = input("Process another student? (y/n): ");
+        continueProcessing = continueInput.toLowerCase() == "y" || continueInput.toLowerCase() == "yes";
+        
+        if (continueProcessing) {
+            print("");
+            print("" + "=".repeat(50));
+            print("");
+        }
+    }
+    
+    print("");
+    print("Program completed. Thank you for using the system!");
+}
+
+main();

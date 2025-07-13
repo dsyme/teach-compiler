@@ -1,0 +1,363 @@
+// Example 4: Code Refactoring - Before and After
+// This example shows how to improve code quality through refactoring
+
+// === BEFORE: Poor Code Quality ===
+// This section shows examples of poorly written code
+
+/*
+// Bad example - unclear names, poor structure, no validation
+function calc(a,b,c){
+let x=a+b+c;
+let y=x/3;
+if(y>=90){
+print("A");
+}else if(y>=80){
+print("B");
+}else if(y>=70){
+print("C");
+}else if(y>=60){
+print("D");
+}else{
+print("F");
+}
+print(y);
+}
+
+// Bad example - repetitive code, hard to maintain
+function processStudent1(){
+let n=input("Name: ");
+let s1=parseFloat(input("Score 1: "));
+let s2=parseFloat(input("Score 2: "));
+let s3=parseFloat(input("Score 3: "));
+let avg=(s1+s2+s3)/3;
+print(n+": "+avg);
+}
+
+function processStudent2(){
+let n=input("Name: ");
+let s1=parseFloat(input("Score 1: "));
+let s2=parseFloat(input("Score 2: "));
+let s3=parseFloat(input("Score 3: "));
+let avg=(s1+s2+s3)/3;
+print(n+": "+avg);
+}
+*/
+
+// === AFTER: Improved Code Quality ===
+// This section shows the same functionality with better practices
+
+// === Constants and Configuration ===
+let gradeThresholds = {
+    A: 90,
+    B: 80,
+    C: 70,
+    D: 60
+};
+
+let numberOfScores = 3;
+let maxScore = 100;
+let minScore = 0;
+
+// === Input Validation Functions ===
+function isValidScore(score) {
+    return score >= minScore && score <= maxScore;
+}
+
+function isValidName(name) {
+    return name.trim().length > 0;
+}
+
+function validateScores(scores) {
+    let i = 0;
+    while (i < scores.length) {
+        if (!isValidScore(scores[i])) {
+            return false;
+        }
+        i = i + 1;
+    }
+    return true;
+}
+
+// === Input Collection Functions ===
+function getStudentName() {
+    let name = input("Enter student name: ");
+    
+    while (!isValidName(name)) {
+        print("Error: Name cannot be empty. Please try again.");
+        name = input("Enter student name: ");
+    }
+    
+    return name.trim();
+}
+
+function getStudentScores() {
+    let scores = [];
+    let i = 0;
+    
+    while (i < numberOfScores) {
+        let scoreNumber = i + 1;
+        let prompt = "Enter score " + toString(scoreNumber) + " (0-100): ";
+        let score = parseFloat(input(prompt));
+        
+        while (!isValidScore(score)) {
+            print("Error: Score must be between 0 and 100. Please try again.");
+            score = parseFloat(input(prompt));
+        }
+        
+        scores[i] = score;
+        i = i + 1;
+    }
+    
+    return scores;
+}
+
+// === Calculation Functions ===
+function calculateAverage(scores) {
+    let total = 0;
+    let i = 0;
+    
+    while (i < scores.length) {
+        total = total + scores[i];
+        i = i + 1;
+    }
+    
+    return total / scores.length;
+}
+
+function convertToLetterGrade(average) {
+    if (average >= gradeThresholds.A) {
+        return "A";
+    } else if (average >= gradeThresholds.B) {
+        return "B";
+    } else if (average >= gradeThresholds.C) {
+        return "C";
+    } else if (average >= gradeThresholds.D) {
+        return "D";
+    } else {
+        return "F";
+    }
+}
+
+function calculateGradeStatistics(scores) {
+    let total = 0;
+    let highest = scores[0];
+    let lowest = scores[0];
+    let i = 0;
+    
+    while (i < scores.length) {
+        total = total + scores[i];
+        
+        if (scores[i] > highest) {
+            highest = scores[i];
+        }
+        
+        if (scores[i] < lowest) {
+            lowest = scores[i];
+        }
+        
+        i = i + 1;
+    }
+    
+    return {
+        total: total,
+        average: total / scores.length,
+        highest: highest,
+        lowest: lowest,
+        range: highest - lowest
+    };
+}
+
+// === Display Functions ===
+function displayScores(scores) {
+    print("Individual Scores:");
+    let i = 0;
+    while (i < scores.length) {
+        print("  Score " + toString(i + 1) + ": " + toString(scores[i]));
+        i = i + 1;
+    }
+}
+
+function displayGradeReport(studentName, scores, statistics, letterGrade) {
+    print("=== Grade Report ===");
+    print("Student: " + studentName);
+    print("");
+    
+    displayScores(scores);
+    print("");
+    
+    print("Statistics:");
+    print("  Total Points: " + toString(statistics.total));
+    print("  Average: " + toString(statistics.average));
+    print("  Highest Score: " + toString(statistics.highest));
+    print("  Lowest Score: " + toString(statistics.lowest));
+    print("  Score Range: " + toString(statistics.range));
+    print("  Letter Grade: " + letterGrade);
+    print("==================");
+}
+
+function displayGradeAnalysis(letterGrade, average) {
+    print("=== Performance Analysis ===");
+    
+    if (letterGrade == "A") {
+        print("Excellent work! Keep up the outstanding performance.");
+    } else if (letterGrade == "B") {
+        print("Good performance! You're doing well.");
+    } else if (letterGrade == "C") {
+        print("Satisfactory work. There's room for improvement.");
+    } else if (letterGrade == "D") {
+        print("Below average performance. Consider additional study time.");
+    } else {
+        print("Significant improvement needed. Please seek additional help.");
+    }
+    
+    // Provide specific feedback based on average
+    if (average >= 95) {
+        print("You're achieving at the highest level!");
+    } else if (average >= 85) {
+        print("You're performing above average.");
+    } else if (average >= 75) {
+        print("You're meeting expectations.");
+    } else if (average >= 65) {
+        print("You're approaching expectations.");
+    } else {
+        print("Additional support is recommended.");
+    }
+    
+    print("===========================");
+}
+
+// === Main Processing Functions ===
+function processStudent(studentNumber) {
+    print("=== Processing Student " + toString(studentNumber) + " ===");
+    print("");
+    
+    // Collect student data
+    let studentName = getStudentName();
+    let scores = getStudentScores();
+    
+    // Calculate statistics and grade
+    let statistics = calculateGradeStatistics(scores);
+    let letterGrade = convertToLetterGrade(statistics.average);
+    
+    // Display results
+    print("");
+    displayGradeReport(studentName, scores, statistics, letterGrade);
+    print("");
+    displayGradeAnalysis(letterGrade, statistics.average);
+    
+    return {
+        name: studentName,
+        scores: scores,
+        statistics: statistics,
+        letterGrade: letterGrade
+    };
+}
+
+function processMultipleStudents(numberOfStudents) {
+    let allStudents = [];
+    let i = 0;
+    
+    while (i < numberOfStudents) {
+        let student = processStudent(i + 1);
+        allStudents[i] = student;
+        
+        // Add separator between students (except after the last one)
+        if (i < numberOfStudents - 1) {
+            print("");
+            print("" + "=".repeat(40));
+            print("");
+        }
+        
+        i = i + 1;
+    }
+    
+    return allStudents;
+}
+
+function displayClassSummary(students) {
+    print("");
+    print("=== Class Summary ===");
+    
+    let classTotal = 0;
+    let classHighest = students[0].statistics.average;
+    let classLowest = students[0].statistics.average;
+    let gradeDistribution = { A: 0, B: 0, C: 0, D: 0, F: 0 };
+    
+    let i = 0;
+    while (i < students.length) {
+        let student = students[i];
+        let average = student.statistics.average;
+        
+        classTotal = classTotal + average;
+        
+        if (average > classHighest) {
+            classHighest = average;
+        }
+        
+        if (average < classLowest) {
+            classLowest = average;
+        }
+        
+        // Count grade distribution
+        if (student.letterGrade == "A") {
+            gradeDistribution.A = gradeDistribution.A + 1;
+        } else if (student.letterGrade == "B") {
+            gradeDistribution.B = gradeDistribution.B + 1;
+        } else if (student.letterGrade == "C") {
+            gradeDistribution.C = gradeDistribution.C + 1;
+        } else if (student.letterGrade == "D") {
+            gradeDistribution.D = gradeDistribution.D + 1;
+        } else {
+            gradeDistribution.F = gradeDistribution.F + 1;
+        }
+        
+        i = i + 1;
+    }
+    
+    let classAverage = classTotal / students.length;
+    
+    print("Number of Students: " + toString(students.length));
+    print("Class Average: " + toString(classAverage));
+    print("Highest Average: " + toString(classHighest));
+    print("Lowest Average: " + toString(classLowest));
+    print("");
+    print("Grade Distribution:");
+    print("  A: " + toString(gradeDistribution.A) + " students");
+    print("  B: " + toString(gradeDistribution.B) + " students");
+    print("  C: " + toString(gradeDistribution.C) + " students");
+    print("  D: " + toString(gradeDistribution.D) + " students");
+    print("  F: " + toString(gradeDistribution.F) + " students");
+    print("===================");
+}
+
+// === Main Program ===
+function main() {
+    print("=== Student Grade Processing System ===");
+    print("This example demonstrates refactored, high-quality code.");
+    print("");
+    
+    // Get number of students to process
+    let numberOfStudents = parseInt(input("Enter number of students to process: "));
+    
+    while (numberOfStudents <= 0) {
+        print("Error: Number of students must be positive.");
+        numberOfStudents = parseInt(input("Enter number of students to process: "));
+    }
+    
+    print("");
+    print("Processing " + toString(numberOfStudents) + " student(s)...");
+    print("");
+    
+    // Process all students
+    let allStudents = processMultipleStudents(numberOfStudents);
+    
+    // Display class summary if processing multiple students
+    if (numberOfStudents > 1) {
+        displayClassSummary(allStudents);
+    }
+    
+    print("");
+    print("Grade processing complete!");
+}
+
+main();

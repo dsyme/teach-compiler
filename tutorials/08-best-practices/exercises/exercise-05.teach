@@ -1,0 +1,61 @@
+// Exercise 5: Create a Best Practices Showcase
+// Create a small program that demonstrates all the best practices from this tutorial
+
+// TODO: Create a program that includes:
+// TODO: 1. Well-named variables and functions
+// TODO: 2. Clear code organization with logical grouping
+// TODO: 3. Meaningful comments that explain why, not what
+// TODO: 4. Consistent formatting and spacing
+// TODO: 5. Proper error handling and validation
+// TODO: 6. Functions with single responsibilities
+// TODO: 7. Reusable code patterns
+// TODO: 8. Self-documenting code
+
+// Suggested program ideas (choose one):
+// 1. A simple library book management system
+// 2. A student gradebook with statistics
+// 3. A basic inventory management system
+// 4. A personal finance tracker
+// 5. A simple task/todo list manager
+
+// Requirements:
+// - At least 5 functions with clear, specific purposes
+// - Input validation with helpful error messages
+// - Clear variable and function names
+// - Logical code organization
+// - Meaningful comments where appropriate
+// - Error handling for edge cases
+// - Consistent formatting throughout
+// - At least one example of code reuse
+
+// Example structure (you can modify this):
+
+// === Constants and Configuration ===
+// (Define any constants here)
+
+// === Input Validation Functions ===
+// (Functions to validate user input)
+
+// === Data Processing Functions ===
+// (Functions to process and manipulate data)
+
+// === Display Functions ===
+// (Functions to format and display output)
+
+// === Main Program Logic ===
+// (Main function that orchestrates the program)
+
+function main() {
+    // TODO: Implement your best practices showcase program here
+    print("TODO: Implement your best practices showcase program");
+    print("This should demonstrate all the principles learned in this tutorial:");
+    print("- Good naming conventions");
+    print("- Clear code organization");
+    print("- Meaningful comments");
+    print("- Proper error handling");
+    print("- Single-responsibility functions");
+    print("- Consistent formatting");
+    print("- Self-documenting code");
+}
+
+main();

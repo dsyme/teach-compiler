@@ -1,0 +1,253 @@
+// Example 3: Effective Comments and Documentation
+// This example demonstrates when and how to write meaningful comments
+
+// === Constants ===
+// These values are based on standard library loan policies
+let maxLoanDuration = 14;  // Maximum days a book can be borrowed
+let maxRenewalCount = 2;   // Maximum number of times a book can be renewed
+let overdueFinePerDay = 0.25;  // Fine amount in dollars per day overdue
+
+// === Data Structures ===
+// Book object structure: { title, author, isbn, isAvailable, dueDate, renewalCount }
+// User object structure: { name, id, borrowedBooks, totalFines }
+
+// === Core Library Functions ===
+
+// Calculate the fine for an overdue book
+// Uses a simple daily rate calculation
+function calculateOverdueFine(daysPastDue) {
+    if (daysPastDue <= 0) {
+        return 0;
+    }
+    
+    // Fine increases linearly with days overdue
+    return daysPastDue * overdueFinePerDay;
+}
+
+// Check if a book can be renewed
+// Business rules: Book must not be overdue and must have renewals remaining
+function canRenewBook(book, currentDate) {
+    let isNotOverdue = book.dueDate >= currentDate;
+    let hasRenewalsLeft = book.renewalCount < maxRenewalCount;
+    
+    return isNotOverdue && hasRenewalsLeft;
+}
+
+// Calculate new due date for book renewal
+// Extends the current due date by the standard loan period
+function calculateNewDueDate(currentDueDate) {
+    return currentDueDate + maxLoanDuration;
+}
+
+// Validate user input for book search
+// Ensures search terms are meaningful and not empty
+function isValidSearchTerm(searchTerm) {
+    // Trim whitespace and check if something remains
+    let trimmedTerm = searchTerm.trim();
+    return trimmedTerm.length > 0;
+}
+
+// === Book Management Functions ===
+
+function checkOutBook(book, user, currentDate) {
+    // Validate that book is available for checkout
+    if (!book.isAvailable) {
+        print("Error: Book '" + book.title + "' is not available for checkout.");
+        return false;
+    }
+    
+    // Check if user has reached borrowing limit
+    // Most libraries limit users to 5-10 books at once
+    let borrowingLimit = 5;
+    if (user.borrowedBooks.length >= borrowingLimit) {
+        print("Error: User has reached the maximum borrowing limit of " + toString(borrowingLimit) + " books.");
+        return false;
+    }
+    
+    // Check if user has outstanding fines
+    // Some libraries prevent checkout if fines exceed a threshold
+    let maxAllowedFines = 10.00;
+    if (user.totalFines > maxAllowedFines) {
+        print("Error: User has outstanding fines of $" + toString(user.totalFines) + ". Please pay fines before borrowing.");
+        return false;
+    }
+    
+    // Process the checkout
+    book.isAvailable = false;
+    book.dueDate = currentDate + maxLoanDuration;
+    book.renewalCount = 0;  // Reset renewal count for new checkout
+    
+    // Add book to user's borrowed books list
+    user.borrowedBooks.push(book);
+    
+    print("Book '" + book.title + "' checked out successfully.");
+    print("Due date: " + toString(book.dueDate));
+    
+    return true;
+}
+
+function returnBook(book, user, currentDate) {
+    // Calculate any fines for late return
+    let daysPastDue = currentDate - book.dueDate;
+    let fine = calculateOverdueFine(daysPastDue);
+    
+    // Process the return
+    book.isAvailable = true;
+    book.dueDate = 0;  // Clear due date
+    book.renewalCount = 0;  // Reset renewal count
+    
+    // Remove book from user's borrowed books
+    // Note: In a real implementation, you'd need to find and remove the book from the array
+    user.borrowedBooks = user.borrowedBooks.filter(b => b.isbn !== book.isbn);
+    
+    // Add any fine to user's account
+    if (fine > 0) {
+        user.totalFines = user.totalFines + fine;
+        print("Book returned with a fine of $" + toString(fine) + " for " + toString(daysPastDue) + " days overdue.");
+    } else {
+        print("Book '" + book.title + "' returned successfully with no fine.");
+    }
+    
+    return true;
+}
+
+function renewBook(book, user, currentDate) {
+    // Check if renewal is allowed
+    if (!canRenewBook(book, currentDate)) {
+        if (book.dueDate < currentDate) {
+            print("Error: Cannot renew overdue book. Please return the book and pay any fines.");
+        } else if (book.renewalCount >= maxRenewalCount) {
+            print("Error: Book has reached the maximum number of renewals (" + toString(maxRenewalCount) + ").");
+        }
+        return false;
+    }
+    
+    // Process the renewal
+    book.dueDate = calculateNewDueDate(book.dueDate);
+    book.renewalCount = book.renewalCount + 1;
+    
+    print("Book '" + book.title + "' renewed successfully.");
+    print("New due date: " + toString(book.dueDate));
+    print("Renewals remaining: " + toString(maxRenewalCount - book.renewalCount));
+    
+    return true;
+}
+
+// === Search and Display Functions ===
+
+function searchBooks(books, searchTerm) {
+    if (!isValidSearchTerm(searchTerm)) {
+        print("Error: Please enter a valid search term.");
+        return [];
+    }
+    
+    let results = [];
+    let searchLower = searchTerm.toLowerCase();
+    
+    // Search through all books for matches in title or author
+    // Case-insensitive search for better user experience
+    let i = 0;
+    while (i < books.length) {
+        let book = books[i];
+        let titleMatch = book.title.toLowerCase().includes(searchLower);
+        let authorMatch = book.author.toLowerCase().includes(searchLower);
+        
+        if (titleMatch || authorMatch) {
+            results.push(book);
+        }
+        
+        i = i + 1;
+    }
+    
+    return results;
+}
+
+function displayBookInfo(book) {
+    print("=== Book Information ===");
+    print("Title: " + book.title);
+    print("Author: " + book.author);
+    print("ISBN: " + book.isbn);
+    print("Status: " + (book.isAvailable ? "Available" : "Checked Out"));
+    
+    // Show due date only if book is checked out
+    if (!book.isAvailable) {
+        print("Due Date: " + toString(book.dueDate));
+        print("Renewals Used: " + toString(book.renewalCount) + "/" + toString(maxRenewalCount));
+    }
+    
+    print("========================");
+}
+
+function displayUserInfo(user) {
+    print("=== User Information ===");
+    print("Name: " + user.name);
+    print("ID: " + user.id);
+    print("Books Borrowed: " + toString(user.borrowedBooks.length));
+    print("Total Fines: $" + toString(user.totalFines));
+    
+    // Show borrowed books if any
+    if (user.borrowedBooks.length > 0) {
+        print("Borrowed Books:");
+        let i = 0;
+        while (i < user.borrowedBooks.length) {
+            let book = user.borrowedBooks[i];
+            print("  - " + book.title + " (Due: " + toString(book.dueDate) + ")");
+            i = i + 1;
+        }
+    }
+    
+    print("========================");
+}
+
+// === Main Program ===
+function main() {
+    print("=== Library Management System ===");
+    print("This example demonstrates effective commenting practices.");
+    print("");
+    
+    // Sample data for demonstration
+    // In a real system, this would be loaded from a database
+    let sampleBook = {
+        title: "The Great Gatsby",
+        author: "F. Scott Fitzgerald",
+        isbn: "978-0-7432-7356-5",
+        isAvailable: true,
+        dueDate: 0,
+        renewalCount: 0
+    };
+    
+    let sampleUser = {
+        name: "John Doe",
+        id: "USER001",
+        borrowedBooks: [],
+        totalFines: 0
+    };
+    
+    let currentDate = 1000;  // Simulated current date
+    
+    print("=== Demonstration ===");
+    print("");
+    
+    // Demonstrate book checkout
+    print("1. Checking out book:");
+    displayBookInfo(sampleBook);
+    checkOutBook(sampleBook, sampleUser, currentDate);
+    print("");
+    
+    // Demonstrate book renewal
+    print("2. Renewing book:");
+    renewBook(sampleBook, sampleUser, currentDate);
+    print("");
+    
+    // Demonstrate overdue return
+    print("3. Returning book late:");
+    let returnDate = currentDate + maxLoanDuration + 5;  // 5 days overdue
+    returnBook(sampleBook, sampleUser, returnDate);
+    print("");
+    
+    // Display final user information
+    print("4. Final user status:");
+    displayUserInfo(sampleUser);
+}
+
+main();

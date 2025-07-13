@@ -1,0 +1,72 @@
+// Exercise 1: Improve Variable Names
+// Fix the variable names in this code to make it more readable and maintainable
+
+// This function calculates the average of three test scores and returns a letter grade
+function calc(x, y, z) {
+    let a = x + y + z;
+    let b = a / 3;
+    let c = "";
+    
+    if (b >= 90) {
+        c = "A";
+    } else if (b >= 80) {
+        c = "B";
+    } else if (b >= 70) {
+        c = "C";
+    } else if (b >= 60) {
+        c = "D";
+    } else {
+        c = "F";
+    }
+    
+    return c;
+}
+
+// This function processes a bank account transaction
+function process(t, amt, bal) {
+    let r = 0;
+    
+    if (t == "deposit") {
+        r = bal + amt;
+    } else if (t == "withdraw") {
+        if (amt <= bal) {
+            r = bal - amt;
+        } else {
+            print("Error: Not enough money");
+            r = bal;
+        }
+    }
+    
+    return r;
+}
+
+// This function calculates compound interest
+function compound(p, r, t) {
+    let result = p;
+    let i = 0;
+    
+    while (i < t) {
+        result = result * (1 + r);
+        i = i + 1;
+    }
+    
+    return result;
+}
+
+function main() {
+    // Test the functions with poor variable names
+    let grade1 = calc(85, 90, 78);
+    print("Grade: " + grade1);
+    
+    let newBalance = process("deposit", 100, 500);
+    print("New balance: " + toString(newBalance));
+    
+    let finalAmount = compound(1000, 0.05, 3);
+    print("Final amount: " + toString(finalAmount));
+}
+
+// TODO: Improve the variable names in all functions to make them more descriptive
+// TODO: Make sure function names clearly indicate what they do
+// TODO: Use consistent naming conventions throughout
+
+main();

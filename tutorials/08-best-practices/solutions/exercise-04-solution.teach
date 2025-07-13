@@ -1,0 +1,174 @@
+// Solution 4: Code Review and Cleanup
+// This solution fixes all the issues found in the original code
+
+// === Constants ===
+let highThreshold = 100;
+let numberOfSubjects = 3;
+
+// Calculate total score and provide feedback based on threshold
+// Parameters: mathScore, englishScore, scienceScore - individual subject scores
+// Returns: nothing (displays results directly)
+function evaluateStudentPerformance(mathScore, englishScore, scienceScore) {
+    let totalScore = mathScore + englishScore + scienceScore;
+    
+    if (totalScore > highThreshold) {
+        print("High performance");
+    } else {
+        print("Needs improvement");
+    }
+    
+    let averageScore = totalScore / numberOfSubjects;
+    print("Average score: " + toString(averageScore));
+}
+
+// Calculate the sum of all positive numbers in an array
+// This function filters out negative numbers and zeros
+// Parameters: numbers - array of numeric values
+// Returns: sum of all positive numbers
+function calculatePositiveSum(numbers) {
+    let totalSum = 0;
+    let i = 0;
+    
+    while (i < numbers.length) {
+        if (numbers[i] > 0) {
+            totalSum = totalSum + numbers[i];
+        }
+        i = i + 1;
+    }
+    
+    return totalSum;
+}
+
+// Process an array of numbers by doubling even numbers and keeping odd numbers unchanged
+// This function applies different transformations based on whether numbers are even or odd
+// Parameters: inputNumbers - array of integers to process
+// Returns: new array with transformed values
+function processNumberArray(inputNumbers) {
+    let processedNumbers = [];
+    let i = 0;
+    
+    while (i < inputNumbers.length) {
+        let currentNumber = inputNumbers[i];
+        
+        if (currentNumber % 2 == 0) {
+            // Double even numbers
+            processedNumbers.push(currentNumber * 2);
+        } else {
+            // Keep odd numbers unchanged
+            processedNumbers.push(currentNumber);
+        }
+        
+        i = i + 1;
+    }
+    
+    return processedNumbers;
+}
+
+// Validate that a string meets basic requirements
+// Checks for null/empty strings and length limits
+// Parameters: inputString - string to validate
+// Returns: true if valid, false otherwise
+function validateString(inputString) {
+    // Check for null or empty string
+    if (inputString == "" || inputString == null) {
+        return false;
+    }
+    
+    // Check for reasonable length limit
+    let maxLength = 50;
+    if (inputString.length > maxLength) {
+        return false;
+    }
+    
+    return true;
+}
+
+// Analyze an array of numbers and calculate comprehensive statistics
+// This function computes sum, average, maximum, minimum, and count
+// Parameters: numbers - array of numeric values
+// Returns: object with statistical information
+function analyzeNumbers(numbers) {
+    // Handle empty array case
+    if (numbers.length == 0) {
+        return {
+            sum: 0,
+            average: 0,
+            maximum: 0,
+            minimum: 0,
+            count: 0
+        };
+    }
+    
+    let sum = 0;
+    let count = 0;
+    let maximum = numbers[0];
+    let minimum = numbers[0];
+    
+    let i = 0;
+    while (i < numbers.length) {
+        let currentNumber = numbers[i];
+        
+        sum = sum + currentNumber;
+        count = count + 1;
+        
+        if (currentNumber > maximum) {
+            maximum = currentNumber;
+        }
+        
+        if (currentNumber < minimum) {
+            minimum = currentNumber;
+        }
+        
+        i = i + 1;
+    }
+    
+    let average = sum / count;
+    
+    return {
+        sum: sum,
+        average: average,
+        maximum: maximum,
+        minimum: minimum,
+        count: count
+    };
+}
+
+function main() {
+    // Test data for demonstrations
+    let sampleNumbers = [1, 2, 3, 4, 5];
+    
+    // Test student performance evaluation
+    evaluateStudentPerformance(85, 90, 78);
+    
+    // Test positive sum calculation
+    let positiveSum = calculatePositiveSum(sampleNumbers);
+    print("Sum of positive numbers: " + toString(positiveSum));
+    
+    // Test number array processing
+    let processedArray = processNumberArray(sampleNumbers);
+    print("Processed array: " + toString(processedArray));
+    
+    // Test string validation
+    let isValid = validateString("test string");
+    print("String validation result: " + toString(isValid));
+    
+    // Test number analysis
+    let analysis = analyzeNumbers(sampleNumbers);
+    print("Analysis - Average: " + toString(analysis.average));
+    print("Analysis - Maximum: " + toString(analysis.maximum));
+    print("Analysis - Minimum: " + toString(analysis.minimum));
+}
+
+// Key improvements made:
+// 1. Descriptive function names that clearly indicate purpose
+// 2. Meaningful variable names throughout all functions
+// 3. Consistent formatting with proper spacing and indentation
+// 4. Added comprehensive comments explaining purpose and logic
+// 5. Replaced magic numbers with named constants
+// 6. Added input validation and error handling
+// 7. Used consistent coding style throughout
+// 8. Separated concerns into focused functions
+// 9. Made conditional statements more readable
+// 10. Added proper documentation for parameters and return values
+
+main();

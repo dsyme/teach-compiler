@@ -1,0 +1,201 @@
+// Example 2: Code Organization and Structure
+// This example shows how to organize code logically using functions
+
+// === Input/Output Functions ===
+function getStudentName() {
+    return input("Enter student name: ");
+}
+
+function getSubjectScore(subjectName) {
+    let prompt = "Enter " + subjectName + " score (0-100): ";
+    return parseFloat(input(prompt));
+}
+
+function displayGradeReport(studentName, subjects, scores, averageScore, letterGrade) {
+    print("=== Grade Report ===");
+    print("Student: " + studentName);
+    print("Subjects and Scores:");
+    
+    let i = 0;
+    while (i < subjects.length) {
+        print("  " + subjects[i] + ": " + toString(scores[i]));
+        i = i + 1;
+    }
+    
+    print("Average: " + toString(averageScore));
+    print("Letter Grade: " + letterGrade);
+    print("==================");
+}
+
+// === Calculation Functions ===
+function calculateAverage(scores) {
+    let total = 0;
+    let i = 0;
+    
+    while (i < scores.length) {
+        total = total + scores[i];
+        i = i + 1;
+    }
+    
+    return total / scores.length;
+}
+
+function convertToLetterGrade(numericGrade) {
+    if (numericGrade >= 90) {
+        return "A";
+    } else if (numericGrade >= 80) {
+        return "B";
+    } else if (numericGrade >= 70) {
+        return "C";
+    } else if (numericGrade >= 60) {
+        return "D";
+    } else {
+        return "F";
+    }
+}
+
+function calculateGradeStatistics(scores) {
+    let total = 0;
+    let highest = scores[0];
+    let lowest = scores[0];
+    let i = 0;
+    
+    while (i < scores.length) {
+        total = total + scores[i];
+        
+        if (scores[i] > highest) {
+            highest = scores[i];
+        }
+        
+        if (scores[i] < lowest) {
+            lowest = scores[i];
+        }
+        
+        i = i + 1;
+    }
+    
+    return {
+        total: total,
+        average: total / scores.length,
+        highest: highest,
+        lowest: lowest
+    };
+}
+
+// === Validation Functions ===
+function isValidScore(score) {
+    return score >= 0 && score <= 100;
+}
+
+function isValidName(name) {
+    return name != "";
+}
+
+function validateAllScores(scores) {
+    let i = 0;
+    while (i < scores.length) {
+        if (!isValidScore(scores[i])) {
+            return false;
+        }
+        i = i + 1;
+    }
+    return true;
+}
+
+// === Data Collection Functions ===
+function collectStudentData() {
+    let studentName = getStudentName();
+    
+    while (!isValidName(studentName)) {
+        print("Error: Name cannot be empty.");
+        studentName = getStudentName();
+    }
+    
+    let subjects = ["Math", "English", "Science", "History"];
+    let scores = [];
+    let i = 0;
+    
+    while (i < subjects.length) {
+        let score = getSubjectScore(subjects[i]);
+        
+        while (!isValidScore(score)) {
+            print("Error: Score must be between 0 and 100.");
+            score = getSubjectScore(subjects[i]);
+        }
+        
+        scores[i] = score;
+        i = i + 1;
+    }
+    
+    return {
+        name: studentName,
+        subjects: subjects,
+        scores: scores
+    };
+}
+
+// === Processing Functions ===
+function processStudentGrades(studentData) {
+    let averageScore = calculateAverage(studentData.scores);
+    let letterGrade = convertToLetterGrade(averageScore);
+    let statistics = calculateGradeStatistics(studentData.scores);
+    
+    return {
+        name: studentData.name,
+        subjects: studentData.subjects,
+        scores: studentData.scores,
+        average: averageScore,
+        letterGrade: letterGrade,
+        statistics: statistics
+    };
+}
+
+function generateDetailedReport(gradeData) {
+    displayGradeReport(
+        gradeData.name,
+        gradeData.subjects,
+        gradeData.scores,
+        gradeData.average,
+        gradeData.letterGrade
+    );
+    
+    print("");
+    print("=== Detailed Statistics ===");
+    print("Total Points: " + toString(gradeData.statistics.total));
+    print("Highest Score: " + toString(gradeData.statistics.highest));
+    print("Lowest Score: " + toString(gradeData.statistics.lowest));
+    print("=========================");
+}
+
+// === Main Program ===
+function main() {
+    print("=== Student Grade Management System ===");
+    print("");
+    
+    // Collect student data
+    let studentData = collectStudentData();
+    
+    // Process the grades
+    let gradeData = processStudentGrades(studentData);
+    
+    // Generate and display report
+    print("");
+    generateDetailedReport(gradeData);
+    
+    // Additional analysis
+    print("");
+    print("=== Grade Analysis ===");
+    if (gradeData.average >= 90) {
+        print("Excellent performance! Keep up the great work!");
+    } else if (gradeData.average >= 80) {
+        print("Good performance! Room for improvement in some areas.");
+    } else if (gradeData.average >= 70) {
+        print("Satisfactory performance. Consider additional study time.");
+    } else if (gradeData.average >= 60) {
+        print("Needs improvement. Consider seeking additional help.");
+    } else {
+        print("Significant improvement needed. Please speak with your teacher.");
+    }
+}
+
+main();
