@@ -39,7 +39,8 @@ function main() {
     print("Suddenly, a " + color + " " + animal + " jumped through the window!");
     print("The " + animal + " knew exactly what to do - it began to " + verb2 + " around the " + silly_noun + "!");
     print("");
-    print("As if by magic, the " + silly_noun + " transformed into " + toString(number * 3) + " pieces of delicious " + food + "!");
+    let transformed_food = toString(number * 3) + " pieces of delicious " + food;
+    print("As if by magic, the " + silly_noun + " transformed into " + transformed_food + "!");
     print("The whole class cheered! " + studentName + " had helped save the day!");
     print("");
     print("From that day forward, " + studentName + " was known as the most " + adjective2 + " student in the school,");

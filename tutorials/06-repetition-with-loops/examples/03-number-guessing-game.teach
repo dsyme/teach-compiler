@@ -13,7 +13,8 @@ function main() {
     let maxAttempts = 10;
     
     while (guess != secretNumber && attempts < maxAttempts) {
-        guess = toNumber(input("Enter your guess (attempt " + toString(attempts + 1) + "/" + toString(maxAttempts) + "): "));
+        let attemptInfo = "attempt " + toString(attempts + 1) + "/" + toString(maxAttempts);
+        guess = toNumber(input("Enter your guess (" + attemptInfo + "): "));
         attempts = attempts + 1;
         
         if (guess < secretNumber) {

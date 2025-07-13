@@ -1,0 +1,22 @@
+// Test various comment scenarios
+function test() {
+    // Comment before statement
+    let x = 5; // Comment after statement
+    
+    // Comment with expression split
+    let y = 10 + // Comment in middle
+        20;
+    
+    // Comment before function call
+    print(x); // Comment after function call
+    
+    // Multiple comments
+    let z = x + y; // First comment
+    // Second comment
+    print(z); // Third comment
+    
+    return x + y + z; // Return comment
+}
+
+// Call the function
+test(); // Final comment

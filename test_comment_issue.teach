@@ -1,0 +1,5 @@
+// Test comment at the end of expression
+let x = 5 + 3; // This should work
+let y = 10 - 2; // Another comment
+print(x);
+print(y);
