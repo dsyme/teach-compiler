@@ -140,6 +140,17 @@ let repl () =
                         | Some (String s) -> printfn "%s" s
                         | Some (Boolean b) -> printfn "%b" b
                         | Some Unit -> ()
+                        | Some (Array elements) ->
+                            let formatValue = function
+                                | Number n -> string n
+                                | String s -> sprintf "\"%s\"" s
+                                | Boolean b -> string b
+                                | Unit -> "()"
+                                | Function _ -> "<function>"
+                                | Array _ -> "<array>"
+                            let elementsStr = elements |> List.map formatValue |> String.concat ", "
+                            printfn "[%s]" elementsStr
+                        | Some (Function _) -> printfn "<function>"
                         | None -> ()
                         loop ()
                     | Error err ->

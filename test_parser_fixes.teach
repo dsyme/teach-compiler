@@ -1,0 +1,30 @@
+// Test file for parser fixes
+// This file tests comment handling and array literal parsing
+
+// First, let's test basic array creation and display
+let numbers = [1, 2, 3, 4, 5];
+print("Array of numbers:");
+print(numbers);
+
+// Test empty array
+let empty = [];
+print("Empty array:");
+print(empty);
+
+// Test mixed array with expressions
+let mixed = [1 + 2, 3 * 4, 5 - 1];
+print("Mixed array:");
+print(mixed);
+
+// Test string array
+let strings = ["hello", "world", "test"];
+print("String array:");
+print(strings);
+
+// Test boolean array
+let bools = [true, false, true];
+print("Boolean array:");
+print(bools);
+
+// Test that comments are properly ignored
+print("Comments work!"); // This is an inline comment

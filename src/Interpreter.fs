@@ -9,6 +9,7 @@ type Value =
     | Boolean of bool
     | Unit
     | Function of string list * Statement list * Environment
+    | Array of Value list
 
 and Environment = Dictionary<string, Value>
 
@@ -38,6 +39,17 @@ let setupBuiltins () =
             | [ Boolean b ] ->
                 printfn "%b" b
                 Ok Unit
+            | [ Array elements ] ->
+                let formatValue = function
+                    | Number n -> string n
+                    | String s -> sprintf "\"%s\"" s
+                    | Boolean b -> string b
+                    | Unit -> "()"
+                    | Function _ -> "<function>"
+                    | Array _ -> "<array>"
+                let elementsStr = elements |> List.map formatValue |> String.concat ", "
+                printfn "[%s]" elementsStr
+                Ok Unit
             | [] ->
                 printfn ""
                 Ok Unit
@@ -45,7 +57,7 @@ let setupBuiltins () =
                 Error(
                     InvalidArguments(
                         "print",
-                        "The print function can take 0 or 1 argument (text, number, or boolean). Try: print(\"Hello\") or print(42)"
+                        "The print function can take 0 or 1 argument (text, number, boolean, or array). Try: print(\"Hello\") or print([1, 2, 3])"
                     )
                 )
 
@@ -184,11 +196,21 @@ let setupBuiltins () =
             | [ Number n ] -> Ok(String(string n))
             | [ Boolean b ] -> Ok(String(string b))
             | [ String s ] -> Ok(String s)
+            | [ Array elements ] ->
+                let formatValue = function
+                    | Number n -> string n
+                    | String s -> sprintf "\"%s\"" s
+                    | Boolean b -> string b
+                    | Unit -> "()"
+                    | Function _ -> "<function>"
+                    | Array _ -> "<array>"
+                let elementsStr = elements |> List.map formatValue |> String.concat ", "
+                Ok(String(sprintf "[%s]" elementsStr))
             | _ ->
                 Error(
                     InvalidArguments(
                         "toString",
-                        "The toString function needs exactly one argument (number, boolean, or string). Try: toString(42) to get \"42\""
+                        "The toString function needs exactly one argument (number, boolean, string, or array). Try: toString([1, 2, 3]) to get \"[1, 2, 3]\""
                     )
                 )
 
@@ -266,6 +288,18 @@ let rec evaluateExpression (env: Environment) (expr: Expression) : Result<Value,
             | _ -> Error(InvalidOperation op)
         | Error err -> Error err
         | _ -> Error(TypeError "Unary operation type mismatch")
+    | ArrayLiteral elements ->
+        let rec evaluateElements acc remaining =
+            match remaining with
+            | [] -> Ok(List.rev acc)
+            | elem :: rest ->
+                match evaluateExpression env elem with
+                | Ok value -> evaluateElements (value :: acc) rest
+                | Error err -> Error err
+        
+        match evaluateElements [] elements with
+        | Ok values -> Ok(Array(values))
+        | Error err -> Error err
     | FunctionCall(name, args) ->
         if builtinFunctions.ContainsKey(name) then
             match args |> List.map (evaluateExpression env) with
