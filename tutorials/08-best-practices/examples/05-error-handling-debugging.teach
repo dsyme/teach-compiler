@@ -221,7 +221,8 @@ function calculateGradeStatistics(grades) {
     while (i < grades.length) {
         // Defensive programming: validate each grade
         if (!isValidGrade(grades[i])) {
-            logError("calculateGradeStatistics", "InvalidGrade", "Grade " + toString(grades[i]) + " at index " + toString(i));
+            logError("calculateGradeStatistics", "InvalidGrade", 
+                "Grade " + toString(grades[i]) + " at index " + toString(i));
             return {
                 isValid: false,
                 error: "Invalid grade found in array: " + toString(grades[i])

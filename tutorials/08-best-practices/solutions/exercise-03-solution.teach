@@ -203,7 +203,8 @@ function displayRecommendations(recommendations) {
     }
 }
 
-function displayCompleteReport(name, scores, total, average, letterGrade, highest, lowest, strongestSubject, weakestSubject, recommendations) {
+function displayCompleteReport(name, scores, total, average, letterGrade, highest, lowest, 
+                                strongestSubject, weakestSubject, recommendations) {
     print("=== Student Grade Report ===");
     print("Student: " + name);
     print("");
@@ -250,7 +251,8 @@ function processStudentGrades() {
     allRecommendations.push(overallRecommendation);
     
     // Display comprehensive report
-    displayCompleteReport(name, scores, total, average, letterGrade, highest, lowest, strongestSubject, weakestSubject, allRecommendations);
+    displayCompleteReport(name, scores, total, average, letterGrade, highest, lowest, 
+        strongestSubject, weakestSubject, allRecommendations);
 }
 
 function main() {
