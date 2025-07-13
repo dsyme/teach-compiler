@@ -85,6 +85,11 @@ jobs:
         
         echo "notes_file=release_notes.md" >> $GITHUB_OUTPUT
     
+    - name: Generate checksums
+      run: |
+        cd release
+        sha256sum *.tar.gz *.zip > checksums.txt
+    
     - name: Create GitHub Release
       uses: softprops/action-gh-release@v1
       with:
@@ -94,11 +99,11 @@ jobs:
         draft: false
         prerelease: false
         files: |
-          ./release/teach-linux-x64.tar.gz
-          ./release/teach-win-x64.zip
-          ./release/teach-osx-x64.tar.gz
-          ./release/teach-linux-x64-portable.tar.gz
-          ./release/teach-win-x64-portable.zip
-          ./release/teach-osx-x64-portable.tar.gz
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          release/teach-linux-x64.tar.gz
+          release/teach-win-x64.zip
+          release/teach-osx-x64.tar.gz
+          release/teach-linux-x64-portable.tar.gz
+          release/teach-win-x64-portable.zip
+          release/teach-osx-x64-portable.tar.gz
+          release/checksums.txt
+        token: ${{ secrets.GITHUB_TOKEN }}
