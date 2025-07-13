@@ -259,7 +259,10 @@ let parse (tokens: Token list) : Result<Program, ParseError> =
                         match parseExpression tokens with
                         | Ok(expr, Comma :: rest) -> parseArgs rest (expr :: acc)
                         | Ok(expr, RightParen :: rest) -> Ok(List.rev (expr :: acc), rest)
-                        | Ok(expr, rest) -> Ok(List.rev (expr :: acc), rest)
+                        | Ok(expr, rest) -> 
+                            match rest with
+                            | [] -> Error(UnexpectedEndOfFile)
+                            | token :: _ -> Error(UnexpectedToken(token, 0))
                         | Error err -> Error err
 
                 match parseArgs rest [] with
