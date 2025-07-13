@@ -93,7 +93,7 @@ jobs:
           
           If you can't find any suitable issues to work on, just exit.
           
-          Then perform all the steps to complete the issue. Create a pull request with your changes. You can read code, search the web and use other tools to help you understand the project and its requirements. You can also use the GitHub MCP tools.
+          Then perform all the steps to complete the issue. Create a pull request with your changes and if appropriate include a "Fixes" note indicating it fixes the issue. You can read code, search the web and use other tools to help you understand the project and its requirements. You can also use the GitHub MCP tools.
           
           > NOTE: If changes need to be made to .github/workflows, you won't be able to do that directly. Instead, put the new versions of the files under .github/workflows-new (leave the old ones unchanged) and mention this very clearly in your pull request.
           
