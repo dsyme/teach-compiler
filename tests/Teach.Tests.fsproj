@@ -16,6 +16,7 @@
     <Compile Include="ComprehensiveParserTests.fs" />
     <Compile Include="ComprehensiveInterpreterTests.fs" />
     <Compile Include="ExampleTests.fs" />
+    <Compile Include="TutorialValidationTests.fs" />
     <Compile Include="IntegrationTests.fs" />
     <Compile Include="PerformanceTests.fs" />
     <Compile Include="RegressionTests.fs" />
