@@ -20,10 +20,25 @@ let captureConsoleOutput (action: unit -> unit) : string =
     finally
         System.Console.SetOut(originalOut)
 
+// Helper function to find the repository root
+let findRepoRoot () : string =
+    let rec findUp (dir: string) =
+        if File.Exists(Path.Combine(dir, "Teach.sln")) then
+            dir
+        else
+            let parent = Directory.GetParent(dir)
+            if parent = null then
+                failwith "Could not find repository root"
+            else
+                findUp parent.FullName
+    findUp (Directory.GetCurrentDirectory())
+
 // Helper function to run a Teach program file and capture output
 let runExampleProgram (filename: string) : Result<string, string> =
     try
-        let content = File.ReadAllText(filename)
+        let repoRoot = findRepoRoot()
+        let fullPath = Path.Combine(repoRoot, filename)
+        let content = File.ReadAllText(fullPath)
 
         match tokenize content with
         | Ok tokens ->
@@ -57,7 +72,9 @@ let ``all examples compile without errors`` () =
           "examples/2-conditionals/03-logical-operators.teach" ]
 
     for filename in exampleFiles do
-        let content = File.ReadAllText(filename)
+        let repoRoot = findRepoRoot()
+        let fullPath = Path.Combine(repoRoot, filename)
+        let content = File.ReadAllText(fullPath)
 
         // Test lexing
         match tokenize content with
@@ -72,8 +89,9 @@ let ``all examples compile without errors`` () =
 
 // Helper function to load expected output from file
 let loadExpectedOutput (filename: string) : string =
+    let repoRoot = findRepoRoot()
     let expectedFile =
-        sprintf "tests/expected-outputs/%s.expected" (Path.GetFileName(filename))
+        Path.Combine(repoRoot, sprintf "tests/expected-outputs/%s.expected" (Path.GetFileName(filename)))
 
     if File.Exists(expectedFile) then
         File.ReadAllText(expectedFile).Trim()
