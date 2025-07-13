@@ -1,0 +1,113 @@
+// Logical operators - combining conditions
+// This example shows how to use &&, ||, and ! operators
+
+function main() {
+    print("=== Logical Operators Examples ===");
+    print("");
+    
+    // Example 1: AND operator (&&)
+    print("-- AND Operator (&&) --");
+    let age = 25;
+    let hasLicense = true;
+    
+    print("Age: " + toString(age));
+    print("Has license: " + toString(hasLicense));
+    
+    if (age >= 18 && hasLicense) {
+        print("✓ You can drive!");
+    } else {
+        print("✗ You cannot drive.");
+        if (age < 18) {
+            print("  - You need to be 18 or older");
+        }
+        if (!hasLicense) {
+            print("  - You need a driver's license");
+        }
+    }
+    
+    print("");
+    
+    // Example 2: OR operator (||)
+    print("-- OR Operator (||) --");
+    let isWeekend = false;
+    let isVacation = true;
+    
+    print("Is weekend: " + toString(isWeekend));
+    print("Is vacation: " + toString(isVacation));
+    
+    if (isWeekend || isVacation) {
+        print("🎉 Time to relax!");
+    } else {
+        print("⏰ Time to work or study.");
+    }
+    
+    print("");
+    
+    // Example 3: NOT operator (!)
+    print("-- NOT Operator (!) --");
+    let isRaining = false;
+    
+    print("Is raining: " + toString(isRaining));
+    
+    if (!isRaining) {
+        print("☀️ It's not raining! Good day for a walk.");
+    } else {
+        print("🌧️ It's raining. Better stay inside.");
+    }
+    
+    print("");
+    
+    // Example 4: Complex combinations
+    print("-- Complex Combinations --");
+    let testScore = 75;
+    let hasExtraCredit = true;
+    let attendanceGood = true;
+    
+    print("Test score: " + toString(testScore));
+    print("Has extra credit: " + toString(hasExtraCredit));
+    print("Good attendance: " + toString(attendanceGood));
+    
+    if ((testScore >= 70 && attendanceGood) || hasExtraCredit) {
+        print("✓ You passed the course!");
+        
+        if (testScore >= 80 && attendanceGood && hasExtraCredit) {
+            print("🌟 Excellent performance!");
+        }
+    } else {
+        print("✗ You need to improve your performance.");
+    }
+    
+    print("");
+    
+    // Example 5: Loan eligibility
+    print("-- Loan Eligibility Check --");
+    let income = 50000;
+    let creditScore = 720;
+    let hasCollateral = false;
+    
+    print("Income: $" + toString(income));
+    print("Credit score: " + toString(creditScore));
+    print("Has collateral: " + toString(hasCollateral));
+    
+    if ((income >= 40000 && creditScore >= 650) || hasCollateral) {
+        print("✓ You may qualify for a loan!");
+        
+        if (income >= 60000 && creditScore >= 750) {
+            print("🏆 You qualify for premium rates!");
+        }
+    } else {
+        print("✗ You don't qualify for a loan at this time.");
+        
+        if (income < 40000) {
+            print("  - Increase your income to at least $40,000");
+        }
+        if (creditScore < 650) {
+            print("  - Improve your credit score to at least 650");
+        }
+    }
+    
+    print("");
+    print("Program finished.");
+}
+
+main();

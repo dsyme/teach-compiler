@@ -1,0 +1,73 @@
+// Exercise 4 Solution: Logical Operators
+// Solutions for practicing &&, ||, and ! operators
+
+function main() {
+    print("=== Exercise 4 Solution: Logical Operators ===");
+    print("");
+    
+    // Exercise 4a: Driving eligibility
+    print("Exercise 4a: Driving Eligibility");
+    let age = 20;
+    let hasLicense = true;
+    
+    // Solution: Check if age >= 18 AND hasLicense is true
+    if (age >= 18 && hasLicense) {
+        print("Can drive");
+    }
+    
+    print("");
+    
+    // Exercise 4b: Free time
+    print("Exercise 4b: Free Time");
+    let isWeekend = false;
+    let isHoliday = true;
+    
+    // Solution: Check if it's weekend OR holiday
+    if (isWeekend || isHoliday) {
+        print("Time to relax!");
+    }
+    
+    print("");
+    
+    // Exercise 4c: Not raining
+    print("Exercise 4c: Not Raining");
+    let isRaining = false;
+    
+    // Solution: Check if it's NOT raining
+    if (!isRaining) {
+        print("Good day for a walk!");
+    }
+    
+    print("");
+    
+    // Exercise 4d: Scholarship eligibility
+    print("Exercise 4d: Scholarship Eligibility");
+    let gpa = 3.5;
+    let hasVolunteering = true;
+    let familyIncome = 45000;
+    
+    // Solution: Check complex eligibility criteria
+    if ((gpa >= 3.0 && hasVolunteering) || familyIncome < 50000) {
+        print("Eligible for scholarship!");
+    }
+    
+    print("");
+    
+    // Exercise 4e: Movie rating
+    print("Exercise 4e: Movie Rating");
+    let age = 16;
+    let hasParent = false;
+    let movieRating = "R";
+    
+    // Solution: Check movie viewing eligibility
+    if (age >= 17 || movieRating != "R" || (movieRating == "R" && hasParent)) {
+        print("Can watch movie!");
+    } else {
+        print("Cannot watch movie");
+    }
+    
+    print("");
+    print("Exercise 4 complete!");
+}
+
+main();

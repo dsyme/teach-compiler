@@ -1,0 +1,59 @@
+// Exercise 2: If/Else Statements
+// Practice using if/else statements for binary decisions
+
+// TODO: Complete the following exercises by filling in the missing code
+
+function main() {
+    print("=== Exercise 2: If/Else Statements ===");
+    print("");
+    
+    // Exercise 2a: Even or odd
+    print("Exercise 2a: Even or Odd");
+    let number = 7;
+    
+    // TODO: Write an if/else statement that prints "Even" if the number is even, "Odd" if odd
+    // Hint: Use the modulo operator (%) to check if number % 2 == 0
+    // Your code here:
+    
+    print("");
+    
+    // Exercise 2b: Pass or fail
+    print("Exercise 2b: Pass or Fail");
+    let score = 75;
+    
+    // TODO: Write an if/else statement that prints "Pass" if score >= 60, "Fail" otherwise
+    // Your code here:
+    
+    print("");
+    
+    // Exercise 2c: Adult or minor
+    print("Exercise 2c: Adult or Minor");
+    let personAge = 16;
+    
+    // TODO: Write an if/else statement that prints "Adult" if age >= 18, "Minor" otherwise
+    // Your code here:
+    
+    print("");
+    
+    // Exercise 2d: Positive or negative
+    print("Exercise 2d: Positive or Negative");
+    let value = -10;
+    
+    // TODO: Write an if/else statement that prints "Positive" if value > 0, "Negative or Zero" otherwise
+    // Your code here:
+    
+    print("");
+    
+    // Exercise 2e: Weekend or weekday
+    print("Exercise 2e: Weekend or Weekday");
+    let dayOfWeek = "Saturday";
+    
+    // TODO: Write an if/else statement that prints "Weekend!" if day is "Saturday" or "Sunday"
+    // Otherwise print "Weekday"
+    // Your code here:
+    
+    print("");
+    print("Exercise 2 complete!");
+}
+
+main();

@@ -1,0 +1,75 @@
+// Exercise 2 Solution: If/Else Statements
+// Solutions for practicing if/else statements
+
+function main() {
+    print("=== Exercise 2 Solution: If/Else Statements ===");
+    print("");
+    
+    // Exercise 2a: Even or odd
+    print("Exercise 2a: Even or Odd");
+    let number = 7;
+    
+    // Solution: Check if number is even or odd using modulo operator
+    if (number % 2 == 0) {
+        print("Even");
+    } else {
+        print("Odd");
+    }
+    
+    print("");
+    
+    // Exercise 2b: Pass or fail
+    print("Exercise 2b: Pass or Fail");
+    let score = 75;
+    
+    // Solution: Check if score is passing (>= 60)
+    if (score >= 60) {
+        print("Pass");
+    } else {
+        print("Fail");
+    }
+    
+    print("");
+    
+    // Exercise 2c: Adult or minor
+    print("Exercise 2c: Adult or Minor");
+    let personAge = 16;
+    
+    // Solution: Check if person is adult (>= 18)
+    if (personAge >= 18) {
+        print("Adult");
+    } else {
+        print("Minor");
+    }
+    
+    print("");
+    
+    // Exercise 2d: Positive or negative
+    print("Exercise 2d: Positive or Negative");
+    let value = -10;
+    
+    // Solution: Check if value is positive
+    if (value > 0) {
+        print("Positive");
+    } else {
+        print("Negative or Zero");
+    }
+    
+    print("");
+    
+    // Exercise 2e: Weekend or weekday
+    print("Exercise 2e: Weekend or Weekday");
+    let dayOfWeek = "Saturday";
+    
+    // Solution: Check if day is Saturday or Sunday
+    if (dayOfWeek == "Saturday" || dayOfWeek == "Sunday") {
+        print("Weekend!");
+    } else {
+        print("Weekday");
+    }
+    
+    print("");
+    print("Exercise 2 complete!");
+}
+
+main();

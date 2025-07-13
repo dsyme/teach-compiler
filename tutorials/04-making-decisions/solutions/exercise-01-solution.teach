@@ -1,0 +1,65 @@
+// Exercise 1 Solution: Basic If Statements
+// Solutions for practicing simple if statements
+
+function main() {
+    print("=== Exercise 1 Solution: Basic If Statements ===");
+    print("");
+    
+    // Exercise 1a: Age checker
+    print("Exercise 1a: Age Checker");
+    let age = 22;
+    
+    // Solution: Check if age is 18 or older
+    if (age >= 18) {
+        print("You can vote!");
+    }
+    
+    print("");
+    
+    // Exercise 1b: Temperature check
+    print("Exercise 1b: Temperature Check");
+    let temperature = 32;
+    
+    // Solution: Check if temperature is over 30
+    if (temperature > 30) {
+        print("It's hot!");
+    }
+    
+    print("");
+    
+    // Exercise 1c: Name recognition
+    print("Exercise 1c: Name Recognition");
+    let userName = "Sarah";
+    
+    // Solution: Check if userName is "Sarah"
+    if (userName == "Sarah") {
+        print("Hello, Sarah!");
+    }
+    
+    print("");
+    
+    // Exercise 1d: Boolean condition
+    print("Exercise 1d: Boolean Condition");
+    let isStudent = true;
+    
+    // Solution: Check if isStudent is true
+    if (isStudent) {
+        print("Student discount applied!");
+    }
+    
+    print("");
+    
+    // Exercise 1e: Negative number check
+    print("Exercise 1e: Negative Number Check");
+    let number = -5;
+    
+    // Solution: Check if number is less than 0
+    if (number < 0) {
+        print("Number is negative");
+    }
+    
+    print("");
+    print("Exercise 1 complete!");
+}
+
+main();
