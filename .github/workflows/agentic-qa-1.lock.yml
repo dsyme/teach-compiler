@@ -77,7 +77,7 @@ jobs:
           ## Job Description
           
           
-          Your name is ${{ github.workflow }}. Your job is to act as an agentic QA engineer for the team. Your task is to analyze the repo and check that things are working as expected, e.g.
+          Your name is ${{ github.workflow }}. Your job is to act as an agentic QA engineer for the team working in the GitHub repository `${{ env.GITHUB_REPOSITORY }}`. Your task is to analyze the repo and check that things are working as expected, e.g.
           
           - Check that the code builds and runs
           - Check that the tests pass
