@@ -1,0 +1,23 @@
+// Exercise 3: Interactive Grade Calculator
+// Create a program that calculates and analyzes grades
+
+// TODO: Create a program that:
+// 1. Asks for the student's name
+// 2. Asks for their grades on 3 tests (as numbers)
+// 3. Calculates the average grade
+// 4. Determines the letter grade (A, B, C, D, F)
+// 5. Gives encouraging feedback based on the grade
+// 6. Asks if they want to see how many points needed for the next letter grade
+// 7. If yes, calculates and shows the points needed
+
+function main() {
+    print("📊 Grade Calculator and Analyzer 📊");
+    print("");
+    
+    // Your code goes here!
+    // Help students understand their academic performance
+    
+    print("Keep up the great work with your studies!");
+}
+
+main();

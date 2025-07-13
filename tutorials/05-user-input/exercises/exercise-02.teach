@@ -1,0 +1,23 @@
+// Exercise 2: Simple Restaurant Order System
+// Create a program that takes a food order
+
+// TODO: Create a program that:
+// 1. Welcomes the customer and asks for their name
+// 2. Shows a menu with at least 4 food items and prices
+// 3. Asks what they want to order
+// 4. Asks if they want a drink
+// 5. Asks if they want dessert
+// 6. Shows an order summary with total items
+// 7. Thanks them and gives an estimated wait time
+
+function main() {
+    print("🍽️ Welcome to the Student Café! 🍽️");
+    print("");
+    
+    // Your code goes here!
+    // Create a complete ordering experience
+    
+    print("Thank you for visiting the Student Café!");
+}
+
+main();

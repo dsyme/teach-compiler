@@ -1,0 +1,68 @@
+// Example 2: Interactive Decision Making
+// Combine user input with conditional logic
+
+function main() {
+    print("=== Interactive Decision Making ===");
+    print("");
+    
+    let name = input("What's your name? ");
+    let weather = input("Is it sunny today? (yes/no) ");
+    
+    print("");
+    print("Hi " + name + "!");
+    
+    if (weather == "yes") {
+        print("Great! Since it's sunny, here are some outdoor activities:");
+        
+        let activity = input("Would you like to go for a walk, have a picnic, or play sports? ");
+        
+        if (activity == "walk") {
+            print("A walk sounds wonderful! Don't forget sunscreen.");
+            print("Where would you like to walk?");
+            let location = input("Park, beach, or neighborhood? ");
+            print("The " + location + " is a perfect choice for a sunny day walk!");
+            
+        } else if (activity == "picnic") {
+            print("A picnic is a great idea! Pack some snacks.");
+            let food = input("What's your favorite picnic food? ");
+            print(food + " sounds delicious for a picnic!");
+            
+        } else if (activity == "sports") {
+            print("Sports are fun in the sunshine!");
+            let sport = input("What sport would you like to play? ");
+            print(sport + " is a great choice for a sunny day!");
+            
+        } else {
+            print("Whatever you choose, enjoy the sunshine!");
+        }
+        
+    } else {
+        print("That's okay! There are lots of fun indoor activities.");
+        
+        let indoorActivity = input("Would you like to read, play games, or cook? ");
+        
+        if (indoorActivity == "read") {
+            print("Reading is a great way to spend time!");
+            let genre = input("What kind of books do you like? ");
+            print(genre + " books are wonderful! Enjoy your reading.");
+            
+        } else if (indoorActivity == "play games") {
+            print("Games are fun!");
+            let gameType = input("Board games, video games, or puzzles? ");
+            print(gameType + " sound like a great choice!");
+            
+        } else if (indoorActivity == "cook") {
+            print("Cooking is creative and delicious!");
+            let dish = input("What would you like to cook? ");
+            print(dish + " sounds amazing! Have fun cooking.");
+            
+        } else {
+            print("Whatever you choose, have a wonderful day!");
+        }
+    }
+    
+    print("");
+    print("Thanks for chatting, " + name + "! Have a great day!");
+}
+
+main();

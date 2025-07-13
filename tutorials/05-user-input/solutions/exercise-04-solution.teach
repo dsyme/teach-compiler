@@ -1,0 +1,140 @@
+// Exercise 4 Solution: Adventure Choice Game
+
+function main() {
+    print("🗡️ Welcome to the Interactive Adventure! 🗡️");
+    print("The Mystery of the Lost Treasure");
+    print("");
+    
+    // Get player name
+    let playerName = input("What is your name, brave adventurer? ");
+    print("Welcome, " + playerName + "! Your adventure begins now...");
+    print("");
+    
+    // Set up the adventure
+    print("You are " + playerName + ", a young explorer who has just discovered an old map");
+    print("leading to a legendary treasure hidden in the Whispering Woods.");
+    print("");
+    
+    // First choice point
+    print("As you enter the forest, you come to a fork in the path:");
+    print("1. Take the sunny path to the right");
+    print("2. Take the mysterious shadowy path to the left");
+    print("3. Climb a tall tree to get a better view");
+    
+    let choice1 = input("What do you choose? (1, 2, or 3) ");
+    print("");
+    
+    if (choice1 == "1") {
+        // Sunny path
+        print("You walk down the sunny path and find a friendly squirrel!");
+        print("The squirrel chirps excitedly and points deeper into the forest.");
+        
+        let followSquirrel = input("Do you want to follow the squirrel? (yes/no) ");
+        
+        if (followSquirrel == "yes") {
+            print("The squirrel leads you to a hidden cave entrance!");
+            print("Inside, you see glittering gold coins scattered on the ground!");
+            
+            let coinsToTake = toNumber(input("How many coins do you take? (1-10) "));
+            
+            if (coinsToTake <= 3) {
+                print("Wise choice! You take " + toString(coinsToTake) + " coins respectfully.");
+                print("The cave spirits reward your restraint with a magical compass!");
+                print("You find the main treasure easily and become a legendary explorer!");
+            } else if (coinsToTake <= 7) {
+                print("You take " + toString(coinsToTake) + " coins. The cave rumbles slightly...");
+                print("But nothing bad happens. You continue and find the treasure!");
+                print("You return home wealthy and happy!");
+            } else {
+                print("You greedily grab " + toString(coinsToTake) + " coins!");
+                print("The cave spirits are displeased and the entrance seals shut!");
+                print("You're trapped! But you use your wit to find another exit.");
+                print("You learned that greed doesn't pay, but you still found some treasure!");
+            }
+        } else {
+            print("You decide not to follow the squirrel and continue on your own.");
+            print("After hours of searching, you find a small chest with a few gems.");
+            print("Not the legendary treasure, but still a successful adventure!");
+        }
+        
+    } else if (choice1 == "2") {
+        // Shadow path
+        print("You bravely take the dark, mysterious path.");
+        print("You hear strange sounds and see glowing eyes in the distance!");
+        
+        print("Suddenly, a wise old owl appears and speaks to you:");
+        print("'To find the treasure, you must answer my riddle correctly.'");
+        print("");
+        print("The owl asks: 'I have keys but no locks. I have space but no room. What am I?'");
+        
+        let riddle_answer = input("What is your answer? ");
+        
+        if (riddle_answer == "keyboard" || riddle_answer == "piano") {
+            print("Excellent! The owl is impressed with your wisdom.");
+            print("'You have earned the right to the treasure,' says the owl.");
+            print("The owl leads you directly to a magnificent golden chest!");
+            print("You become the richest person in the land and live happily ever after!");
+        } else {
+            print("The owl shakes its head sadly. 'Not quite right.'");
+            print("'But I admire your courage,' says the owl kindly.");
+            print("The owl gives you a silver coin for your bravery and points you toward home.");
+            print("You didn't find the legendary treasure, but you gained wisdom and a new friend!");
+        }
+        
+    } else if (choice1 == "3") {
+        // Climb tree
+        print("You climb high into the tall oak tree.");
+        print("From up here, you can see the entire forest layout!");
+        print("You spot three interesting locations:");
+        print("- A sparkling pond to the north");
+        print("- An old wooden cabin to the east");
+        print("- A stone circle to the west");
+        
+        let location = input("Which location calls to you? (pond/cabin/circle) ");
+        
+        if (location == "pond") {
+            print("You climb down and head to the sparkling pond.");
+            print("In the crystal-clear water, you see the reflection of a treasure chest!");
+            print("You dive in and retrieve the waterproof chest.");
+            print("Inside are precious pearls and ancient coins!");
+            print("The water spirits bless you for your courage!");
+            
+        } else if (location == "cabin") {
+            print("You approach the mysterious old cabin.");
+            print("An elderly hermit greets you with a warm smile.");
+            print("'I've been expecting you,' he says mysteriously.");
+            print("He hands you an old key and points to a trapdoor.");
+            print("Under the cabin, you discover a room full of ancient artifacts!");
+            print("The hermit was the treasure's guardian, and you proved yourself worthy!");
+            
+        } else if (location == "circle") {
+            print("You walk to the ancient stone circle.");
+            print("The stones begin to glow as you approach!");
+            print("Ancient magic fills the air, and a ghost appears.");
+            print("'Thank you for finding my resting place,' says the spirit.");
+            print("The grateful ghost reveals the location of its buried treasure!");
+            print("You dig carefully and find a chest full of magical gems!");
+            
+        } else {
+            print("You decide to explore all three locations!");
+            print("Your thorough exploration impresses the forest spirits.");
+            print("They reward your dedication by revealing multiple small treasures!");
+            print("You return home with pockets full of gold and amazing stories!");
+        }
+        
+    } else {
+        print("You decide to make your own path through the forest!");
+        print("Your creative thinking leads you to discover a secret passage!");
+        print("Sometimes the best adventures come from thinking outside the box!");
+        print("You find a hidden treasure that no one else has ever discovered!");
+    }
+    
+    print("");
+    print("🎉 Adventure Complete! 🎉");
+    print("Congratulations, " + playerName + "! You've completed your quest!");
+    print("Your bravery and choices have made this a truly memorable adventure!");
+    print("");
+    print("Thanks for playing the adventure!");
+}
+
+main();

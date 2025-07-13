@@ -1,0 +1,85 @@
+// Exercise 2 Solution: Simple Restaurant Order System
+
+function main() {
+    print("🍽️ Welcome to the Student Café! 🍽️");
+    print("");
+    
+    // Welcome customer
+    let customerName = input("Hi there! What's your name? ");
+    print("Welcome to our café, " + customerName + "!");
+    print("");
+    
+    // Show menu
+    print("Here's our delicious menu:");
+    print("1. Pizza Slice - $3.50");
+    print("2. Burger and Fries - $7.99");
+    print("3. Salad Bowl - $5.25");
+    print("4. Pasta Special - $6.75");
+    print("");
+    
+    // Take food order
+    let foodChoice = input("What would you like to order? (1-4) ");
+    let foodItem = "";
+    
+    if (foodChoice == "1") {
+        foodItem = "Pizza Slice";
+    } else if (foodChoice == "2") {
+        foodItem = "Burger and Fries";
+    } else if (foodChoice == "3") {
+        foodItem = "Salad Bowl";
+    } else if (foodChoice == "4") {
+        foodItem = "Pasta Special";
+    } else {
+        foodItem = "Today's Special";
+        print("We'll give you our amazing daily special!");
+    }
+    
+    print("Great choice! You ordered: " + foodItem);
+    print("");
+    
+    // Ask about drink
+    let wantDrink = input("Would you like a drink? (yes/no) ");
+    let drink = "";
+    if (wantDrink == "yes") {
+        drink = input("What drink would you like? (Water, Soda, Juice, Coffee) ");
+        print("Perfect! Adding " + drink + " to your order.");
+    } else {
+        print("No problem! Just the food then.");
+    }
+    
+    print("");
+    
+    // Ask about dessert
+    let wantDessert = input("How about dessert? (yes/no) ");
+    let dessert = "";
+    if (wantDessert == "yes") {
+        dessert = input("We have cookies, cake, and ice cream. Which sounds good? ");
+        print("Excellent choice! " + dessert + " will be perfect!");
+    } else {
+        print("Maybe next time for dessert!");
+    }
+    
+    print("");
+    
+    // Order summary
+    print("=== ORDER SUMMARY ===");
+    print("Customer: " + customerName);
+    print("Food: " + foodItem);
+    
+    if (wantDrink == "yes") {
+        print("Drink: " + drink);
+    }
+    
+    if (wantDessert == "yes") {
+        print("Dessert: " + dessert);
+    }
+    
+    print("");
+    print("Your order will be ready in 10-15 minutes.");
+    print("Please take a seat and we'll call your name when it's ready!");
+    
+    print("");
+    print("Thank you for visiting the Student Café, " + customerName + "!");
+}
+
+main();

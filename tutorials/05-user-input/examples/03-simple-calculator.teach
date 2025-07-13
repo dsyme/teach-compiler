@@ -1,0 +1,60 @@
+// Example 3: Simple Interactive Calculator
+// Get numbers from users and perform calculations
+
+function main() {
+    print("=== Simple Calculator ===");
+    print("Let's do some math together!");
+    print("");
+    
+    let num1 = toNumber(input("Enter the first number: "));
+    let num2 = toNumber(input("Enter the second number: "));
+    
+    print("");
+    print("Great! You entered " + toString(num1) + " and " + toString(num2));
+    print("");
+    print("Here are the results:");
+    
+    // Addition
+    let sum = num1 + num2;
+    print(toString(num1) + " + " + toString(num2) + " = " + toString(sum));
+    
+    // Subtraction
+    let difference = num1 - num2;
+    print(toString(num1) + " - " + toString(num2) + " = " + toString(difference));
+    
+    // Multiplication
+    let product = num1 * num2;
+    print(toString(num1) + " × " + toString(num2) + " = " + toString(product));
+    
+    // Division (with safety check)
+    if (num2 != 0) {
+        let quotient = num1 / num2;
+        print(toString(num1) + " ÷ " + toString(num2) + " = " + toString(quotient));
+    } else {
+        print(toString(num1) + " ÷ " + toString(num2) + " = Cannot divide by zero!");
+    }
+    
+    print("");
+    
+    // Fun facts about the numbers
+    if (sum > 100) {
+        print("Wow! Your numbers add up to more than 100!");
+    } else if (sum < 0) {
+        print("Interesting! Your sum is negative.");
+    } else {
+        print("Nice! Your sum is " + toString(sum) + ".");
+    }
+    
+    if (num1 == num2) {
+        print("Cool! You entered the same number twice.");
+    } else if (num1 > num2) {
+        print("Your first number is larger than your second number.");
+    } else {
+        print("Your second number is larger than your first number.");
+    }
+    
+    print("");
+    print("Thanks for using the calculator!");
+}
+
+main();

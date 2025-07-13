@@ -1,0 +1,87 @@
+// Example 4: Interactive Quiz Program
+// Create an engaging quiz with user input and scoring
+
+function main() {
+    print("🧠 Welcome to the Amazing Trivia Quiz! 🧠");
+    print("Test your knowledge with these fun questions.");
+    print("");
+    
+    let playerName = input("What's your name, quiz master? ");
+    print("Welcome, " + playerName + "! Let's see how much you know.");
+    print("");
+    
+    let score = 0;
+    let totalQuestions = 4;
+    
+    // Question 1: Math
+    print("Question 1: Math");
+    let answer1 = toNumber(input("What is 7 × 8? "));
+    if (answer1 == 56) {
+        print("Correct! 7 × 8 = 56");
+        score = score + 1;
+    } else {
+        print("Sorry! The correct answer is 56.");
+    }
+    print("");
+    
+    // Question 2: Geography
+    print("Question 2: Geography");
+    let answer2 = input("What is the largest ocean on Earth? ");
+    if (answer2 == "Pacific" || answer2 == "pacific" || answer2 == "Pacific Ocean") {
+        print("Excellent! The Pacific Ocean is indeed the largest.");
+        score = score + 1;
+    } else {
+        print("Not quite! The correct answer is the Pacific Ocean.");
+    }
+    print("");
+    
+    // Question 3: Science
+    print("Question 3: Science");
+    let answer3 = input("How many days does it take Earth to orbit the Sun? ");
+    let days = toNumber(answer3);
+    if (days == 365 || days == 366) {
+        print("Great job! It takes about 365 days (one year).");
+        score = score + 1;
+    } else {
+        print("Close, but it takes 365 days for Earth to orbit the Sun.");
+    }
+    print("");
+    
+    // Question 4: Fun fact
+    print("Question 4: Fun Animal Fact");
+    let answer4 = input("What is the fastest land animal? ");
+    if (answer4 == "cheetah" || answer4 == "Cheetah") {
+        print("Perfect! Cheetahs can run up to 70 mph!");
+        score = score + 1;
+    } else {
+        print("Good guess! The correct answer is the cheetah.");
+    }
+    print("");
+    
+    // Show final results
+    print("🎉 Quiz Complete! 🎉");
+    print("");
+    print(playerName + ", you scored " + toString(score) + " out of " + toString(totalQuestions) + "!");
+    
+    if (score == totalQuestions) {
+        print("🏆 PERFECT SCORE! You're a trivia champion!");
+        print("You got every single question right. Amazing knowledge!");
+    } else if (score >= 3) {
+        print("🌟 Excellent job! You really know your stuff!");
+        print("You got most questions right. Great work!");
+    } else if (score >= 2) {
+        print("👍 Good effort! You know quite a bit!");
+        print("Not bad at all. Keep learning and you'll do even better!");
+    } else if (score >= 1) {
+        print("📚 Nice try! Everyone starts somewhere!");
+        print("You got at least one right. Keep studying and try again!");
+    } else {
+        print("🎯 Don't worry! Trivia is tough!");
+        print("Learning is a journey. Try again when you're ready!");
+    }
+    
+    print("");
+    print("Thanks for playing, " + playerName + "!");
+}
+
+main();
