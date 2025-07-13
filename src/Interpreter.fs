@@ -337,6 +337,7 @@ let rec evaluateExpression (env: Environment) (expr: Expression) : Result<Value,
             | "-" -> Ok(Number(l - r))
             | "*" -> Ok(Number(l * r))
             | "/" -> if r = 0.0 then Error DivisionByZero else Ok(Number(l / r))
+            | "%" -> if r = 0.0 then Error DivisionByZero else Ok(Number(l % r))
             | "==" -> Ok(Boolean(l = r))
             | "!=" -> Ok(Boolean(l <> r))
             | "<" -> Ok(Boolean(l < r))
@@ -349,6 +350,10 @@ let rec evaluateExpression (env: Environment) (expr: Expression) : Result<Value,
             | "+" -> Ok(String(l + r))
             | "==" -> Ok(Boolean(l = r))
             | "!=" -> Ok(Boolean(l <> r))
+            | "<" -> Ok(Boolean(l < r))
+            | ">" -> Ok(Boolean(l > r))
+            | "<=" -> Ok(Boolean(l <= r))
+            | ">=" -> Ok(Boolean(l >= r))
             | _ -> Error(InvalidOperation op)
         | Ok(Boolean l), Ok(Boolean r) ->
             match op with
@@ -455,11 +460,8 @@ and executeStatement (env: Environment) (stmt: Statement) : Result<Value option,
     | Assignment(name, expr) ->
         match evaluateExpression env expr with
         | Ok value ->
-            if env.ContainsKey name then
-                env.[name] <- value
-                Ok None
-            else
-                Error (UndefinedVariable(name, None))
+            env.[name] <- value
+            Ok None
         | Error err -> Error err
     | LetDeclaration(name, expr) ->
         match evaluateExpression env expr with
