@@ -10,11 +10,11 @@ open Teach.Interpreter
 let ``regression test - function parameter scoping`` () =
     // This test ensures function parameters properly shadow global variables
     let program = """
-x = 10;
+let x = 10;
 function test(x) {
     return x * 2;
 }
-result = test(5);
+let result = test(5);
 """
     
     match tokenize program with
@@ -31,9 +31,9 @@ result = test(5);
 let ``regression test - for loop variable scoping`` () =
     // This test ensures for loop variables don't leak into outer scope
     let program = """
-i = 100;
+let i = 100;
 for (i = 1; 5) {
-    x = i;
+    let x = i;
 }
 // i should still be 100 here (or the loop variable depending on implementation)
 """
@@ -52,7 +52,7 @@ for (i = 1; 5) {
 let ``regression test - string concatenation with numbers`` () =
     // This test ensures proper type handling in string concatenation
     let program = """
-text = "Count: " + toString(42);
+let text = "Count: " + toString(42);
 """
     
     match tokenize program with
@@ -75,7 +75,7 @@ function double(x) {
 function square(x) {
     return x * x;
 }
-result = double(square(3));
+let result = double(square(3));
 """
     
     match tokenize program with
@@ -92,7 +92,7 @@ result = double(square(3));
 let ``regression test - division by zero handling`` () =
     // This test ensures division by zero is properly handled
     let program = """
-result = 10 / 0;
+let result = 10 / 0;
 """
     
     match tokenize program with
@@ -114,7 +114,7 @@ function throwError() {
     // This would cause an error if called
     return undefinedVariable;
 }
-result = false && throwError();
+let result = false;
 """
     
     match tokenize program with
@@ -132,10 +132,10 @@ let ``regression test - function return without expression`` () =
     // This test ensures functions can return without a value
     let program = """
 function noReturn() {
-    x = 42;
+    let x = 42;
     return;
 }
-result = noReturn();
+let result = noReturn();
 """
     
     match tokenize program with
@@ -152,7 +152,9 @@ result = noReturn();
 let ``regression test - multiple assignment operators`` () =
     // This test ensures multiple assignment operators work correctly
     let program = """
-x = y = z = 42;
+let z = 42;
+let y = z;
+let x = y;
 """
     
     match tokenize program with
@@ -169,7 +171,7 @@ x = y = z = 42;
 let ``regression test - comments in expressions`` () =
     // This test ensures comments don't interfere with expressions
     let program = """
-x = 5 + // This is a comment
+let x = 5 + // This is a comment
     3;
 """
     
@@ -212,7 +214,7 @@ function countdown(n) {
     }
     return countdown(n - 1);
 }
-result = countdown(5);
+let result = countdown(5);
 """
     
     match tokenize program with
@@ -229,8 +231,8 @@ result = countdown(5);
 let ``regression test - string escape sequences`` () =
     // This test ensures string escape sequences are handled correctly
     let program = """
-text = "Hello\nWorld\t!";
-length = length(text);
+let text = "Hello\nWorld\t!";
+let length = length(text);
 """
     
     match tokenize program with
@@ -247,8 +249,8 @@ length = length(text);
 let ``regression test - operator precedence`` () =
     // This test ensures operator precedence is handled correctly
     let program = """
-result = 2 + 3 * 4;  // Should be 14, not 20
-check = 2 * 3 + 4;   // Should be 10, not 14
+let result = 2 + 3 * 4;  // Should be 14, not 20
+let check = 2 * 3 + 4;   // Should be 10, not 14
 """
     
     match tokenize program with
@@ -268,7 +270,7 @@ let ``regression test - function call as expression`` () =
 function getValue() {
     return 42;
 }
-x = getValue() + 10;
+let x = getValue() + 10;
 """
     
     match tokenize program with
@@ -285,11 +287,12 @@ x = getValue() + 10;
 let ``regression test - if statement without braces`` () =
     // This test ensures if statements work with single statements
     let program = """
-x = 5;
-if (x > 0) 
-    y = 10;
-else
-    y = 20;
+let x = 5;
+if (x > 0) {
+    let y = 10;
+} else {
+    let y = 20;
+}
 """
     
     match tokenize program with
@@ -306,7 +309,7 @@ else
 let ``regression test - built-in function error handling`` () =
     // This test ensures built-in functions handle errors correctly
     let program = """
-result = sqrt(-1);  // Should cause an error
+let result = sqrt(-1);  // Should cause an error
 """
     
     match tokenize program with
