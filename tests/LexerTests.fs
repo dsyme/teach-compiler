@@ -54,3 +54,31 @@ let ``handle unterminated string`` () =
     match result with
     | Error (UnterminatedString _) -> ()
     | _ -> failwith "Expected UnterminatedString error"
+
+[<Fact>]
+let ``tokenize string with escape sequences`` () =
+    let input = "\"Hello\\nWorld\\t!\\\\\\\"quote\\\"\""
+    let result = tokenize input
+    
+    result |> should equal (Ok [String "Hello\nWorld\t!\\\"quote\""; EOF])
+
+[<Fact>]
+let ``tokenize string with carriage return escape`` () =
+    let input = "\"Line1\\rLine2\""
+    let result = tokenize input
+    
+    result |> should equal (Ok [String "Line1\rLine2"; EOF])
+
+[<Fact>]
+let ``tokenize string with all escape sequences`` () =
+    let input = "\"\\n\\t\\r\\\\\\\"\""
+    let result = tokenize input
+    
+    result |> should equal (Ok [String "\n\t\r\\\""; EOF])
+
+[<Fact>]
+let ``tokenize string with invalid escape sequence`` () =
+    let input = "\"\\x\""
+    let result = tokenize input
+    
+    result |> should equal (Ok [String "\\x"; EOF])
