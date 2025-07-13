@@ -228,7 +228,7 @@ let parse (tokens: Token list) : Result<Program, ParseError> =
 
         and parseMultExpression (tokens: Token list) : Result<Expression * Token list, ParseError> =
             match parseUnaryExpression tokens with
-            | Ok(left, Operator op :: rest) when op = "*" || op = "/" ->
+            | Ok(left, Operator op :: rest) when op = "*" || op = "/" || op = "%" ->
                 match parseMultExpression rest with
                 | Ok(right, remaining) -> Ok(BinaryOp(left, op, right), remaining)
                 | Error err -> Error err
