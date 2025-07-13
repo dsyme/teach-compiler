@@ -1,0 +1,20 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 🚀 Quick Start Guide
+    url: https://github.com/githubnext/dsyme-swarm2/blob/main/docs/getting-started.md
+    about: New to Teach? Start here for installation and first steps
+  - name: 📚 Documentation
+    url: https://github.com/githubnext/dsyme-swarm2/blob/main/docs/
+    about: Complete documentation and tutorials
+  - name: 💡 Examples
+    url: https://github.com/githubnext/dsyme-swarm2/tree/main/examples
+    about: Code examples and sample programs
+  - name: 🎓 Instructor Resources
+    url: https://github.com/githubnext/dsyme-swarm2/tree/main/instructor-resources
+    about: Teaching materials and classroom resources
+  - name: 📖 Tutorials
+    url: https://github.com/githubnext/dsyme-swarm2/tree/main/tutorials
+    about: Step-by-step learning tutorials
+  - name: 🤝 Community Discussions
+    url: https://github.com/githubnext/dsyme-swarm2/discussions
+    about: Ask questions and discuss ideas with the community
