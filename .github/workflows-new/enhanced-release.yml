@@ -1,0 +1,397 @@
+name: Enhanced Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release (e.g., 1.0.0)'
+        required: true
+        type: string
+      create_tag:
+        description: 'Create and push git tag'
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      is_prerelease: ${{ steps.version.outputs.is_prerelease }}
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Extract version
+      id: version
+      run: |
+        if [[ "${{ github.event_name }}" == "push" ]]; then
+          VERSION=${GITHUB_REF#refs/tags/v}
+        else
+          VERSION="${{ github.event.inputs.version }}"
+        fi
+        
+        echo "version=$VERSION" >> $GITHUB_OUTPUT
+        
+        # Check if this is a prerelease
+        if [[ "$VERSION" == *"-"* ]]; then
+          echo "is_prerelease=true" >> $GITHUB_OUTPUT
+        else
+          echo "is_prerelease=false" >> $GITHUB_OUTPUT
+        fi
+        
+        echo "Release version: $VERSION"
+        echo "Is prerelease: ${{ steps.version.outputs.is_prerelease }}"
+    
+    - name: Validate version format
+      run: |
+        VERSION="${{ steps.version.outputs.version }}"
+        if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.-]+)?$ ]]; then
+          echo "Invalid version format: $VERSION"
+          echo "Expected format: X.Y.Z or X.Y.Z-suffix"
+          exit 1
+        fi
+        echo "Version format is valid: $VERSION"
+    
+    - name: Create tag if requested
+      if: github.event_name == 'workflow_dispatch' && github.event.inputs.create_tag == 'true'
+      run: |
+        VERSION="${{ steps.version.outputs.version }}"
+        git config --global user.name "GitHub Actions"
+        git config --global user.email "actions@github.com"
+        
+        # Check if tag already exists
+        if git tag -l | grep -q "^v$VERSION$"; then
+          echo "Tag v$VERSION already exists"
+          exit 1
+        fi
+        
+        git tag -a "v$VERSION" -m "Release v$VERSION"
+        git push origin "v$VERSION"
+        echo "Created and pushed tag: v$VERSION"
+
+  test:
+    runs-on: ${{ matrix.os }}
+    needs: validate
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '8.0.x'
+    
+    - name: Cache dependencies
+      uses: actions/cache@v4
+      with:
+        path: ~/.nuget/packages
+        key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.fsproj') }}
+        restore-keys: |
+          ${{ runner.os }}-nuget-
+    
+    - name: Restore dependencies
+      run: dotnet restore
+    
+    - name: Build
+      run: dotnet build --no-restore --configuration Release
+    
+    - name: Test
+      run: dotnet test --no-build --configuration Release --verbosity normal --logger trx --results-directory TestResults
+    
+    - name: Upload test results
+      uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: test-results-${{ matrix.os }}
+        path: TestResults
+    
+    - name: Test example programs
+      run: |
+        dotnet run --project src/Teach.fsproj --no-build --configuration Release -- examples/hello.teach
+        dotnet run --project src/Teach.fsproj --no-build --configuration Release -- examples/calculator.teach
+
+  build:
+    runs-on: ubuntu-latest
+    needs: [validate, test]
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '8.0.x'
+    
+    - name: Restore dependencies
+      run: dotnet restore
+    
+    - name: Build release artifacts
+      run: |
+        VERSION="${{ needs.validate.outputs.version }}"
+        echo "Building release artifacts for version: $VERSION"
+        
+        # Use the enhanced build script
+        chmod +x scripts/build-release.sh
+        ./scripts/build-release.sh "$VERSION"
+    
+    - name: Upload build artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: build-artifacts
+        path: release/
+    
+    - name: Generate extended checksums
+      run: |
+        cd release
+        
+        # Create detailed checksums
+        echo "# SHA256 Checksums for Teach v${{ needs.validate.outputs.version }}" > checksums.txt
+        echo "Generated on: $(date -u)" >> checksums.txt
+        echo "" >> checksums.txt
+        
+        for file in *.tar.gz *.zip; do
+          if [[ -f "$file" ]]; then
+            checksum=$(sha256sum "$file" | cut -d' ' -f1)
+            size=$(stat -c%s "$file")
+            echo "$checksum  $file  ($size bytes)" >> checksums.txt
+          fi
+        done
+        
+        # Create individual checksum files for package managers
+        sha256sum *.tar.gz *.zip > checksums.sha256
+        
+        echo "Checksums generated:"
+        cat checksums.txt
+
+  package:
+    runs-on: ubuntu-latest
+    needs: [validate, build]
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Download build artifacts
+      uses: actions/download-artifact@v4
+      with:
+        name: build-artifacts
+        path: release/
+    
+    - name: Build packages
+      run: |
+        VERSION="${{ needs.validate.outputs.version }}"
+        echo "Building packages for version: $VERSION"
+        
+        # Use the enhanced package build script
+        chmod +x packaging/build-packages.sh
+        ./packaging/build-packages.sh "$VERSION"
+    
+    - name: Upload package artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: package-artifacts
+        path: packaging/build/
+
+  release:
+    runs-on: ubuntu-latest
+    needs: [validate, build, package]
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Download build artifacts
+      uses: actions/download-artifact@v4
+      with:
+        name: build-artifacts
+        path: release/
+    
+    - name: Download package artifacts
+      uses: actions/download-artifact@v4
+      with:
+        name: package-artifacts
+        path: packaging/build/
+    
+    - name: Generate comprehensive release notes
+      run: |
+        VERSION="${{ needs.validate.outputs.version }}"
+        IS_PRERELEASE="${{ needs.validate.outputs.is_prerelease }}"
+        
+        echo "# Teach Programming Language v$VERSION" > release_notes.md
+        echo "" >> release_notes.md
+        
+        if [[ "$IS_PRERELEASE" == "true" ]]; then
+          echo "⚠️ **This is a pre-release version**" >> release_notes.md
+          echo "" >> release_notes.md
+        fi
+        
+        echo "## Downloads" >> release_notes.md
+        echo "" >> release_notes.md
+        
+        echo "### Self-contained Binaries" >> release_notes.md
+        echo "These include the .NET runtime and can run without additional dependencies:" >> release_notes.md
+        echo "" >> release_notes.md
+        
+        cd release
+        for file in *.tar.gz *.zip; do
+          if [[ -f "$file" ]]; then
+            size=$(stat -c%s "$file" | numfmt --to=iec)
+            checksum=$(sha256sum "$file" | cut -d' ' -f1)
+            echo "- **$file** ($size) - SHA256: \`${checksum:0:16}...\`" >> ../release_notes.md
+          fi
+        done
+        
+        cd ..
+        echo "" >> release_notes.md
+        
+        echo "### Package Managers" >> release_notes.md
+        echo "" >> release_notes.md
+        
+        if [[ -f "packaging/build/teach.rb" ]]; then
+          echo "- **Homebrew (macOS)**: \`brew install teach\`" >> release_notes.md
+        fi
+        
+        if [[ -f "packaging/build/teach_${VERSION}_amd64.deb" ]]; then
+          echo "- **Debian/Ubuntu**: \`sudo dpkg -i teach_${VERSION}_amd64.deb\`" >> release_notes.md
+        fi
+        
+        if [[ -f "packaging/build/teach.${VERSION}.nupkg" ]]; then
+          echo "- **Windows (Chocolatey)**: \`choco install teach\`" >> release_notes.md
+        fi
+        
+        echo "" >> release_notes.md
+        
+        echo "## Installation" >> release_notes.md
+        echo "" >> release_notes.md
+        echo "### Quick Install" >> release_notes.md
+        echo "\`\`\`bash" >> release_notes.md
+        echo "# Linux/macOS" >> release_notes.md
+        echo "curl -fsSL https://github.com/githubnext/dsyme-swarm2/releases/latest/download/install.sh | bash" >> release_notes.md
+        echo "" >> release_notes.md
+        echo "# Windows (PowerShell)" >> release_notes.md
+        echo "iwr https://github.com/githubnext/dsyme-swarm2/releases/latest/download/install.ps1 | iex" >> release_notes.md
+        echo "\`\`\`" >> release_notes.md
+        echo "" >> release_notes.md
+        
+        echo "### Manual Installation" >> release_notes.md
+        echo "1. Download the appropriate binary for your platform" >> release_notes.md
+        echo "2. Extract the archive to a directory of your choice" >> release_notes.md
+        echo "3. Add the directory to your PATH environment variable" >> release_notes.md
+        echo "4. Run \`teach --help\` to verify installation" >> release_notes.md
+        echo "" >> release_notes.md
+        
+        echo "## Quick Start" >> release_notes.md
+        echo "" >> release_notes.md
+        echo "\`\`\`bash" >> release_notes.md
+        echo "# Run a program" >> release_notes.md
+        echo "teach examples/hello.teach" >> release_notes.md
+        echo "" >> release_notes.md
+        echo "# Start interactive mode" >> release_notes.md
+        echo "teach --interactive" >> release_notes.md
+        echo "" >> release_notes.md
+        echo "# Get help" >> release_notes.md
+        echo "teach --help" >> release_notes.md
+        echo "\`\`\`" >> release_notes.md
+        echo "" >> release_notes.md
+        
+        echo "## Educational Resources" >> release_notes.md
+        echo "" >> release_notes.md
+        echo "- [Complete Tutorial Series](https://github.com/githubnext/dsyme-swarm2/tree/main/tutorials)" >> release_notes.md
+        echo "- [Instructor Resources](https://github.com/githubnext/dsyme-swarm2/tree/main/instructor-resources)" >> release_notes.md
+        echo "- [Example Programs](https://github.com/githubnext/dsyme-swarm2/tree/main/examples)" >> release_notes.md
+        echo "- [Documentation](https://githubnext.github.io/dsyme-swarm2/)" >> release_notes.md
+        echo "" >> release_notes.md
+        
+        echo "## Checksums" >> release_notes.md
+        echo "" >> release_notes.md
+        echo "Full SHA256 checksums available in the \`checksums.txt\` file." >> release_notes.md
+        echo "" >> release_notes.md
+        
+        echo "## Support" >> release_notes.md
+        echo "" >> release_notes.md
+        echo "- [GitHub Issues](https://github.com/githubnext/dsyme-swarm2/issues)" >> release_notes.md
+        echo "- [Discussions](https://github.com/githubnext/dsyme-swarm2/discussions)" >> release_notes.md
+        echo "- [Documentation](https://githubnext.github.io/dsyme-swarm2/)" >> release_notes.md
+        
+        echo "Release notes generated:"
+        cat release_notes.md
+    
+    - name: Create GitHub Release
+      uses: softprops/action-gh-release@v1
+      with:
+        tag_name: v${{ needs.validate.outputs.version }}
+        name: Teach v${{ needs.validate.outputs.version }}
+        body_path: release_notes.md
+        draft: false
+        prerelease: ${{ needs.validate.outputs.is_prerelease }}
+        files: |
+          release/*.tar.gz
+          release/*.zip
+          release/checksums.txt
+          release/checksums.sha256
+          packaging/build/*.deb
+          packaging/build/*.rpm
+          packaging/build/*.nupkg
+          packaging/build/teach.rb
+        token: ${{ secrets.GITHUB_TOKEN }}
+
+  post_release:
+    runs-on: ubuntu-latest
+    needs: [validate, release]
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Update package managers
+      run: |
+        VERSION="${{ needs.validate.outputs.version }}"
+        IS_PRERELEASE="${{ needs.validate.outputs.is_prerelease }}"
+        
+        echo "Release complete for version: $VERSION"
+        echo "Is prerelease: $IS_PRERELEASE"
+        
+        # Note: In a real scenario, you would trigger package manager updates here
+        # For example:
+        # - Update Homebrew tap
+        # - Submit to Chocolatey community repository
+        # - Update Debian/Ubuntu repositories
+        
+        echo "Package manager updates would be triggered here"
+    
+    - name: Update documentation
+      run: |
+        VERSION="${{ needs.validate.outputs.version }}"
+        
+        echo "Documentation updates would be triggered here"
+        # This could trigger documentation site updates
+        # Update version in documentation
+        # Regenerate API documentation
+        # Update installation instructions
+    
+    - name: Create summary
+      run: |
+        VERSION="${{ needs.validate.outputs.version }}"
+        IS_PRERELEASE="${{ needs.validate.outputs.is_prerelease }}"
+        
+        echo "## Release Summary" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "**Version:** $VERSION" >> $GITHUB_STEP_SUMMARY
+        echo "**Type:** $(if [[ "$IS_PRERELEASE" == "true" ]]; then echo "Pre-release"; else echo "Stable Release"; fi)" >> $GITHUB_STEP_SUMMARY
+        echo "**Release URL:** https://github.com/githubnext/dsyme-swarm2/releases/tag/v$VERSION" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "### Artifacts Created" >> $GITHUB_STEP_SUMMARY
+        echo "- Cross-platform binaries (Windows, macOS, Linux)" >> $GITHUB_STEP_SUMMARY
+        echo "- Package manager distributions" >> $GITHUB_STEP_SUMMARY
+        echo "- Comprehensive checksums" >> $GITHUB_STEP_SUMMARY
+        echo "- Release notes and documentation" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "### Next Steps" >> $GITHUB_STEP_SUMMARY
+        echo "- Monitor for community feedback" >> $GITHUB_STEP_SUMMARY
+        echo "- Update educational resources" >> $GITHUB_STEP_SUMMARY
+        echo "- Prepare for next release cycle" >> $GITHUB_STEP_SUMMARY

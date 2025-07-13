@@ -1,0 +1,1 @@
+print(floor(3.14)); print(toUpper("hello")); print(toBoolean("true"));

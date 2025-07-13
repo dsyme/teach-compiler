@@ -70,7 +70,7 @@ function fibonacci(n) {
 }
 
 function main() {
-    result = fibonacci(10);
+    var result = fibonacci(10);
     print(result);
 }
 
@@ -94,7 +94,7 @@ main();
 let ``interpreter performance - execute large loop`` () =
     let loopProgram = """
 function main() {
-    sum = 0;
+    var sum = 0;
     for (i = 1; 1000) {
         sum = sum + i;
     }
@@ -121,7 +121,7 @@ main();
 let ``interpreter performance - string operations`` () =
     let stringProgram = """
 function main() {
-    text = "Hello";
+    var text = "Hello";
     for (i = 1; 100) {
         text = text + " World";
     }
@@ -181,7 +181,7 @@ let ``full pipeline performance - comprehensive program`` () =
 // Comprehensive test program
 function quickSort(arr, low, high) {
     if (low < high) {
-        pi = partition(arr, low, high);
+        var pi = partition(arr, low, high);
         quickSort(arr, low, pi - 1);
         quickSort(arr, pi + 1, high);
     }
@@ -195,9 +195,9 @@ function partition(arr, low, high) {
 function main() {
     // Test various operations
     for (i = 1; 50) {
-        x = i * 2;
-        y = x + 10;
-        z = y / 2;
+        var x = i * 2;
+        var y = x + 10;
+        var z = y / 2;
         
         if (z > 25) {
             print("Large: ");
@@ -209,9 +209,9 @@ function main() {
     }
     
     // Test string operations
-    text = "Performance test";
+    var text = "Performance test";
     for (j = 1; 20) {
-        text = text + " " + toNumber(j);
+        text = text + " " + toString(j);
     }
     print(length(text));
 }

@@ -70,7 +70,7 @@ let ``handle undefined variable`` () =
 
 [<Fact>]
 let ``interpret for loop`` () =
-    let program = [ForStatement ("i", NumberLiteral 1.0, NumberLiteral 3.0, [Assignment ("x", Identifier "i")])]
+    let program = [VarDeclaration ("x", NumberLiteral 0.0); ForStatement ("i", NumberLiteral 1.0, NumberLiteral 3.0, [Assignment ("x", Identifier "i")])]
     let result = interpret program
     
     match result with
