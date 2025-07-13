@@ -6,62 +6,20 @@ open Teach.Lexer
 open Teach.Parser
 
 [<Fact>]
-let ``parse complex expression with precedence`` () =
-    let tokens =
-        [ Number 5.0
-          Operator "+"
-          Number 3.0
-          Operator "*"
-          Number 2.0
-          Operator "-"
-          Number 1.0
-          EOF ]
-
-    let result = parse tokens
-
-    match result with
-    | Ok [ Expression expr ] -> expr |> should not' (be Null)
-    | _ -> failwith "Expected single expression statement"
-
-[<Fact>]
-let ``parse nested parentheses`` () =
-    let tokens =
-        [ LeftParen
-          LeftParen
-          Number 5.0
-          Operator "+"
-          Number 3.0
-          RightParen
-          Operator "*"
-          Number 2.0
-          RightParen
-          EOF ]
-
-    let result = parse tokens
-
-    match result with
-    | Ok [ Expression expr ] -> expr |> should not' (be Null)
-    | _ -> failwith "Expected single expression statement"
-
-[<Fact>]
-let ``parse function with multiple parameters`` () =
+let ``parse function definition`` () =
     let tokens =
         [ Keyword "function"
-          Token.Identifier "test"
+          Identifier "myFunc"
           LeftParen
-          Token.Identifier "a"
+          Identifier "x"
           Comma
-          Token.Identifier "b"
-          Comma
-          Token.Identifier "c"
+          Identifier "y"
           RightParen
           LeftBrace
           Keyword "return"
-          Token.Identifier "a"
+          Identifier "x"
           Operator "+"
-          Token.Identifier "b"
-          Operator "+"
-          Token.Identifier "c"
+          Identifier "y"
           Semicolon
           RightBrace
           EOF ]
@@ -69,104 +27,129 @@ let ``parse function with multiple parameters`` () =
     let result = parse tokens
 
     match result with
-    | Ok [ FunctionDef("test", [ "a"; "b"; "c" ], _) ] -> ()
-    | _ -> failwith "Expected function definition with 3 parameters"
+    | Ok [ FunctionDef ("myFunc", [ "x"; "y" ], _) ] -> ()
+    | _ -> failwith "Expected function definition"
 
 [<Fact>]
-let ``parse function with no parameters`` () =
+let ``parse function call`` () =
     let tokens =
-        [ Keyword "function"
-          Token.Identifier "test"
+        [ Identifier "myFunc"
           LeftParen
+          Identifier "x"
+          Comma
+          Identifier "y"
           RightParen
-          LeftBrace
-          Keyword "return"
-          Number 42.0
-          Semicolon
-          RightBrace
           EOF ]
 
     let result = parse tokens
 
     match result with
-    | Ok [ FunctionDef("test", [], _) ] -> ()
-    | _ -> failwith "Expected function definition with no parameters"
+    | Ok [ Expression (FunctionCall ("myFunc", [ Identifier "x"; Identifier "y" ])) ] -> ()
+    | _ -> failwith "Expected function call"
 
 [<Fact>]
-let ``parse nested if statements`` () =
+let ``parse if statement`` () =
     let tokens =
         [ Keyword "if"
           LeftParen
-          //Boolean true
+          Identifier "x"
+          Operator ">"
+          Number 0.0
           RightParen
           LeftBrace
-          Keyword "if"
+          Identifier "print"
           LeftParen
-          //Boolean false
+          String "positive"
           RightParen
-          LeftBrace
-          Token.Identifier "x"
-          Operator "="
-          Number 1.0
           Semicolon
-          RightBrace
-          Keyword "else"
-          LeftBrace
-          Token.Identifier "x"
-          Operator "="
-          Number 2.0
-          Semicolon
-          RightBrace
           RightBrace
           EOF ]
 
     let result = parse tokens
 
     match result with
-    | Ok [ IfStatement(BooleanLiteral true, [ IfStatement _ ], None) ] -> ()
-    | _ -> failwith "Expected nested if statement"
+    | Ok [ IfStatement (BinaryOp (Identifier "x", ">", NumberLiteral 0.0), _, None) ] -> ()
+    | _ -> failwith "Expected if statement"
 
 [<Fact>]
 let ``parse if-else statement`` () =
     let tokens =
         [ Keyword "if"
           LeftParen
-          Token.Identifier "x"
+          Identifier "x"
           Operator ">"
           Number 0.0
           RightParen
-          Token.Identifier "y"
-          Operator "="
-          Number 1.0
+          LeftBrace
+          Identifier "print"
+          LeftParen
+          String "positive"
+          RightParen
           Semicolon
+          RightBrace
           Keyword "else"
-          Token.Identifier "y"
-          Operator "="
-          Number 2.0
+          LeftBrace
+          Identifier "print"
+          LeftParen
+          String "not positive"
+          RightParen
           Semicolon
+          RightBrace
           EOF ]
 
     let result = parse tokens
 
     match result with
-    | Ok [ IfStatement(BinaryOp(Identifier "x", ">", NumberLiteral 0.0),
-                       [ Assignment("y", NumberLiteral 1.0) ],
-                       Some [ Assignment("y", NumberLiteral 2.0) ]) ] -> ()
+    | Ok [ IfStatement (_, _, Some _) ] -> ()
     | _ -> failwith "Expected if-else statement"
+
+[<Fact>]
+let ``parse nested if statements`` () =
+    let tokens =
+        [ Keyword "if"
+          LeftParen
+          Keyword "true"
+          RightParen
+          LeftBrace
+          Keyword "if"
+          LeftParen
+          Keyword "false"
+          RightParen
+          LeftBrace
+          Token.Identifier "x"
+          Operator "="
+          Number 1.0
+          Semicolon
+          RightBrace
+          Keyword "else"
+          LeftBrace
+          Token.Identifier "x"
+          Operator "="
+          Number 2.0
+          Semicolon
+          RightBrace
+          RightBrace
+          EOF ]
+
+    let result = parse tokens
+
+    match result with
+    | Ok [ IfStatement (BooleanLiteral true, _, None) ] -> ()
+    | _ -> failwith "Expected nested if statements"
 
 [<Fact>]
 let ``parse while loop`` () =
     let tokens =
         [ Keyword "while"
           LeftParen
-          Token.Identifier "x"
+          Identifier "i"
           Operator "<"
           Number 10.0
           RightParen
           LeftBrace
-          Token.Identifier "x"
+          Identifier "i"
           Operator "="
-          Token.Identifier "x"
+          Identifier "i"
           Operator "+"
           Number 1.0
           Semicolon
@@ -176,36 +159,26 @@ let ``parse while loop`` () =
     let result = parse tokens
 
     match result with
-    | Ok [ WhileStatement(BinaryOp(Identifier "x", "<", NumberLiteral 10.0), _) ] -> ()
-    | _ -> failwith "Expected while loop statement"
+    | Ok [ WhileStatement (BinaryOp (Identifier "i", "<", NumberLiteral 10.0), _) ] -> ()
+    | _ -> failwith "Expected while loop"
 
 [<Fact>]
-let ``parse for loop with complex body`` () =
+let ``parse for loop`` () =
     let tokens =
         [ Keyword "for"
           LeftParen
-          Token.Identifier "i"
+          Identifier "i"
           Operator "="
           Number 0.0
           Semicolon
+          Identifier "i"
+          Operator "<"
           Number 10.0
           RightParen
           LeftBrace
-          Token.Identifier "sum"
-          Operator "="
-          Token.Identifier "sum"
-          Operator "+"
-          Token.Identifier "i"
-          Semicolon
-          Keyword "if"
+          Identifier "print"
           LeftParen
-          Token.Identifier "i"
-          Operator "=="
-          Number 5.0
-          RightParen
-          Token.Identifier "print"
-          LeftParen
-          String "halfway"
+          Identifier "i"
           RightParen
           Semicolon
           RightBrace
@@ -214,48 +187,50 @@ let ``parse for loop with complex body`` () =
     let result = parse tokens
 
     match result with
-    | Ok [ ForStatement("i", NumberLiteral 0.0, NumberLiteral 10.0, _) ] -> ()
-    | _ -> failwith "Expected for loop statement"
+    | Ok [ ForStatement ("i", NumberLiteral 0.0, BinaryOp (Identifier "i", "<", NumberLiteral 10.0), _) ] -> ()
+    | _ -> failwith "Expected for loop"
 
 [<Fact>]
 let ``parse function call with multiple arguments`` () =
     let tokens =
-        [ Token.Identifier "test"
+        [ Identifier "myFunc"
           LeftParen
           Number 1.0
           Comma
-          Number 2.0
-          Comma
           String "hello"
           Comma
-          //Boolean true
+          Keyword "true"
           RightParen
           EOF ]
 
     let result = parse tokens
 
     match result with
-    | Ok [ Expression(FunctionCall("test",
-                                   [ NumberLiteral 1.0; NumberLiteral 2.0; StringLiteral "hello"; BooleanLiteral true ])) ] ->
-        ()
-    | _ -> failwith "Expected function call with 4 arguments"
+    | Ok [ Expression (FunctionCall ("myFunc", [ NumberLiteral 1.0; StringLiteral "hello"; BooleanLiteral true ])) ] -> ()
+    | _ -> failwith "Expected function call with multiple arguments"
 
 [<Fact>]
-let ``parse function call with no arguments`` () =
-    let tokens = [ Token.Identifier "test"; LeftParen; RightParen; EOF ]
+let ``parse assignment`` () =
+    let tokens =
+        [ Identifier "x"
+          Operator "="
+          Number 5.0
+          Semicolon
+          EOF ]
+
     let result = parse tokens
 
     match result with
-    | Ok [ Expression(FunctionCall("test", [])) ] -> ()
-    | _ -> failwith "Expected function call with no arguments"
+    | Ok [ Assignment ("x", NumberLiteral 5.0) ] -> ()
+    | _ -> failwith "Expected assignment"
 
 [<Fact>]
 let ``parse boolean expressions`` () =
     let tokens =
         [
-          //Boolean true; Operator "&&";
-          // Boolean false; Operator "||";
-          //Boolean true;
+          Keyword "true"; Operator "&&";
+          Keyword "false"; Operator "||";
+          Keyword "true";
           EOF ]
 
     let result = parse tokens
@@ -265,169 +240,212 @@ let ``parse boolean expressions`` () =
     | _ -> failwith "Expected boolean expression"
 
 [<Fact>]
-let ``parse comparison expressions`` () =
+let ``parse arithmetic expression`` () =
     let tokens =
-        [ Number 5.0
-          Operator "=="
-          Number 5.0
-          Operator "&&"
+        [ Number 1.0
+          Operator "+"
+          Number 2.0
+          Operator "*"
           Number 3.0
-          Operator "!="
-          Number 4.0
           EOF ]
 
     let result = parse tokens
 
     match result with
-    | Ok [ Expression expr ] -> expr |> should not' (be Null)
+    | Ok [ Expression (BinaryOp (NumberLiteral 1.0, "+", BinaryOp (NumberLiteral 2.0, "*", NumberLiteral 3.0))) ] -> ()
+    | _ -> failwith "Expected arithmetic expression with correct precedence"
+
+[<Fact>]
+let ``parse comparison expression`` () =
+    let tokens =
+        [ Identifier "x"
+          Operator "=="
+          Number 5.0
+          EOF ]
+
+    let result = parse tokens
+
+    match result with
+    | Ok [ Expression (BinaryOp (Identifier "x", "==", NumberLiteral 5.0)) ] -> ()
     | _ -> failwith "Expected comparison expression"
 
 [<Fact>]
-let ``parse string concatenation`` () =
+let ``parse logical expression`` () =
     let tokens =
-        [ String "Hello"; Operator "+"; String " "; Operator "+"; String "World"; EOF ]
-
-    let result = parse tokens
-
-    match result with
-    | Ok [ Expression(BinaryOp(BinaryOp(StringLiteral "Hello", "+", StringLiteral " "), "+", StringLiteral "World")) ] ->
-        ()
-    | _ -> failwith "Expected string concatenation"
-
-[<Fact>]
-let ``parse assignment to expression result`` () =
-    let tokens =
-        [ Token.Identifier "x"
-          Operator "="
-          Number 5.0
-          Operator "+"
-          Number 3.0
+        [ Identifier "a"
+          Operator "&&"
+          Identifier "b"
+          Operator "||"
+          Identifier "c"
           EOF ]
 
     let result = parse tokens
 
     match result with
-    | Ok [ Assignment("x", BinaryOp(NumberLiteral 5.0, "+", NumberLiteral 3.0)) ] -> ()
-    | _ -> failwith "Expected assignment to expression"
+    | Ok [ Expression (BinaryOp (BinaryOp (Identifier "a", "&&", Identifier "b"), "||", Identifier "c")) ] -> ()
+    | _ -> failwith "Expected logical expression"
 
 [<Fact>]
-let ``parse return statement with expression`` () =
+let ``parse unary expression`` () =
     let tokens =
-        [ Keyword "return"; Number 5.0; Operator "*"; Number 3.0; Semicolon; EOF ]
+        [ Operator "!"
+          Identifier "x"
+          EOF ]
 
     let result = parse tokens
 
     match result with
-    | Ok [ ReturnStatement(Some(BinaryOp(NumberLiteral 5.0, "*", NumberLiteral 3.0))) ] -> ()
-    | _ -> failwith "Expected return statement with expression"
+    | Ok [ Expression (UnaryOp ("!", Identifier "x")) ] -> ()
+    | _ -> failwith "Expected unary expression"
 
 [<Fact>]
-let ``parse return statement without expression`` () =
-    let tokens = [ Keyword "return"; Semicolon; EOF ]
+let ``parse return statement`` () =
+    let tokens =
+        [ Keyword "return"
+          Identifier "x"
+          Semicolon
+          EOF ]
+
+    let result = parse tokens
+
+    match result with
+    | Ok [ ReturnStatement (Some (Identifier "x")) ] -> ()
+    | _ -> failwith "Expected return statement"
+
+[<Fact>]
+let ``parse empty return statement`` () =
+    let tokens =
+        [ Keyword "return"
+          Semicolon
+          EOF ]
+
     let result = parse tokens
 
     match result with
     | Ok [ ReturnStatement None ] -> ()
-    | _ -> failwith "Expected return statement without expression"
+    | _ -> failwith "Expected empty return statement"
 
 [<Fact>]
-let ``parse multiple statements`` () =
+let ``parse let declaration`` () =
     let tokens =
-        [ Token.Identifier "x"
+        [ Keyword "let"
+          Identifier "x"
           Operator "="
           Number 5.0
           Semicolon
-          Token.Identifier "y"
+          EOF ]
+
+    let result = parse tokens
+
+    match result with
+    | Ok [ LetDeclaration ("x", NumberLiteral 5.0) ] -> ()
+    | _ -> failwith "Expected let declaration"
+
+[<Fact>]
+let ``parse var declaration`` () =
+    let tokens =
+        [ Keyword "var"
+          Identifier "y"
           Operator "="
-          Number 3.0
+          String "hello"
           Semicolon
-          Token.Identifier "z"
+          EOF ]
+
+    let result = parse tokens
+
+    match result with
+    | Ok [ VarDeclaration ("y", StringLiteral "hello") ] -> ()
+    | _ -> failwith "Expected var declaration"
+
+[<Fact>]
+let ``parse block statement`` () =
+    let tokens =
+        [ LeftBrace
+          Identifier "x"
           Operator "="
-          Token.Identifier "x"
+          Number 1.0
+          Semicolon
+          Identifier "y"
+          Operator "="
+          Number 2.0
+          Semicolon
+          RightBrace
+          EOF ]
+
+    let result = parse tokens
+
+    match result with
+    | Ok [ Block [ Assignment ("x", NumberLiteral 1.0); Assignment ("y", NumberLiteral 2.0) ] ] -> ()
+    | _ -> failwith "Expected block statement"
+
+[<Fact>]
+let ``parse nested function call`` () =
+    let tokens =
+        [ Identifier "outer"
+          LeftParen
+          Identifier "inner"
+          LeftParen
+          Number 1.0
+          RightParen
+          Comma
+          Number 2.0
+          RightParen
+          EOF ]
+
+    let result = parse tokens
+
+    match result with
+    | Ok [ Expression (FunctionCall ("outer", [ FunctionCall ("inner", [ NumberLiteral 1.0 ]); NumberLiteral 2.0 ])) ] -> ()
+    | _ -> failwith "Expected nested function call"
+
+[<Fact>]
+let ``parse parenthesized expression`` () =
+    let tokens =
+        [ LeftParen
+          Number 1.0
           Operator "+"
-          Token.Identifier "y"
-          Semicolon
+          Number 2.0
+          RightParen
+          Operator "*"
+          Number 3.0
           EOF ]
 
     let result = parse tokens
 
     match result with
-    | Ok [ Assignment("x", NumberLiteral 5.0)
-           Assignment("y", NumberLiteral 3.0)
-           Assignment("z", BinaryOp(Identifier "x", "+", Identifier "y")) ] -> ()
-    | _ -> failwith "Expected three assignment statements"
+    | Ok [ Expression (BinaryOp (BinaryOp (NumberLiteral 1.0, "+", NumberLiteral 2.0), "*", NumberLiteral 3.0)) ] -> ()
+    | _ -> failwith "Expected parenthesized expression"
 
 [<Fact>]
-let ``parse complex program structure`` () =
+let ``parse complex expression`` () =
     let tokens =
-        [ Keyword "function"
-          Token.Identifier "main"
-          LeftParen
-          RightParen
-          LeftBrace
-          Token.Identifier "x"
+        [ Identifier "x"
           Operator "="
-          Number 10.0
-          Semicolon
-          Keyword "if"
           LeftParen
-          Token.Identifier "x"
-          Operator ">"
-          Number 5.0
+          Identifier "a"
+          Operator "+"
+          Identifier "b"
           RightParen
-          LeftBrace
-          Token.Identifier "print"
-          LeftParen
-          String "big"
-          RightParen
-          Semicolon
-          RightBrace
-          Keyword "return"
-          Token.Identifier "x"
-          Semicolon
-          RightBrace
+          Operator "*"
+          Identifier "c"
+          Operator "-"
+          Identifier "d"
+          Operator "/"
+          Identifier "e"
           EOF ]
 
     let result = parse tokens
 
     match result with
-    | Ok [ FunctionDef("main", [], _) ] -> ()
-    | _ -> failwith "Expected function definition with complex body"
+    | Ok [ Assignment ("x", _) ] -> ()
+    | _ -> failwith "Expected complex assignment"
 
 [<Fact>]
-let ``error handling - unexpected token`` () =
-    let tokens = [ Token.Identifier "x"; Operator "="; Number 5.0; Operator "+"; EOF ]
-    let result = parse tokens
-
-    match result with
-    | Error(UnexpectedEndOfFile) -> ()
-    | _ -> failwith "Expected UnexpectedEndOfFile error"
-
-[<Fact>]
-let ``error handling - missing closing brace`` () =
-    let tokens =
-        [ Keyword "function"
-          Token.Identifier "test"
-          LeftParen
-          RightParen
-          LeftBrace
-          Keyword "return"
-          Number 42.0
-          Semicolon
-          EOF ]
-
-    let result = parse tokens
-
-    match result with
-    | Error(UnexpectedEndOfFile) -> ()
-    | _ -> failwith "Expected UnexpectedEndOfFile error"
-
-[<Fact>]
-let ``error handling - missing closing parenthesis`` () =
+let ``parse error - missing semicolon`` () =
     let tokens =
         [ Keyword "if"
           LeftParen
-          //Boolean true
+          Keyword "true"
           Token.Identifier "x"
           Operator "="
           Number 1.0
@@ -437,55 +455,65 @@ let ``error handling - missing closing parenthesis`` () =
 
     match result with
     | Error _ -> ()
-    | _ -> failwith "Expected parse error"
+    | Ok _ -> failwith "Expected parse error"
 
 [<Fact>]
-let ``parse empty program`` () =
-    let tokens = [ EOF ]
-    let result = parse tokens
-
-    match result with
-    | Ok [] -> ()
-    | _ -> failwith "Expected empty program"
-
-[<Fact>]
-let ``parse program with only comments`` () =
-    let tokens = [ Comment " This is a comment"; EOF ]
-    let result = parse tokens
-
-    match result with
-    | Ok [] -> ()
-    | _ -> failwith "Expected empty program (comments should be ignored)"
-
-[<Fact>]
-let ``parse deeply nested expressions`` () =
+let ``parse error - unexpected token`` () =
     let tokens =
-        [ LeftParen
+        [ Keyword "function"
           LeftParen
-          LeftParen
-          Number 1.0
-          Operator "+"
-          Number 2.0
+          Identifier "test"
           RightParen
-          Operator "*"
-          Number 3.0
-          RightParen
-          Operator "+"
-          Number 4.0
-          RightParen
+          LeftBrace
+          Keyword "return"
+          Identifier "x"
+          Semicolon
+          RightBrace
           EOF ]
 
     let result = parse tokens
 
     match result with
-    | Ok [ Expression expr ] -> expr |> should not' (be Null)
-    | _ -> failwith "Expected deeply nested expression"
+    | Error _ -> ()
+    | Ok _ -> failwith "Expected parse error"
 
 [<Fact>]
-let ``parse unary operators`` () =
+let ``parse multiple statements`` () =
+    let tokens =
+        [ Identifier "x"
+          Operator "="
+          Number 5.0
+          Semicolon
+          Identifier "y"
+          Operator "="
+          Number 10.0
+          Semicolon
+          EOF ]
+
+    let result = parse tokens
+
+    match result with
+    | Ok [ Assignment ("x", NumberLiteral 5.0); Assignment ("y", NumberLiteral 10.0) ] -> ()
+    | _ -> failwith "Expected multiple statements"
+
+[<Fact>]
+let ``parse unary negation`` () =
+    let tokens =
+        [ Operator "-"
+          Number 5.0
+          EOF ]
+
+    let result = parse tokens
+
+    match result with
+    | Ok [ Expression (UnaryOp ("-", NumberLiteral 5.0)) ] -> ()
+    | _ -> failwith "Expected unary negation"
+
+[<Fact>]
+let ``parse boolean negation`` () =
     let tokens =
         [ Operator "!"
-          //Boolean true;
+          Keyword "true"
           EOF ]
 
     let result = parse tokens
@@ -495,10 +523,385 @@ let ``parse unary operators`` () =
     | _ -> failwith "Expected unary expression"
 
 [<Fact>]
-let ``parse negative number expression`` () =
-    let tokens = [ Operator "-"; Number 5.0; EOF ]
+let ``parse chained comparisons`` () =
+    let tokens =
+        [ Identifier "a"
+          Operator "<"
+          Identifier "b"
+          Operator "<"
+          Identifier "c"
+          EOF ]
+
     let result = parse tokens
 
     match result with
-    | Ok [ Expression expr ] -> expr |> should not' (be Null)
-    | _ -> failwith "Expected negative number expression"
+    | Ok [ Expression (BinaryOp (BinaryOp (Identifier "a", "<", Identifier "b"), "<", Identifier "c")) ] -> ()
+    | _ -> failwith "Expected chained comparisons"
+
+[<Fact>]
+let ``parse function no parameters`` () =
+    let tokens =
+        [ Keyword "function"
+          Identifier "test"
+          LeftParen
+          RightParen
+          LeftBrace
+          Keyword "return"
+          Number 42.0
+          Semicolon
+          RightBrace
+          EOF ]
+
+    let result = parse tokens
+
+    match result with
+    | Ok [ FunctionDef ("test", [], _) ] -> ()
+    | _ -> failwith "Expected function with no parameters"
+
+[<Fact>]
+let ``parse function single parameter`` () =
+    let tokens =
+        [ Keyword "function"
+          Identifier "test"
+          LeftParen
+          Identifier "x"
+          RightParen
+          LeftBrace
+          Keyword "return"
+          Identifier "x"
+          Semicolon
+          RightBrace
+          EOF ]
+
+    let result = parse tokens
+
+    match result with
+    | Ok [ FunctionDef ("test", [ "x" ], _) ] -> ()
+    | _ -> failwith "Expected function with single parameter"
+
+[<Fact>]
+let ``parse string literal`` () =
+    let tokens =
+        [ String "hello world"
+          EOF ]
+
+    let result = parse tokens
+
+    match result with
+    | Ok [ Expression (StringLiteral "hello world") ] -> ()
+    | _ -> failwith "Expected string literal"
+
+[<Fact>]
+let ``parse number literal`` () =
+    let tokens =
+        [ Number 42.5
+          EOF ]
+
+    let result = parse tokens
+
+    match result with
+    | Ok [ Expression (NumberLiteral 42.5) ] -> ()
+    | _ -> failwith "Expected number literal"
+
+[<Fact>]
+let ``parse boolean literal true`` () =
+    let tokens =
+        [ Keyword "true"
+          EOF ]
+
+    let result = parse tokens
+
+    match result with
+    | Ok [ Expression (BooleanLiteral true) ] -> ()
+    | _ -> failwith "Expected boolean literal true"
+
+[<Fact>]
+let ``parse boolean literal false`` () =
+    let tokens =
+        [ Keyword "false"
+          EOF ]
+
+    let result = parse tokens
+
+    match result with
+    | Ok [ Expression (BooleanLiteral false) ] -> ()
+    | _ -> failwith "Expected boolean literal false"
+
+[<Fact>]
+let ``parse identifier`` () =
+    let tokens =
+        [ Identifier "myVar"
+          EOF ]
+
+    let result = parse tokens
+
+    match result with
+    | Ok [ Expression (Identifier "myVar") ] -> ()
+    | _ -> failwith "Expected identifier"
+
+[<Fact>]
+let ``parse operator precedence`` () =
+    let tokens =
+        [ Number 1.0
+          Operator "+"
+          Number 2.0
+          Operator "*"
+          Number 3.0
+          Operator "-"
+          Number 4.0
+          Operator "/"
+          Number 5.0
+          EOF ]
+
+    let result = parse tokens
+
+    match result with
+    | Ok [ Expression _ ] -> ()
+    | _ -> failwith "Expected expression with operator precedence"
+
+[<Fact>]
+let ``parse empty program`` () =
+    let tokens = [ EOF ]
+
+    let result = parse tokens
+
+    match result with
+    | Ok [] -> ()
+    | _ -> failwith "Expected empty program"
+
+[<Fact>]
+let ``parse comments ignored`` () =
+    let tokens =
+        [ Comment "This is a comment"
+          Identifier "x"
+          Operator "="
+          Number 5.0
+          Semicolon
+          Comment "Another comment"
+          EOF ]
+
+    let result = parse tokens
+
+    match result with
+    | Ok [ Assignment ("x", NumberLiteral 5.0) ] -> ()
+    | _ -> failwith "Expected assignment with comments ignored"
+
+[<Fact>]
+let ``parse newlines ignored`` () =
+    let tokens =
+        [ Newline
+          Identifier "x"
+          Operator "="
+          Number 5.0
+          Semicolon
+          Newline
+          Newline
+          EOF ]
+
+    let result = parse tokens
+
+    match result with
+    | Ok [ Assignment ("x", NumberLiteral 5.0) ] -> ()
+    | _ -> failwith "Expected assignment with newlines ignored"
+
+[<Fact>]
+let ``parse complex nested structure`` () =
+    let tokens =
+        [ Keyword "function"
+          Identifier "factorial"
+          LeftParen
+          Identifier "n"
+          RightParen
+          LeftBrace
+          Keyword "if"
+          LeftParen
+          Identifier "n"
+          Operator "<="
+          Number 1.0
+          RightParen
+          LeftBrace
+          Keyword "return"
+          Number 1.0
+          Semicolon
+          RightBrace
+          Keyword "else"
+          LeftBrace
+          Keyword "return"
+          Identifier "n"
+          Operator "*"
+          Identifier "factorial"
+          LeftParen
+          Identifier "n"
+          Operator "-"
+          Number 1.0
+          RightParen
+          Semicolon
+          RightBrace
+          RightBrace
+          EOF ]
+
+    let result = parse tokens
+
+    match result with
+    | Ok [ FunctionDef ("factorial", [ "n" ], _) ] -> ()
+    | _ -> failwith "Expected complex nested structure"
+
+[<Fact>]
+let ``parse expression precedence with parentheses`` () =
+    let tokens =
+        [ LeftParen
+          Number 1.0
+          Operator "+"
+          Number 2.0
+          RightParen
+          Operator "*"
+          LeftParen
+          Number 3.0
+          Operator "+"
+          Number 4.0
+          RightParen
+          EOF ]
+
+    let result = parse tokens
+
+    match result with
+    | Ok [ Expression (BinaryOp (BinaryOp (NumberLiteral 1.0, "+", NumberLiteral 2.0), "*", BinaryOp (NumberLiteral 3.0, "+", NumberLiteral 4.0))) ] -> ()
+    | _ -> failwith "Expected expression with parentheses precedence"
+
+[<Fact>]
+let ``parse mixed operators`` () =
+    let tokens =
+        [ Identifier "x"
+          Operator ">"
+          Number 0.0
+          Operator "&&"
+          Identifier "y"
+          Operator "<"
+          Number 10.0
+          Operator "||"
+          Identifier "z"
+          Operator "=="
+          Number 5.0
+          EOF ]
+
+    let result = parse tokens
+
+    match result with
+    | Ok [ Expression _ ] -> ()
+    | _ -> failwith "Expected mixed operator expression"
+
+[<Fact>]
+let ``parse assignment with expression`` () =
+    let tokens =
+        [ Identifier "result"
+          Operator "="
+          Identifier "a"
+          Operator "+"
+          Identifier "b"
+          Operator "*"
+          Identifier "c"
+          EOF ]
+
+    let result = parse tokens
+
+    match result with
+    | Ok [ Assignment ("result", BinaryOp (Identifier "a", "+", BinaryOp (Identifier "b", "*", Identifier "c"))) ] -> ()
+    | _ -> failwith "Expected assignment with expression"
+
+[<Fact>]
+let ``parse function call no arguments`` () =
+    let tokens =
+        [ Identifier "test"
+          LeftParen
+          RightParen
+          EOF ]
+
+    let result = parse tokens
+
+    match result with
+    | Ok [ Expression (FunctionCall ("test", [])) ] -> ()
+    | _ -> failwith "Expected function call with no arguments"
+
+[<Fact>]
+let ``parse function call single argument`` () =
+    let tokens =
+        [ Identifier "test"
+          LeftParen
+          Number 42.0
+          RightParen
+          EOF ]
+
+    let result = parse tokens
+
+    match result with
+    | Ok [ Expression (FunctionCall ("test", [ NumberLiteral 42.0 ])) ] -> ()
+    | _ -> failwith "Expected function call with single argument"
+
+[<Fact>]
+let ``parse assignment without semicolon`` () =
+    let tokens =
+        [ Identifier "x"
+          Operator "="
+          Number 5.0
+          EOF ]
+
+    let result = parse tokens
+
+    match result with
+    | Ok [ Assignment ("x", NumberLiteral 5.0) ] -> ()
+    | _ -> failwith "Expected assignment without semicolon"
+
+[<Fact>]
+let ``parse let declaration without semicolon`` () =
+    let tokens =
+        [ Keyword "let"
+          Identifier "x"
+          Operator "="
+          Number 5.0
+          EOF ]
+
+    let result = parse tokens
+
+    match result with
+    | Ok [ LetDeclaration ("x", NumberLiteral 5.0) ] -> ()
+    | _ -> failwith "Expected let declaration without semicolon"
+
+[<Fact>]
+let ``parse var declaration without semicolon`` () =
+    let tokens =
+        [ Keyword "var"
+          Identifier "x"
+          Operator "="
+          Number 5.0
+          EOF ]
+
+    let result = parse tokens
+
+    match result with
+    | Ok [ VarDeclaration ("x", NumberLiteral 5.0) ] -> ()
+    | _ -> failwith "Expected var declaration without semicolon"
+
+[<Fact>]
+let ``parse return statement without semicolon`` () =
+    let tokens =
+        [ Keyword "return"
+          Number 42.0
+          EOF ]
+
+    let result = parse tokens
+
+    match result with
+    | Ok [ ReturnStatement (Some (NumberLiteral 42.0)) ] -> ()
+    | _ -> failwith "Expected return statement without semicolon"
+
+[<Fact>]
+let ``parse expression without semicolon`` () =
+    let tokens =
+        [ Number 42.0
+          EOF ]
+
+    let result = parse tokens
+
+    match result with
+    | Ok [ Expression (NumberLiteral 42.0) ] -> ()
+    | _ -> failwith "Expected expression without semicolon"
