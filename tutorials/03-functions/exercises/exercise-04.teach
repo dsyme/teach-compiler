@@ -1,0 +1,48 @@
+// Exercise 4: Conversion Functions
+// Create functions for converting between different units
+
+// TODO: Create celsiusToFahrenheit function
+// function celsiusToFahrenheit(celsius) {
+//     // Formula: (celsius * 9/5) + 32
+//     // Your code here
+// }
+
+// TODO: Create fahrenheitToCelsius function
+// function fahrenheitToCelsius(fahrenheit) {
+//     // Formula: (fahrenheit - 32) * 5/9
+//     // Your code here
+// }
+
+// TODO: Create metersToFeet function
+// function metersToFeet(meters) {
+//     // Formula: meters * 3.28084
+//     // Your code here
+// }
+
+// TODO: Create feetToMeters function
+// function feetToMeters(feet) {
+//     // Formula: feet / 3.28084
+//     // Your code here
+// }
+
+function main() {
+    // Test temperature conversions
+    let tempC = 25;
+    let tempF = celsiusToFahrenheit(tempC);
+    print(toString(tempC) + "°C = " + toString(tempF) + "°F");
+    
+    let tempF2 = 77;
+    let tempC2 = fahrenheitToCelsius(tempF2);
+    print(toString(tempF2) + "°F = " + toString(tempC2) + "°C");
+    
+    // Test distance conversions
+    let meters = 10;
+    let feet = metersToFeet(meters);
+    print(toString(meters) + " meters = " + toString(feet) + " feet");
+    
+    let feet2 = 20;
+    let meters2 = feetToMeters(feet2);
+    print(toString(feet2) + " feet = " + toString(meters2) + " meters");
+}
+
+main();

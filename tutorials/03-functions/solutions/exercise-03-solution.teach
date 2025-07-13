@@ -1,0 +1,40 @@
+// Exercise 3 Solution: String Functions
+// Create functions that work with text/strings
+
+function makeUppercase(text) {
+    // For this exercise, just return the text with "UPPER: " prefix
+    // In a real language, this would convert to uppercase
+    return "UPPER: " + text;
+}
+
+function repeatText(text, times) {
+    // Return text repeated 'times' number of times
+    let result = "";
+    let i = 0;
+    while (i < times) {
+        result = result + text;
+        i = i + 1;
+    }
+    return result;
+}
+
+function formatName(firstName, lastName) {
+    // Return formatted as "LastName, FirstName"
+    return lastName + ", " + firstName;
+}
+
+function main() {
+    // Test makeUppercase
+    let upperText = makeUppercase("hello world");
+    print("Uppercase: " + upperText);
+    
+    // Test repeatText
+    let repeated = repeatText("Hi! ", 3);
+    print("Repeated: " + repeated);
+    
+    // Test formatName
+    let formattedName = formatName("John", "Smith");
+    print("Formatted name: " + formattedName);
+}
+
+main();
