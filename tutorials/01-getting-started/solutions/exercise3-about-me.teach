@@ -1,0 +1,12 @@
+// Solution to Exercise 3: Create Your Own Function
+// This program introduces me using a custom function
+
+function aboutMe() {
+    print("Hi! My name is Jamie.");
+    print("I am 14 years old and in 9th grade.");
+    print("My favorite subject is mathematics.");
+    print("I want to learn how to create video games!");
+}
+
+// Call the function to display the introduction
+aboutMe();

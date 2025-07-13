@@ -1,0 +1,11 @@
+// A program that displays multiple messages
+// Each message is printed on its own line
+
+function showMessages() {
+    print("Welcome to the world of programming!");
+    print("Today is a great day to learn something new.");
+    print("Let's start our coding journey together.");
+    print("Remember: every expert was once a beginner!");
+}
+
+showMessages();

@@ -1,0 +1,28 @@
+// Solution to Exercise 7: Create a Story Program
+// A short story about a young programmer's first day
+
+// The opening of our story - setting the scene
+function beginning() {
+    print("Once upon a time, there was a student named Alex.");
+    print("Alex had never written a computer program before.");
+    print("Today was the first day of programming class.");
+}
+
+// The middle part - what happens next
+function middle() {
+    print("Alex sat down at the computer nervously.");
+    print("The teacher showed everyone how to write 'Hello, World!'");
+    print("Alex typed carefully and pressed enter...");
+}
+
+// The conclusion - how the story ends
+function ending() {
+    print("The words 'Hello, World!' appeared on the screen!");
+    print("Alex smiled with excitement and pride.");
+    print("This was the beginning of an amazing programming journey.");
+}
+
+// Tell the complete story by calling all functions in order
+beginning();
+middle();
+ending();

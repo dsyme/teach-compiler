@@ -1,0 +1,26 @@
+// Bonus Solution: ASCII Art
+// This program draws a simple house using text characters
+
+function drawHouse() {
+    print("      /\\      ");
+    print("     /  \\     ");
+    print("    /____\\    ");
+    print("    |    |    ");
+    print("    | [] |    ");
+    print("    |____|    ");
+}
+
+// Draw a smiley face too!
+function drawSmiley() {
+    print("  O     O  ");
+    print("     o     ");
+    print("  \\       / ");
+    print("   \\_____/  ");
+}
+
+// Display both pieces of art
+print("Here's a house:");
+drawHouse();
+print("");
+print("And here's a smiley face:");
+drawSmiley();
