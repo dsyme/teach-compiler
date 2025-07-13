@@ -1,0 +1,665 @@
+/**
+ * Interactive Components CSS
+ * Phase 2: Interactive Features Implementation
+ * 
+ * Styles for the interactive code editor, examples, and REPL
+ */
+
+/* ==========================================================================
+   Interactive Editor Styles
+   ========================================================================== */
+
+.teach-editor-container {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    margin: 20px 0;
+    background: #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.teach-editor-container[data-theme="dark"] {
+    border-color: #404040;
+    background: #1e1e1e;
+    color: #ffffff;
+}
+
+.teach-editor-toolbar {
+    background: #f8f9fa;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.teach-editor-container[data-theme="dark"] .teach-editor-toolbar {
+    background: #2d2d2d;
+    border-bottom-color: #404040;
+}
+
+.teach-run-button {
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.2s;
+}
+
+.teach-run-button:hover:not(:disabled) {
+    background: #218838;
+}
+
+.teach-run-button:disabled {
+    background: #6c757d;
+    cursor: not-allowed;
+}
+
+.teach-editor-area {
+    position: relative;
+    display: flex;
+    min-height: 200px;
+}
+
+.teach-line-numbers {
+    background: #f8f9fa;
+    color: #6c757d;
+    padding: 12px 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.4;
+    border-right: 1px solid #e0e0e0;
+    user-select: none;
+    overflow: hidden;
+    min-width: 40px;
+    text-align: right;
+}
+
+.teach-editor-container[data-theme="dark"] .teach-line-numbers {
+    background: #2d2d2d;
+    color: #888;
+    border-right-color: #404040;
+}
+
+.line-number {
+    height: 19.6px; /* Match line height */
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 4px;
+}
+
+.teach-code-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.4;
+    resize: none;
+    background: transparent;
+    color: inherit;
+    min-height: 176px;
+    overflow-y: auto;
+    tab-size: 4;
+}
+
+.teach-code-input::placeholder {
+    color: #6c757d;
+}
+
+.teach-editor-container[data-theme="dark"] .teach-code-input::placeholder {
+    color: #888;
+}
+
+.teach-output-container {
+    border-top: 1px solid #e0e0e0;
+    background: #f8f9fa;
+}
+
+.teach-editor-container[data-theme="dark"] .teach-output-container {
+    border-top-color: #404040;
+    background: #2d2d2d;
+}
+
+.teach-output-header {
+    padding: 8px 12px;
+    font-weight: bold;
+    color: #495057;
+    font-size: 14px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.teach-editor-container[data-theme="dark"] .teach-output-header {
+    color: #ccc;
+    border-bottom-color: #404040;
+}
+
+.teach-output-area {
+    padding: 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.4;
+    max-height: 200px;
+    overflow-y: auto;
+    background: #ffffff;
+    color: #333;
+}
+
+.teach-editor-container[data-theme="dark"] .teach-output-area {
+    background: #1e1e1e;
+    color: #ccc;
+}
+
+.teach-output-placeholder {
+    color: #6c757d;
+    font-style: italic;
+}
+
+.teach-editor-container[data-theme="dark"] .teach-output-placeholder {
+    color: #888;
+}
+
+.teach-output-line {
+    margin: 4px 0;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.teach-output-success {
+    color: #28a745;
+}
+
+.teach-output-error {
+    color: #dc3545;
+    background: #f8d7da;
+    padding: 4px 8px;
+    border-radius: 4px;
+    border-left: 4px solid #dc3545;
+}
+
+.teach-editor-container[data-theme="dark"] .teach-output-error {
+    background: #2d1b1b;
+    color: #f5c6cb;
+}
+
+.teach-output-warning {
+    color: #856404;
+    background: #fff3cd;
+    padding: 4px 8px;
+    border-radius: 4px;
+    border-left: 4px solid #ffc107;
+}
+
+.teach-editor-container[data-theme="dark"] .teach-output-warning {
+    background: #2d2a1b;
+    color: #d1ecf1;
+}
+
+.teach-output-info {
+    color: #0c5460;
+    background: #d1ecf1;
+    padding: 4px 8px;
+    border-radius: 4px;
+    border-left: 4px solid #17a2b8;
+}
+
+.teach-editor-container[data-theme="dark"] .teach-output-info {
+    background: #1b252d;
+    color: #bee5eb;
+}
+
+.teach-output-timestamp {
+    font-size: 12px;
+    color: #6c757d;
+    margin-top: 8px;
+    text-align: right;
+}
+
+.teach-editor-container[data-theme="dark"] .teach-output-timestamp {
+    color: #888;
+}
+
+/* ==========================================================================
+   Interactive Example Styles
+   ========================================================================== */
+
+.teach-interactive-example {
+    margin: 30px 0;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.teach-interactive-example[data-theme="dark"] {
+    border-color: #404040;
+    background: #1e1e1e;
+}
+
+.teach-example-description {
+    padding: 16px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e0e0e0;
+    color: #495057;
+    line-height: 1.6;
+}
+
+.teach-interactive-example[data-theme="dark"] .teach-example-description {
+    background: #2d2d2d;
+    border-bottom-color: #404040;
+    color: #ccc;
+}
+
+.teach-example-description h3 {
+    margin: 0 0 8px 0;
+    color: #333;
+}
+
+.teach-interactive-example[data-theme="dark"] .teach-example-description h3 {
+    color: #fff;
+}
+
+.teach-example-editor {
+    border: none;
+}
+
+.teach-expected-output {
+    padding: 16px;
+    background: #e8f5e8;
+    border-top: 1px solid #c3e6cb;
+    color: #155724;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+}
+
+.teach-interactive-example[data-theme="dark"] .teach-expected-output {
+    background: #1b2d1b;
+    border-top-color: #28a745;
+    color: #d4edda;
+}
+
+.teach-expected-output code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+    border: none;
+    font-size: inherit;
+}
+
+/* ==========================================================================
+   REPL Styles
+   ========================================================================== */
+
+.teach-repl-container {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    margin: 20px 0;
+    background: #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    overflow: hidden;
+    max-height: 600px;
+    display: flex;
+    flex-direction: column;
+}
+
+.teach-repl-container[data-theme="dark"] {
+    border-color: #404040;
+    background: #1e1e1e;
+}
+
+.teach-repl-header {
+    background: #343a40;
+    color: #ffffff;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #495057;
+}
+
+.teach-repl-title {
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.teach-repl-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.teach-repl-clear,
+.teach-repl-help {
+    background: transparent;
+    border: 1px solid #6c757d;
+    color: #ffffff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.teach-repl-clear:hover,
+.teach-repl-help:hover {
+    background: #495057;
+}
+
+.teach-repl-output {
+    flex: 1;
+    padding: 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.4;
+    overflow-y: auto;
+    background: #f8f9fa;
+    min-height: 300px;
+    max-height: 400px;
+}
+
+.teach-repl-container[data-theme="dark"] .teach-repl-output {
+    background: #2d2d2d;
+    color: #ccc;
+}
+
+.teach-repl-line {
+    margin: 2px 0;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.teach-repl-input {
+    color: #333;
+}
+
+.teach-repl-container[data-theme="dark"] .teach-repl-input {
+    color: #fff;
+}
+
+.teach-repl-output {
+    color: #28a745;
+}
+
+.teach-repl-container[data-theme="dark"] .teach-repl-output {
+    color: #40d940;
+}
+
+.teach-repl-error {
+    color: #dc3545;
+}
+
+.teach-repl-container[data-theme="dark"] .teach-repl-error {
+    color: #f87171;
+}
+
+.teach-repl-info {
+    color: #17a2b8;
+}
+
+.teach-repl-container[data-theme="dark"] .teach-repl-info {
+    color: #38bdf8;
+}
+
+.teach-repl-prompt-echo {
+    color: #6c757d;
+    font-weight: bold;
+}
+
+.teach-repl-container[data-theme="dark"] .teach-repl-prompt-echo {
+    color: #888;
+}
+
+.teach-repl-input-area {
+    background: #ffffff;
+    border-top: 1px solid #e0e0e0;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.teach-repl-container[data-theme="dark"] .teach-repl-input-area {
+    background: #1e1e1e;
+    border-top-color: #404040;
+}
+
+.teach-repl-prompt {
+    color: #28a745;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+}
+
+.teach-repl-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    background: transparent;
+    color: #333;
+}
+
+.teach-repl-container[data-theme="dark"] .teach-repl-input {
+    color: #ccc;
+}
+
+.teach-repl-input::placeholder {
+    color: #6c757d;
+}
+
+.teach-repl-container[data-theme="dark"] .teach-repl-input::placeholder {
+    color: #888;
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    .teach-editor-container {
+        margin: 15px -15px;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+    }
+    
+    .teach-interactive-example {
+        margin: 20px -15px;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+    }
+    
+    .teach-repl-container {
+        margin: 15px -15px;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+    }
+    
+    .teach-editor-toolbar {
+        padding: 6px 12px;
+    }
+    
+    .teach-run-button {
+        padding: 4px 8px;
+        font-size: 12px;
+    }
+    
+    .teach-code-input {
+        font-size: 12px;
+    }
+    
+    .teach-output-area {
+        font-size: 12px;
+    }
+    
+    .teach-repl-output {
+        font-size: 12px;
+    }
+}
+
+/* ==========================================================================
+   Animation and Transitions
+   ========================================================================== */
+
+.teach-editor-container {
+    transition: box-shadow 0.2s ease;
+}
+
+.teach-editor-container:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.teach-interactive-example {
+    transition: box-shadow 0.2s ease;
+}
+
+.teach-interactive-example:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.teach-repl-container {
+    transition: box-shadow 0.2s ease;
+}
+
+.teach-repl-container:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+/* ==========================================================================
+   Loading States
+   ========================================================================== */
+
+.teach-loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.teach-loading::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    border: 2px solid #e0e0e0;
+    border-top: 2px solid #28a745;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ==========================================================================
+   Syntax Highlighting (Basic)
+   ========================================================================== */
+
+.teach-code-input {
+    font-family: 'Courier New', 'Monaco', 'Menlo', monospace;
+}
+
+/* Custom scrollbar for webkit browsers */
+.teach-code-input::-webkit-scrollbar,
+.teach-output-area::-webkit-scrollbar,
+.teach-repl-output::-webkit-scrollbar {
+    width: 8px;
+}
+
+.teach-code-input::-webkit-scrollbar-track,
+.teach-output-area::-webkit-scrollbar-track,
+.teach-repl-output::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.teach-code-input::-webkit-scrollbar-thumb,
+.teach-output-area::-webkit-scrollbar-thumb,
+.teach-repl-output::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+.teach-code-input::-webkit-scrollbar-thumb:hover,
+.teach-output-area::-webkit-scrollbar-thumb:hover,
+.teach-repl-output::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Dark theme scrollbar */
+.teach-editor-container[data-theme="dark"] .teach-code-input::-webkit-scrollbar-track,
+.teach-editor-container[data-theme="dark"] .teach-output-area::-webkit-scrollbar-track,
+.teach-repl-container[data-theme="dark"] .teach-repl-output::-webkit-scrollbar-track {
+    background: #404040;
+}
+
+.teach-editor-container[data-theme="dark"] .teach-code-input::-webkit-scrollbar-thumb,
+.teach-editor-container[data-theme="dark"] .teach-output-area::-webkit-scrollbar-thumb,
+.teach-repl-container[data-theme="dark"] .teach-repl-output::-webkit-scrollbar-thumb {
+    background: #666;
+}
+
+.teach-editor-container[data-theme="dark"] .teach-code-input::-webkit-scrollbar-thumb:hover,
+.teach-editor-container[data-theme="dark"] .teach-output-area::-webkit-scrollbar-thumb:hover,
+.teach-repl-container[data-theme="dark"] .teach-repl-output::-webkit-scrollbar-thumb:hover {
+    background: #888;
+}
+
+/* ==========================================================================
+   Accessibility
+   ========================================================================== */
+
+.teach-run-button:focus,
+.teach-repl-clear:focus,
+.teach-repl-help:focus {
+    outline: 2px solid #007bff;
+    outline-offset: 2px;
+}
+
+.teach-code-input:focus,
+.teach-repl-input:focus {
+    outline: 2px solid #007bff;
+    outline-offset: -2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .teach-editor-container {
+        border-color: #000;
+    }
+    
+    .teach-code-input {
+        background: #fff;
+        color: #000;
+    }
+    
+    .teach-output-area {
+        background: #fff;
+        color: #000;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .teach-editor-container,
+    .teach-interactive-example,
+    .teach-repl-container {
+        transition: none;
+    }
+    
+    .teach-loading::after {
+        animation: none;
+    }
+}

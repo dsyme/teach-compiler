@@ -10,6 +10,14 @@ Welcome to **Teach**, a simple programming language designed specifically for ed
 
 ## 🚀 Quick Start
 
+### Try Online (No Installation Required)
+<div class="text-center mb-4">
+  <a href="repl/" class="btn btn-primary btn-lg">
+    <i class="fas fa-play"></i> Try Teach Online
+  </a>
+</div>
+
+### Install Locally
 ```bash
 # Install Teach
 curl -fsSL https://raw.githubusercontent.com/githubnext/dsyme-swarm2/main/scripts/install.sh | bash
@@ -52,17 +60,16 @@ Start your programming journey with our comprehensive tutorial series:
 7. **[Problem Solving](tutorials/problem-solving/)** - Combine concepts to solve real problems
 8. **[Best Practices](tutorials/best-practices/)** - Write clean, maintainable code
 
-## 🔧 Example Program
+## 🔧 Interactive Example
 
-Here's a simple "Hello, World!" program in Teach:
+Try this "Hello, World!" program right here in your browser:
 
-```teach
+<div class="teach-interactive-example" data-description="Your first program in Teach - click 'Run Code' to see it in action!" data-expected-output="Hello, World!">
 // This is a simple program that prints "Hello, World!" to the console
-function main() {
-    print("Hello, World!");
-}
-main(); // Call the main function to execute the program
-```
+print("Hello, World!")
+</div>
+
+Want to see more examples? Check out our [Interactive Examples](interactive-examples/) page!
 
 ## 🌟 Key Features
 
@@ -105,6 +112,8 @@ choco install teach
 
 ## 🔗 Quick Links
 
+- [**Try Online**](repl/) - Interactive REPL in your browser
+- [**Interactive Examples**](interactive-examples/) - Hands-on learning with runnable code
 - [**Language Reference**](reference/) - Complete syntax and built-in functions
 - [**Examples Gallery**](examples/) - Sample programs and use cases
 - [**Installation Guide**](installation/) - Setup instructions for all platforms
@@ -130,10 +139,19 @@ Teach is open source and welcomes contributions! Whether you're fixing bugs, add
 
 Ready to start programming? Choose your path:
 
-<div class="next-steps">
-  <a href="tutorials/getting-started/" class="btn btn-primary">Start Learning</a>
-  <a href="installation/" class="btn btn-secondary">Install Teach</a>
-  <a href="examples/" class="btn btn-tertiary">View Examples</a>
+<div class="text-center">
+  <a href="repl/" class="btn btn-primary btn-lg me-3">
+    <i class="fas fa-play"></i> Try Online
+  </a>
+  <a href="tutorials/getting-started/" class="btn btn-success btn-lg me-3">
+    <i class="fas fa-graduation-cap"></i> Start Learning
+  </a>
+  <a href="interactive-examples/" class="btn btn-info btn-lg me-3">
+    <i class="fas fa-code"></i> View Examples
+  </a>
+  <a href="installation/" class="btn btn-secondary btn-lg">
+    <i class="fas fa-download"></i> Install
+  </a>
 </div>
 
 ---
