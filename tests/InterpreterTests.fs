@@ -10,35 +10,45 @@ let ``interpret number literal`` () =
     let program = [Expression (NumberLiteral 42.0)]
     let result = interpret program
     
-    result |> should equal (Ok None)
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
 
 [<Fact>]
 let ``interpret assignment`` () =
     let program = [Assignment ("x", NumberLiteral 5.0)]
     let result = interpret program
     
-    result |> should equal (Ok None)
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
 
 [<Fact>]
 let ``interpret binary operation`` () =
     let program = [Expression (BinaryOp (NumberLiteral 5.0, "+", NumberLiteral 3.0))]
     let result = interpret program
     
-    result |> should equal (Ok None)
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
 
 [<Fact>]
 let ``interpret boolean operations`` () =
     let program = [Expression (BinaryOp (BooleanLiteral true, "&&", BooleanLiteral false))]
     let result = interpret program
     
-    result |> should equal (Ok None)
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
 
 [<Fact>]
 let ``interpret string concatenation`` () =
     let program = [Expression (BinaryOp (StringLiteral "Hello", "+", StringLiteral " World"))]
     let result = interpret program
     
-    result |> should equal (Ok None)
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
 
 [<Fact>]
 let ``handle division by zero`` () =
@@ -63,21 +73,27 @@ let ``interpret for loop`` () =
     let program = [ForStatement ("i", NumberLiteral 1.0, NumberLiteral 3.0, [Assignment ("x", Identifier "i")])]
     let result = interpret program
     
-    result |> should equal (Ok None)
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
 
 [<Fact>]
 let ``interpret mathematical built-ins`` () =
     let program = [Expression (FunctionCall ("abs", [NumberLiteral -5.0]))]
     let result = interpret program
     
-    result |> should equal (Ok None)
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
 
 [<Fact>]
 let ``interpret string built-ins`` () =
     let program = [Expression (FunctionCall ("length", [StringLiteral "Hello"]))]
     let result = interpret program
     
-    result |> should equal (Ok None)
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
 
 [<Fact>]
 let ``handle builtin function with wrong arguments`` () =
@@ -120,25 +136,33 @@ let ``interpret let declaration`` () =
     let program = [LetDeclaration ("x", NumberLiteral 42.0)]
     let result = interpret program
     
-    result |> should equal (Ok None)
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
 
 [<Fact>]
 let ``interpret var declaration`` () =
     let program = [VarDeclaration ("y", StringLiteral "hello")]
     let result = interpret program
     
-    result |> should equal (Ok None)
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
 
 [<Fact>]
 let ``interpret let declaration and use`` () =
     let program = [LetDeclaration ("x", NumberLiteral 42.0); Expression (Identifier "x")]
     let result = interpret program
     
-    result |> should equal (Ok None)
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
 
 [<Fact>]
 let ``interpret var declaration and use`` () =
     let program = [VarDeclaration ("y", StringLiteral "hello"); Expression (Identifier "y")]
     let result = interpret program
     
-    result |> should equal (Ok None)
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err

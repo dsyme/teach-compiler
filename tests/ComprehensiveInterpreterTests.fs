@@ -12,7 +12,9 @@ let ``interpret nested function calls`` () =
     ]
     let result = interpret program
     
-    result |> should equal (Ok None)
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
 
 [<Fact>]
 let ``interpret recursive function`` () =
@@ -32,7 +34,9 @@ let ``interpret recursive function`` () =
     ]
     let result = interpret program
     
-    result |> should equal (Ok None)
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
 
 [<Fact>]
 let ``interpret variable scoping in functions`` () =
@@ -46,7 +50,9 @@ let ``interpret variable scoping in functions`` () =
     ]
     let result = interpret program
     
-    result |> should equal (Ok None)
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
 
 [<Fact>]
 let ``interpret function with parameters`` () =
@@ -58,7 +64,9 @@ let ``interpret function with parameters`` () =
     ]
     let result = interpret program
     
-    result |> should equal (Ok None)
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
 
 [<Fact>]
 let ``interpret complex arithmetic expressions`` () =
@@ -71,7 +79,9 @@ let ``interpret complex arithmetic expressions`` () =
     ]
     let result = interpret program
     
-    result |> should equal (Ok None)
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
 
 [<Fact>]
 let ``interpret boolean logic expressions`` () =
@@ -84,7 +94,9 @@ let ``interpret boolean logic expressions`` () =
     ]
     let result = interpret program
     
-    result |> should equal (Ok None)
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
 
 [<Fact>]
 let ``interpret string operations`` () =
@@ -96,7 +108,9 @@ let ``interpret string operations`` () =
     ]
     let result = interpret program
     
-    result |> should equal (Ok None)
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
 
 [<Fact>]
 let ``interpret while loop`` () =
@@ -113,7 +127,9 @@ let ``interpret while loop`` () =
     ]
     let result = interpret program
     
-    result |> should equal (Ok None)
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
 
 [<Fact>]
 let ``interpret for loop with calculations`` () =
@@ -126,7 +142,9 @@ let ``interpret for loop with calculations`` () =
     ]
     let result = interpret program
     
-    result |> should equal (Ok None)
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
 
 [<Fact>]
 let ``interpret nested control structures`` () =
@@ -141,7 +159,9 @@ let ``interpret nested control structures`` () =
     ]
     let result = interpret program
     
-    result |> should equal (Ok None)
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
 
 [<Fact>]
 let ``interpret all built-in math functions`` () =
@@ -155,7 +175,9 @@ let ``interpret all built-in math functions`` () =
     ]
     let result = interpret program
     
-    result |> should equal (Ok None)
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
 
 [<Fact>]
 let ``interpret all built-in string functions`` () =
@@ -168,7 +190,9 @@ let ``interpret all built-in string functions`` () =
     ]
     let result = interpret program
     
-    result |> should equal (Ok None)
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
 
 [<Fact>]
 let ``interpret type conversion functions`` () =
@@ -179,7 +203,9 @@ let ``interpret type conversion functions`` () =
     ]
     let result = interpret program
     
-    result |> should equal (Ok None)
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
 
 [<Fact>]
 let ``interpret complex function with all features`` () =
@@ -199,7 +225,9 @@ let ``interpret complex function with all features`` () =
     ]
     let result = interpret program
     
-    result |> should equal (Ok None)
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
 
 [<Fact>]
 let ``interpret function returning different types`` () =
@@ -213,7 +241,9 @@ let ``interpret function returning different types`` () =
     ]
     let result = interpret program
     
-    result |> should equal (Ok None)
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
 
 [<Fact>]
 let ``interpret error handling - undefined function`` () =
@@ -271,7 +301,9 @@ let ``interpret comparison operations`` () =
     ]
     let result = interpret program
     
-    result |> should equal (Ok None)
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
 
 [<Fact>]
 let ``interpret string comparisons`` () =
@@ -283,7 +315,9 @@ let ``interpret string comparisons`` () =
     ]
     let result = interpret program
     
-    result |> should equal (Ok None)
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
 
 [<Fact>]
 let ``interpret boolean comparisons`` () =
@@ -295,7 +329,9 @@ let ``interpret boolean comparisons`` () =
     ]
     let result = interpret program
     
-    result |> should equal (Ok None)
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
 
 [<Fact>]
 let ``interpret variable reassignment`` () =
@@ -306,7 +342,9 @@ let ``interpret variable reassignment`` () =
     ]
     let result = interpret program
     
-    result |> should equal (Ok None)
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
 
 [<Fact>]
 let ``interpret early return from function`` () =
@@ -324,7 +362,9 @@ let ``interpret early return from function`` () =
     ]
     let result = interpret program
     
-    result |> should equal (Ok None)
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
 
 [<Fact>]
 let ``interpret function without explicit return`` () =
@@ -336,4 +376,6 @@ let ``interpret function without explicit return`` () =
     ]
     let result = interpret program
     
-    result |> should equal (Ok None)
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
