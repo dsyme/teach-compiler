@@ -22,7 +22,10 @@ function formatCurrency(amount) {
 }
 
 function isEven(number) {
-    return (number % 2) == 0;
+    // Check if number is even by dividing by 2 and checking if remainder is 0
+    let half = number / 2;
+    let wholeHalf = floor(half);
+    return half == wholeHalf;
 }
 
 function getGreeting(name) {

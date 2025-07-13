@@ -27,7 +27,8 @@ function main() {
     print("🌟 THE AMAZING ADVENTURE OF " + heroName + " 🌟");
     print("");
     print("Once upon a time, there was a " + adjective1 + " hero named " + heroName + ".");
-    print("Unlike other heroes, " + heroName + " had the amazing ability to talk to every " + animal + " in " + place + ".");
+    print("Unlike other heroes, " + heroName + " had the amazing ability to talk to every " + 
+          animal + " in " + place + ".");
     print("");
     print("One day, while " + heroName + " was trying to " + verb1 + ", a magical " + animal + " appeared!");
     print("The " + animal + " said, 'Help! Someone has stolen all the " + food + " in the kingdom!'");

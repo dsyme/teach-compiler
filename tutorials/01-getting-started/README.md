@@ -254,6 +254,35 @@ Open interactive mode and try printing different messages. Experiment with print
 ### Exercise 5: Comments Practice
 Take any program from the examples and add helpful comments explaining what each line does.
 
+## Examples
+
+This tutorial includes several example programs to help you practice:
+
+### Basic Examples
+- **hello-world.teach**: The classic first program that prints "Hello, World!"
+- **personalized-greeting.teach**: A program that greets someone by name
+- **multiple-messages.teach**: Demonstrates printing multiple lines of text
+
+### Exercise Solutions
+Complete solutions to all exercises are provided in the `solutions/` directory:
+- **exercise-01-solution.teach**: Modified greeting program with your name
+- **exercise-02-solution.teach**: Program that prints three different messages
+- **exercise-03-solution.teach**: Function that prints information about yourself
+- **exercise-05-solution.teach**: Example with helpful comments
+- **exercise-06-solution.teach**: Practice fixing common syntax errors
+- **exercise-07-solution.teach**: Creative writing with code
+
+### Interactive Examples
+These examples work great in interactive mode:
+- Try different print statements
+- Experiment with creating your own functions
+- Test out syntax rules and see what happens
+
+You can find all example files in the `examples/` directory and run them with:
+```bash
+teach examples/hello-world.teach
+```
+
 ## Common Beginner Mistakes
 
 Here are some mistakes new programmers often make and how to avoid them:
