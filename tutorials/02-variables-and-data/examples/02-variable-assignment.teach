@@ -1,0 +1,32 @@
+// Example 2: Variable Assignment and Reassignment
+// This example shows how to change variable values
+
+function main() {
+    // Create a variable with an initial value
+    let score = 75;
+    print("Initial score: " + toString(score));
+    
+    // Change the value (reassignment)
+    score = 85;
+    print("Updated score: " + toString(score));
+    
+    // Use the variable in calculations
+    score = score + 10;
+    print("Score after bonus: " + toString(score));
+    
+    // Working with strings
+    let greeting = "Hello";
+    print("Original greeting: " + greeting);
+    
+    greeting = greeting + ", World!";
+    print("Complete greeting: " + greeting);
+    
+    // Working with booleans
+    let isComplete = false;
+    print("Task complete: " + toString(isComplete));
+    
+    isComplete = true;
+    print("Task complete: " + toString(isComplete));
+}
+
+main();
