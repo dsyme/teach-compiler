@@ -108,16 +108,28 @@ let tokenize (input: string) : Result<Token list, LexerError> =
                 else Identifier id
             tokenizeHelper remaining line (col + id.Length) (token :: acc)
         | c :: rest ->
-            let rec readOperator chars acc =
+            // Try to find the longest matching operator starting from current position
+            let rec findLongestOperator chars acc bestMatch =
                 match chars with
-                | c :: rest when List.contains (List.rev (c :: acc) |> List.toArray |> System.String) operators ->
-                    readOperator rest (c :: acc)
-                | _ -> 
+                | c :: rest ->
+                    let newAcc = c :: acc
+                    let currentOp = List.rev newAcc |> List.toArray |> System.String
+                    if List.contains currentOp operators then
+                        // This is a valid operator, update best match and continue looking for longer ones
+                        findLongestOperator rest newAcc (currentOp, rest)
+                    else
+                        // Current string is not a valid operator, but continue to see if we can find a longer match
+                        if currentOp.Length <= 3 then // Limit to reasonable operator length
+                            findLongestOperator rest newAcc bestMatch
+                        else
+                            bestMatch
+                | [] -> 
                     let op = List.rev acc |> List.toArray |> System.String
-                    if List.contains op operators then (op, chars)
-                    else (List.rev acc |> List.tail |> List.rev |> List.toArray |> System.String, List.head acc :: chars)
-            let (op, remaining) = readOperator (c :: rest) []
-            if List.contains op operators then
+                    if List.contains op operators then (op, [])
+                    else bestMatch
+            
+            let (op, remaining) = findLongestOperator (c :: rest) [] ("", c :: rest)
+            if op <> "" then
                 tokenizeHelper remaining line (col + op.Length) (Operator op :: acc)
             else
                 Error (UnexpectedCharacter (c, line, col))
