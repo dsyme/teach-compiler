@@ -13,8 +13,8 @@ let ``interpret number literal`` () =
     result |> should equal (Ok None)
 
 [<Fact>]
-let ``interpret assignment`` () =
-    let program = [Assignment ("x", NumberLiteral 5.0)]
+let ``interpret variable reassignment`` () =
+    let program = [VarDeclaration ("x", NumberLiteral 5.0); Assignment ("x", NumberLiteral 10.0)]
     let result = interpret program
     
     result |> should equal (Ok None)
