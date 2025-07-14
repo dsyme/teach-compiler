@@ -1,12 +1,20 @@
 // Exercise 2: Add Meaningful Comments
 // Add helpful comments to this code to explain what it does and why
 
+/**
+ * Calculates the average of only positive numbers in an array
+ * Negative numbers and zero are ignored in the calculation
+ * @param {Array} numbers - Array of numbers to process
+ * @return {number} - Average of positive numbers, or 0 if no positive numbers found
+ */
 function processData(numbers) {
-    let sum = 0;
-    let count = 0;
+    let sum = 0;        // Running total of positive numbers
+    let count = 0;      // Count of positive numbers found
     
+    // Iterate through all numbers in the array
     let i = 0;
     while (i < numbers.length) {
+        // Only include positive numbers in our calculation
         if (numbers[i] > 0) {
             sum = sum + numbers[i];
             count = count + 1;
@@ -14,27 +22,40 @@ function processData(numbers) {
         i = i + 1;
     }
     
+    // Calculate average only if we found positive numbers
+    // This prevents division by zero errors
     if (count > 0) {
         return sum / count;
     } else {
-        return 0;
+        return 0;  // Return 0 if no positive numbers were found
     }
 }
 
+/**
+ * Analyzes student test scores and calculates statistics
+ * Uses 60 as the minimum passing score (standard grading scale)
+ * @param {Array} studentScores - Array of numerical test scores
+ * @return {Object} - Statistics object containing average, highest score, counts, and pass rate
+ */
 function analyzeScores(studentScores) {
-    let passing = 0;
-    let failing = 0;
-    let totalScore = 0;
-    let highestScore = 0;
+    let passing = 0;        // Count of students who scored 60 or above
+    let failing = 0;        // Count of students who scored below 60
+    let totalScore = 0;     // Sum of all scores for average calculation
+    let highestScore = 0;   // Track the highest score achieved
     
+    // Process each student's score
     let i = 0;
     while (i < studentScores.length) {
+        // Add to running total for average calculation
         totalScore = totalScore + studentScores[i];
         
+        // Track the highest score seen so far
         if (studentScores[i] > highestScore) {
             highestScore = studentScores[i];
         }
         
+        // Categorize as passing or failing based on 60-point threshold
+        // This is a common educational standard where 60% = minimum passing
         if (studentScores[i] >= 60) {
             passing = passing + 1;
         } else {
@@ -44,9 +65,11 @@ function analyzeScores(studentScores) {
         i = i + 1;
     }
     
+    // Calculate final statistics
     let averageScore = totalScore / studentScores.length;
-    let passRate = (passing / studentScores.length) * 100;
+    let passRate = (passing / studentScores.length) * 100;  // Convert to percentage
     
+    // Return comprehensive analysis as an object
     return {
         average: averageScore,
         highest: highestScore,
@@ -56,53 +79,75 @@ function analyzeScores(studentScores) {
     };
 }
 
+/**
+ * Processes inventory data to calculate total value and identify low stock items
+ * Low stock threshold is set at 10 units (business rule for reorder point)
+ * @param {Array} items - Array of inventory items with name, price, and quantity properties
+ * @return {Object} - Report containing low stock items array and total inventory value
+ */
 function processInventory(items) {
-    let lowStock = [];
-    let totalValue = 0;
+    let lowStock = [];      // Array to collect items that need reordering
+    let totalValue = 0;     // Running total of inventory dollar value
     
+    // Process each inventory item
     let i = 0;
     while (i < items.length) {
         let item = items[i];
+        
+        // Calculate value of this item (price × quantity) and add to total
+        // This gives us the total dollar value of our inventory
         totalValue = totalValue + (item.price * item.quantity);
         
+        // Check if item is below reorder threshold
+        // 10 units is our business rule for minimum stock level
         if (item.quantity < 10) {
-            lowStock.push(item);
+            lowStock.push(item);  // Add to low stock list for manager review
         }
         
         i = i + 1;
     }
     
+    // Return inventory analysis report
     return {
-        lowStockItems: lowStock,
-        totalInventoryValue: totalValue
+        lowStockItems: lowStock,           // Items needing reorder
+        totalInventoryValue: totalValue    // Total dollar value of all inventory
     };
 }
 
+/**
+ * Main function demonstrating the commented functions with test data
+ * Shows practical examples of data processing, score analysis, and inventory management
+ */
 function main() {
+    // Test the positive number averaging function
+    // This array includes negative numbers and zero to test the filtering logic
     let testNumbers = [5, -2, 10, 0, 8, -1, 12];
     let result1 = processData(testNumbers);
-    print("Result: " + toString(result1));
+    print("Result: " + toString(result1));  // Should average only 5, 10, 8, 12
     
+    // Test the score analysis function with a realistic class of student scores
     let scores = [85, 92, 67, 45, 78, 88, 91, 52];
     let analysis = analyzeScores(scores);
     print("Average: " + toString(analysis.average));
     print("Pass rate: " + toString(analysis.passRate) + "%");
     
+    // Test the inventory processing with sample product data
+    // Note: Widget A and C are below our 10-unit threshold for reordering
     let inventory = [
-        { name: "Widget A", price: 10.50, quantity: 5 },
-        { name: "Widget B", price: 15.75, quantity: 20 },
-        { name: "Widget C", price: 8.25, quantity: 8 }
+        { name: "Widget A", price: 10.50, quantity: 5 },   // Low stock
+        { name: "Widget B", price: 15.75, quantity: 20 },  // Good stock
+        { name: "Widget C", price: 8.25, quantity: 8 }     // Low stock
     ];
     let inventoryReport = processInventory(inventory);
     print("Total value: $" + toString(inventoryReport.totalInventoryValue));
     print("Low stock items: " + toString(inventoryReport.lowStockItems.length));
 }
 
-// TODO: Add comments explaining:
-// TODO: - What each function does (purpose)
-// TODO: - What the parameters represent
-// TODO: - What the return value represents
-// TODO: - Any important business logic or calculations
-// TODO: - Why certain decisions were made in the code
+// COMPLETED: Added comprehensive comments explaining:
+// COMPLETED: - What each function does (purpose) - Added detailed function headers
+// COMPLETED: - What the parameters represent - Documented with @param tags
+// COMPLETED: - What the return value represents - Documented with @return tags  
+// COMPLETED: - Any important business logic or calculations - Explained thresholds and formulas
+// COMPLETED: - Why certain decisions were made in the code - Added rationale for business rules
 
 main();

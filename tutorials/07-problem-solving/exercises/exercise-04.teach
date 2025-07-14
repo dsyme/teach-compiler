@@ -60,11 +60,147 @@
 // Orders processed: 1
 // Total sales: $26.05
 
-// TODO: Write your solution here
 function main() {
-    // Your code goes here
-    // Consider: menu system, order tracking, calculations
-    // Think about: price calculations, tax/tip, multiple orders
+    print("=== Restaurant Order System ===");
+    
+    // Menu items with prices
+    var menuItems = ["Burger", "Pizza", "Salad", "Fries", "Soda"];
+    var menuPrices = [8.99, 12.99, 7.99, 3.99, 2.99];
+    
+    // Daily sales tracking
+    var totalDailySales = 0.0;
+    var totalOrders = 0;
+    
+    var continueOrders = true;
+    
+    while continueOrders {
+        // Start new order
+        totalOrders = totalOrders + 1;
+        var orderItems = [];
+        var orderQuantities = [];
+        var orderPrices = [];
+        
+        print("");
+        displayMenu(menuItems, menuPrices);
+        
+        // Take order
+        var ordering = true;
+        while ordering {
+            print("");
+            var choice = toNumber(input("Select item (1-6): "));
+            
+            if choice == 6 {
+                ordering = false;
+            } else {
+                if choice >= 1 && choice <= 5 {
+                    var quantity = toNumber(input("Quantity: "));
+                    if quantity > 0 {
+                        // Add item to order
+                        orderItems = addToList(orderItems, menuItems[choice - 1]);
+                        orderQuantities = addToList(orderQuantities, quantity);
+                        orderPrices = addToList(orderPrices, menuPrices[choice - 1]);
+                        
+                        print("Added: " + toString(quantity) + " × " + menuItems[choice - 1]);
+                    } else {
+                        print("Please enter a valid quantity.");
+                    }
+                } else {
+                    print("Invalid choice. Please select 1-6.");
+                }
+            }
+        }
+        
+        // Calculate and display order summary
+        if length(orderItems) > 0 {
+            var subtotal = calculateOrderTotal(orderPrices, orderQuantities);
+            displayOrderSummary(orderItems, orderQuantities, orderPrices, subtotal);
+            totalDailySales = totalDailySales + calculateFinalTotal(subtotal);
+        } else {
+            print("No items ordered.");
+            totalOrders = totalOrders - 1;
+        }
+        
+        // Ask for another order
+        print("");
+        var response = input("Process another order? (yes/no): ");
+        if response != "yes" {
+            continueOrders = false;
+        }
+    }
+    
+    // Display daily sales summary
+    print("");
+    displayDailySales(totalOrders, totalDailySales);
+}
+
+function displayMenu(items, prices) {
+    print("=== MENU ===");
+    var i = 0;
+    while i < length(items) {
+        print(toString(i + 1) + ". " + items[i] + " - $" + toString(prices[i]));
+        i = i + 1;
+    }
+    print("6. Finish order");
+}
+
+function addToList(list, item) {
+    var newList = [];
+    var i = 0;
+    
+    // Copy existing items
+    while i < length(list) {
+        newList = newList + [list[i]];
+        i = i + 1;
+    }
+    
+    // Add new item
+    newList = newList + [item];
+    return newList;
+}
+
+function calculateOrderTotal(prices, quantities) {
+    var subtotal = 0.0;
+    var i = 0;
+    
+    while i < length(prices) {
+        subtotal = subtotal + (prices[i] * quantities[i]);
+        i = i + 1;
+    }
+    
+    return subtotal;
+}
+
+function calculateFinalTotal(subtotal) {
+    var tax = subtotal * 0.08;  // 8% tax
+    var tip = subtotal * 0.15;  // 15% tip
+    return subtotal + tax + tip;
+}
+
+function displayOrderSummary(items, quantities, prices, subtotal) {
+    print("");
+    print("=== ORDER SUMMARY ===");
+    
+    var i = 0;
+    while i < length(items) {
+        var itemTotal = prices[i] * quantities[i];
+        print(toString(quantities[i]) + " × " + items[i] + ": $" + toString(itemTotal));
+        i = i + 1;
+    }
+    
+    var tax = subtotal * 0.08;
+    var tip = subtotal * 0.15;
+    var total = subtotal + tax + tip;
+    
+    print("Subtotal: $" + toString(subtotal));
+    print("Tax (8%): $" + toString(tax));
+    print("Tip (15%): $" + toString(tip));
+    print("TOTAL: $" + toString(total));
+}
+
+function displayDailySales(orders, sales) {
+    print("=== DAILY SALES ===");
+    print("Orders processed: " + toString(orders));
+    print("Total sales: $" + toString(sales));
 }
 
 main();

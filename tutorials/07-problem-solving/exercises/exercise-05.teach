@@ -62,11 +62,248 @@
 // - Daily goals and progress
 // - Session history
 
-// TODO: Write your solution here
 function main() {
-    // Your code goes here
-    // Consider: session tracking, statistics, goal management
-    // Think about: data storage, calculations, recommendations
+    print("=== Study Session Tracker ===");
+    
+    // Data storage
+    var subjects = [];
+    var totalMinutes = [];
+    var sessionCounts = [];
+    var totalEffectiveness = [];
+    var dailyGoal = 0;
+    var todayStudied = 0;
+    
+    var running = true;
+    
+    while running {
+        print("");
+        displayMenu();
+        var choice = toNumber(input("Choice: "));
+        
+        if choice == 1 {
+            addStudySession(subjects, totalMinutes, sessionCounts, totalEffectiveness);
+            todayStudied = calculateTotalStudied(totalMinutes);
+        } else if choice == 2 {
+            viewStatistics(subjects, totalMinutes, sessionCounts, totalEffectiveness);
+        } else if choice == 3 {
+            dailyGoal = setStudyGoal();
+        } else if choice == 4 {
+            checkGoalProgress(dailyGoal, todayStudied);
+        } else if choice == 5 {
+            generateRecommendations(subjects, totalMinutes, sessionCounts, totalEffectiveness, dailyGoal, todayStudied);
+        } else if choice == 6 {
+            print("Happy studying!");
+            running = false;
+        } else {
+            print("Invalid choice. Please select 1-6.");
+        }
+    }
+}
+
+function displayMenu() {
+    print("1. Add study session");
+    print("2. View study statistics");
+    print("3. Set study goal");
+    print("4. Check goal progress");
+    print("5. Generate recommendations");
+    print("6. Quit");
+}
+
+function addStudySession(subjects, totalMinutes, sessionCounts, totalEffectiveness) {
+    var subject = input("Subject: ");
+    var duration = toNumber(input("Duration (minutes): "));
+    var effectiveness = toNumber(input("Effectiveness (1-10): "));
+    
+    if duration <= 0 || effectiveness < 1 || effectiveness > 10 {
+        print("Invalid input. Duration must be positive, effectiveness 1-10.");
+        return;
+    }
+    
+    // Find if subject already exists
+    var subjectIndex = findSubjectIndex(subjects, subject);
+    
+    if subjectIndex == -1 {
+        // New subject
+        subjects = addToList(subjects, subject);
+        totalMinutes = addToList(totalMinutes, duration);
+        sessionCounts = addToList(sessionCounts, 1);
+        totalEffectiveness = addToList(totalEffectiveness, effectiveness);
+    } else {
+        // Update existing subject
+        totalMinutes[subjectIndex] = totalMinutes[subjectIndex] + duration;
+        sessionCounts[subjectIndex] = sessionCounts[subjectIndex] + 1;
+        totalEffectiveness[subjectIndex] = totalEffectiveness[subjectIndex] + effectiveness;
+    }
+    
+    print("Session recorded!");
+}
+
+function findSubjectIndex(subjects, subject) {
+    var i = 0;
+    while i < length(subjects) {
+        if subjects[i] == subject {
+            return i;
+        }
+        i = i + 1;
+    }
+    return -1;
+}
+
+function addToList(list, item) {
+    var newList = [];
+    var i = 0;
+    
+    // Copy existing items
+    while i < length(list) {
+        newList = newList + [list[i]];
+        i = i + 1;
+    }
+    
+    // Add new item
+    newList = newList + [item];
+    return newList;
+}
+
+function viewStatistics(subjects, totalMinutes, sessionCounts, totalEffectiveness) {
+    print("");
+    print("=== Study Statistics ===");
+    
+    if length(subjects) == 0 {
+        print("No study sessions recorded yet.");
+        return;
+    }
+    
+    var i = 0;
+    var totalStudyTime = 0;
+    
+    while i < length(subjects) {
+        var avgEffectiveness = totalEffectiveness[i] / sessionCounts[i];
+        print(subjects[i] + ": " + toString(totalMinutes[i]) + " minutes (" + 
+              toString(sessionCounts[i]) + " session" + 
+              (sessionCounts[i] > 1 ? "s" : "") + 
+              ", avg effectiveness: " + toString(avgEffectiveness) + ")");
+        totalStudyTime = totalStudyTime + totalMinutes[i];
+        i = i + 1;
+    }
+    
+    print("Total study time: " + toString(totalStudyTime) + " minutes");
+}
+
+function calculateTotalStudied(totalMinutes) {
+    var total = 0;
+    var i = 0;
+    while i < length(totalMinutes) {
+        total = total + totalMinutes[i];
+        i = i + 1;
+    }
+    return total;
+}
+
+function setStudyGoal() {
+    var goal = toNumber(input("Set daily goal (minutes): "));
+    if goal > 0 {
+        print("Goal set: " + toString(goal) + " minutes per day");
+        return goal;
+    } else {
+        print("Invalid goal. Must be positive.");
+        return 0;
+    }
+}
+
+function checkGoalProgress(dailyGoal, todayStudied) {
+    print("");
+    print("=== Goal Progress ===");
+    
+    if dailyGoal == 0 {
+        print("No daily goal set. Use option 3 to set a goal.");
+        return;
+    }
+    
+    print("Today's goal: " + toString(dailyGoal) + " minutes");
+    print("Time studied: " + toString(todayStudied) + " minutes");
+    
+    if todayStudied >= dailyGoal {
+        var excess = todayStudied - dailyGoal;
+        if excess > 0 {
+            print("Status: 🎉 Goal exceeded by " + toString(excess) + " minutes!");
+        } else {
+            print("Status: ✅ Goal achieved!");
+        }
+    } else {
+        var remaining = dailyGoal - todayStudied;
+        print("Status: " + toString(remaining) + " minutes remaining to reach goal.");
+    }
+}
+
+function generateRecommendations(subjects, totalMinutes, sessionCounts, totalEffectiveness, dailyGoal, todayStudied) {
+    print("");
+    print("=== Study Recommendations ===");
+    
+    if length(subjects) == 0 {
+        print("Record some study sessions first to get personalized recommendations!");
+        return;
+    }
+    
+    var i = 0;
+    var bestSubject = "";
+    var bestEffectiveness = 0.0;
+    var shortestSession = 999;
+    var shortestSubject = "";
+    
+    // Analyze subjects
+    while i < length(subjects) {
+        var avgEffectiveness = totalEffectiveness[i] / sessionCounts[i];
+        var avgSessionLength = totalMinutes[i] / sessionCounts[i];
+        
+        // Find most effective subject
+        if avgEffectiveness > bestEffectiveness {
+            bestEffectiveness = avgEffectiveness;
+            bestSubject = subjects[i];
+        }
+        
+        // Find shortest sessions
+        if avgSessionLength < shortestSession {
+            shortestSession = avgSessionLength;
+            shortestSubject = subjects[i];
+        }
+        
+        i = i + 1;
+    }
+    
+    // Generate recommendations
+    if bestSubject != "" {
+        print("- Great job on " + bestSubject + "! High effectiveness (" + toString(bestEffectiveness) + ")");
+    }
+    
+    if shortestSession < 30 && shortestSubject != "" {
+        print("- Consider longer " + shortestSubject + " sessions (current: " + toString(shortestSession) + " min)");
+    }
+    
+    if dailyGoal > 0 {
+        if todayStudied >= dailyGoal {
+            print("- You're meeting your daily goals - keep it up!");
+        } else {
+            print("- Try to reach your daily goal of " + toString(dailyGoal) + " minutes");
+        }
+    } else {
+        print("- Set a daily study goal to track your progress better");
+    }
+    
+    // Effectiveness recommendations
+    var lowEffectivenessFound = false;
+    i = 0;
+    while i < length(subjects) {
+        var avgEffectiveness = totalEffectiveness[i] / sessionCounts[i];
+        if avgEffectiveness < 6.0 {
+            print("- " + subjects[i] + " effectiveness is low (" + toString(avgEffectiveness) + ") - try different study methods");
+            lowEffectivenessFound = true;
+        }
+        i = i + 1;
+    }
+    
+    if !lowEffectivenessFound && length(subjects) > 0 {
+        print("- Your study effectiveness is good across all subjects!");
+    }
 }
 
 main();

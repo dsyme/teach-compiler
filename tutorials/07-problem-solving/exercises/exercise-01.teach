@@ -35,11 +35,87 @@
 // Expense amount: $200
 // New budget: $1300
 
-// TODO: Write your solution here
 function main() {
-    // Your code goes here
-    // Remember to use functions to organize your code
-    // Think about: menu system, input validation, calculations
+    print("=== Personal Budget Tracker ===");
+    
+    var budget = toNumber(input("Starting budget: $"));
+    var running = true;
+    
+    while running {
+        print("");
+        displayMenu();
+        var choice = toNumber(input("Choice: "));
+        
+        if choice == 1 {
+            budget = addIncome(budget);
+        } else if choice == 2 {
+            budget = addExpense(budget);
+        } else if choice == 3 {
+            viewBudget(budget);
+        } else if choice == 4 {
+            print("Thanks for using Budget Tracker!");
+            running = false;
+        } else {
+            print("Invalid choice. Please select 1-4.");
+        }
+    }
+}
+
+function displayMenu() {
+    print("1. Add income");
+    print("2. Add expense");
+    print("3. View budget");
+    print("4. Quit");
+}
+
+function addIncome(currentBudget) {
+    var income = toNumber(input("Income amount: $"));
+    
+    if income > 0 {
+        var newBudget = currentBudget + income;
+        print("New budget: $" + toString(newBudget));
+        return newBudget;
+    } else {
+        print("Income must be positive.");
+        return currentBudget;
+    }
+}
+
+function addExpense(currentBudget) {
+    var expense = toNumber(input("Expense amount: $"));
+    
+    if expense > 0 {
+        var newBudget = currentBudget - expense;
+        print("New budget: $" + toString(newBudget));
+        
+        // Check for budget warnings
+        if newBudget < 0 {
+            print("⚠️  WARNING: Budget is now negative!");
+        } else if newBudget < 100 {
+            print("⚠️  Warning: Low budget remaining.");
+        }
+        
+        return newBudget;
+    } else {
+        print("Expense must be positive.");
+        return currentBudget;
+    }
+}
+
+function viewBudget(budget) {
+    print("");
+    print("=== Current Budget Status ===");
+    print("Current budget: $" + toString(budget));
+    
+    if budget < 0 {
+        print("Status: ❌ Over budget by $" + toString(0 - budget));
+    } else if budget < 100 {
+        print("Status: ⚠️  Low budget - be careful with spending");
+    } else if budget < 500 {
+        print("Status: ✅ Moderate budget");
+    } else {
+        print("Status: ✅ Good budget level");
+    }
 }
 
 main();

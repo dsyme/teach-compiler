@@ -2,71 +2,71 @@
 // Fix the variable names in this code to make it more readable and maintainable
 
 // This function calculates the average of three test scores and returns a letter grade
-function calc(x, y, z) {
-    let a = x + y + z;
-    let b = a / 3;
-    let c = "";
+function calculateLetterGrade(score1, score2, score3) {
+    let totalScore = score1 + score2 + score3;
+    let averageScore = totalScore / 3;
+    let letterGrade = "";
     
-    if (b >= 90) {
-        c = "A";
-    } else if (b >= 80) {
-        c = "B";
-    } else if (b >= 70) {
-        c = "C";
-    } else if (b >= 60) {
-        c = "D";
+    if (averageScore >= 90) {
+        letterGrade = "A";
+    } else if (averageScore >= 80) {
+        letterGrade = "B";
+    } else if (averageScore >= 70) {
+        letterGrade = "C";
+    } else if (averageScore >= 60) {
+        letterGrade = "D";
     } else {
-        c = "F";
+        letterGrade = "F";
     }
     
-    return c;
+    return letterGrade;
 }
 
 // This function processes a bank account transaction
-function process(t, amt, bal) {
-    let r = 0;
+function processBankTransaction(transactionType, amount, currentBalance) {
+    let newBalance = 0;
     
-    if (t == "deposit") {
-        r = bal + amt;
-    } else if (t == "withdraw") {
-        if (amt <= bal) {
-            r = bal - amt;
+    if (transactionType == "deposit") {
+        newBalance = currentBalance + amount;
+    } else if (transactionType == "withdraw") {
+        if (amount <= currentBalance) {
+            newBalance = currentBalance - amount;
         } else {
             print("Error: Not enough money");
-            r = bal;
+            newBalance = currentBalance;
         }
     }
     
-    return r;
+    return newBalance;
 }
 
 // This function calculates compound interest
-function compound(p, r, t) {
-    let result = p;
-    let i = 0;
+function calculateCompoundInterest(principal, interestRate, numberOfYears) {
+    let currentAmount = principal;
+    let yearCounter = 0;
     
-    while (i < t) {
-        result = result * (1 + r);
-        i = i + 1;
+    while (yearCounter < numberOfYears) {
+        currentAmount = currentAmount * (1 + interestRate);
+        yearCounter = yearCounter + 1;
     }
     
-    return result;
+    return currentAmount;
 }
 
 function main() {
-    // Test the functions with poor variable names
-    let grade1 = calc(85, 90, 78);
-    print("Grade: " + grade1);
+    // Test the functions with improved variable names
+    let studentGrade = calculateLetterGrade(85, 90, 78);
+    print("Grade: " + studentGrade);
     
-    let newBalance = process("deposit", 100, 500);
-    print("New balance: " + toString(newBalance));
+    let updatedBalance = processBankTransaction("deposit", 100, 500);
+    print("New balance: " + toString(updatedBalance));
     
-    let finalAmount = compound(1000, 0.05, 3);
-    print("Final amount: " + toString(finalAmount));
+    let finalInvestmentAmount = calculateCompoundInterest(1000, 0.05, 3);
+    print("Final amount: " + toString(finalInvestmentAmount));
 }
 
-// TODO: Improve the variable names in all functions to make them more descriptive
-// TODO: Make sure function names clearly indicate what they do
-// TODO: Use consistent naming conventions throughout
+// COMPLETED: Improved the variable names in all functions to make them more descriptive
+// COMPLETED: Made sure function names clearly indicate what they do
+// COMPLETED: Used consistent naming conventions throughout (camelCase for all variables and functions)
 
 main();

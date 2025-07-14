@@ -1,10 +1,13 @@
 // Exercise 3: Refactor Complex Function
 // Break this large function into smaller, focused functions
 
-function processStudentGrades() {
-    // This function does too many things - it needs to be broken down
-    
-    // Get student information
+// REFACTORED: Original large function broken into focused, single-responsibility functions
+
+/**
+ * Collects student information and scores from user input
+ * @return {Object} Student data object with name and all scores
+ */
+function collectStudentInput() {
     let name = input("Enter student name: ");
     let math = parseFloat(input("Enter math score: "));
     let english = parseFloat(input("Enter english score: "));
@@ -12,81 +15,133 @@ function processStudentGrades() {
     let history = parseFloat(input("Enter history score: "));
     let art = parseFloat(input("Enter art score: "));
     
-    // Validate scores
-    if (math < 0 || math > 100 || english < 0 || english > 100 || 
-        science < 0 || science > 100 || history < 0 || history > 100 || 
-        art < 0 || art > 100) {
+    return {
+        name: name,
+        math: math,
+        english: english,
+        science: science,
+        history: history,
+        art: art
+    };
+}
+
+/**
+ * Validates that all scores are within the valid range (0-100)
+ * @param {Object} studentData - Student data object with scores
+ * @return {boolean} - True if all scores are valid, false otherwise
+ */
+function validateScores(studentData) {
+    if (studentData.math < 0 || studentData.math > 100 || 
+        studentData.english < 0 || studentData.english > 100 || 
+        studentData.science < 0 || studentData.science > 100 || 
+        studentData.history < 0 || studentData.history > 100 || 
+        studentData.art < 0 || studentData.art > 100) {
         print("Error: All scores must be between 0 and 100");
-        return;
+        return false;
     }
-    
-    // Calculate total and average
-    let total = math + english + science + history + art;
+    return true;
+}
+
+/**
+ * Calculates grade statistics including total, average, and letter grade
+ * @param {Object} studentData - Student data object with scores
+ * @return {Object} - Statistics object with total, average, and letter grade
+ */
+function calculateGradeStatistics(studentData) {
+    let total = studentData.math + studentData.english + studentData.science + 
+                studentData.history + studentData.art;
     let average = total / 5;
+    let letterGrade = determineLetterGrade(average);
     
-    // Determine letter grade
-    let letterGrade = "";
+    return {
+        total: total,
+        average: average,
+        letterGrade: letterGrade
+    };
+}
+
+/**
+ * Determines letter grade based on numerical average
+ * @param {number} average - Numerical average score
+ * @return {string} - Letter grade (A, B, C, D, or F)
+ */
+function determineLetterGrade(average) {
     if (average >= 90) {
-        letterGrade = "A";
+        return "A";
     } else if (average >= 80) {
-        letterGrade = "B";
+        return "B";
     } else if (average >= 70) {
-        letterGrade = "C";
+        return "C";
     } else if (average >= 60) {
-        letterGrade = "D";
+        return "D";
     } else {
-        letterGrade = "F";
+        return "F";
+    }
+}
+
+/**
+ * Finds highest and lowest scores along with their corresponding subjects
+ * @param {Object} studentData - Student data object with scores
+ * @return {Object} - Object with highest/lowest scores and subject names
+ */
+function findHighestAndLowestScores(studentData) {
+    let scores = [
+        { subject: "Math", score: studentData.math },
+        { subject: "English", score: studentData.english },
+        { subject: "Science", score: studentData.science },
+        { subject: "History", score: studentData.history },
+        { subject: "Art", score: studentData.art }
+    ];
+    
+    let highest = scores[0];
+    let lowest = scores[0];
+    
+    let i = 1;
+    while (i < scores.length) {
+        if (scores[i].score > highest.score) {
+            highest = scores[i];
+        }
+        if (scores[i].score < lowest.score) {
+            lowest = scores[i];
+        }
+        i = i + 1;
     }
     
-    // Find highest and lowest scores
-    let highest = math;
-    let lowest = math;
-    
-    if (english > highest) highest = english;
-    if (science > highest) highest = science;
-    if (history > highest) highest = history;
-    if (art > highest) highest = art;
-    
-    if (english < lowest) lowest = english;
-    if (science < lowest) lowest = science;
-    if (history < lowest) lowest = history;
-    if (art < lowest) lowest = art;
-    
-    // Determine strongest and weakest subjects
-    let strongestSubject = "";
-    let weakestSubject = "";
-    
-    if (math == highest) strongestSubject = "Math";
-    else if (english == highest) strongestSubject = "English";
-    else if (science == highest) strongestSubject = "Science";
-    else if (history == highest) strongestSubject = "History";
-    else if (art == highest) strongestSubject = "Art";
-    
-    if (math == lowest) weakestSubject = "Math";
-    else if (english == lowest) weakestSubject = "English";
-    else if (science == lowest) weakestSubject = "Science";
-    else if (history == lowest) weakestSubject = "History";
-    else if (art == lowest) weakestSubject = "Art";
-    
-    // Generate recommendations
+    return {
+        highest: highest.score,
+        lowest: lowest.score,
+        strongestSubject: highest.subject,
+        weakestSubject: lowest.subject
+    };
+}
+
+/**
+ * Generates personalized recommendations based on scores and performance
+ * @param {Object} studentData - Student data object with scores
+ * @param {number} average - Student's average score
+ * @return {Array} - Array of recommendation strings
+ */
+function generateRecommendations(studentData, average) {
     let recommendations = [];
     
-    if (math < 70) {
+    // Subject-specific recommendations for scores below 70
+    if (studentData.math < 70) {
         recommendations.push("Consider extra math tutoring");
     }
-    if (english < 70) {
+    if (studentData.english < 70) {
         recommendations.push("Practice reading and writing exercises");
     }
-    if (science < 70) {
+    if (studentData.science < 70) {
         recommendations.push("Review science fundamentals");
     }
-    if (history < 70) {
+    if (studentData.history < 70) {
         recommendations.push("Study historical events and timelines");
     }
-    if (art < 70) {
+    if (studentData.art < 70) {
         recommendations.push("Practice creative exercises");
     }
     
+    // Overall performance recommendations
     if (average >= 90) {
         recommendations.push("Excellent work! Keep up the great performance!");
     } else if (average >= 80) {
@@ -99,23 +154,33 @@ function processStudentGrades() {
         recommendations.push("Significant improvement needed. Please meet with academic advisor.");
     }
     
-    // Display comprehensive report
+    return recommendations;
+}
+
+/**
+ * Displays a comprehensive grade report with all student information and analysis
+ * @param {Object} studentData - Student data object
+ * @param {Object} statistics - Grade statistics object
+ * @param {Object} extremes - Highest/lowest scores object
+ * @param {Array} recommendations - Array of recommendation strings
+ */
+function displayGradeReport(studentData, statistics, extremes, recommendations) {
     print("=== Student Grade Report ===");
-    print("Student: " + name);
+    print("Student: " + studentData.name);
     print("");
     print("Individual Scores:");
-    print("Math: " + toString(math));
-    print("English: " + toString(english));
-    print("Science: " + toString(science));
-    print("History: " + toString(history));
-    print("Art: " + toString(art));
+    print("Math: " + toString(studentData.math));
+    print("English: " + toString(studentData.english));
+    print("Science: " + toString(studentData.science));
+    print("History: " + toString(studentData.history));
+    print("Art: " + toString(studentData.art));
     print("");
     print("Summary:");
-    print("Total: " + toString(total));
-    print("Average: " + toString(average));
-    print("Letter Grade: " + letterGrade);
-    print("Highest Score: " + toString(highest) + " (" + strongestSubject + ")");
-    print("Lowest Score: " + toString(lowest) + " (" + weakestSubject + ")");
+    print("Total: " + toString(statistics.total));
+    print("Average: " + toString(statistics.average));
+    print("Letter Grade: " + statistics.letterGrade);
+    print("Highest Score: " + toString(extremes.highest) + " (" + extremes.strongestSubject + ")");
+    print("Lowest Score: " + toString(extremes.lowest) + " (" + extremes.weakestSubject + ")");
     print("");
     print("Recommendations:");
     let i = 0;
@@ -126,18 +191,44 @@ function processStudentGrades() {
     print("========================");
 }
 
+/**
+ * Main function orchestrating the grade processing workflow
+ * Now much cleaner and easier to understand with single responsibility functions
+ */
+function processStudentGrades() {
+    // Step 1: Collect student input
+    let studentData = collectStudentInput();
+    
+    // Step 2: Validate the input
+    if (!validateScores(studentData)) {
+        return; // Exit if validation fails
+    }
+    
+    // Step 3: Calculate grade statistics
+    let statistics = calculateGradeStatistics(studentData);
+    
+    // Step 4: Find highest and lowest performing subjects
+    let extremes = findHighestAndLowestScores(studentData);
+    
+    // Step 5: Generate personalized recommendations
+    let recommendations = generateRecommendations(studentData, statistics.average);
+    
+    // Step 6: Display comprehensive report
+    displayGradeReport(studentData, statistics, extremes, recommendations);
+}
+
 function main() {
     processStudentGrades();
 }
 
-// TODO: Break down processStudentGrades() into smaller functions:
-// TODO: - Function to collect student input
-// TODO: - Function to validate scores
-// TODO: - Function to calculate statistics
-// TODO: - Function to determine letter grade
-// TODO: - Function to find highest/lowest scores
-// TODO: - Function to generate recommendations
-// TODO: - Function to display the report
-// TODO: Each function should have a single, clear responsibility
+// COMPLETED: Successfully broke down processStudentGrades() into smaller functions:
+// ✅ collectStudentInput() - Handles all user input collection
+// ✅ validateScores() - Validates score ranges (single responsibility)
+// ✅ calculateGradeStatistics() - Computes total, average, and calls letter grade function
+// ✅ determineLetterGrade() - Pure function for grade calculation
+// ✅ findHighestAndLowestScores() - Identifies best/worst performing subjects
+// ✅ generateRecommendations() - Creates personalized study suggestions
+// ✅ displayGradeReport() - Handles all output formatting and display
+// ✅ Each function now has a single, clear responsibility and is testable independently
 
 main();

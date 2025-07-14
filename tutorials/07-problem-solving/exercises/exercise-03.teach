@@ -45,11 +45,158 @@
 // - Medium: 20 points per remaining attempt  
 // - Hard: 30 points per remaining attempt
 
-// TODO: Write your solution here
 function main() {
-    // Your code goes here
-    // Consider: difficulty levels, scoring, multiple rounds
-    // Think about: range validation, attempt tracking, statistics
+    print("=== Number Guessing Game Plus ===");
+    
+    var totalScore = 0;
+    var roundsPlayed = 0;
+    var roundsWon = 0;
+    var bestScore = 0;
+    var playAgain = true;
+    
+    while playAgain {
+        var difficulty = selectDifficulty();
+        var gameResult = playGame(difficulty);
+        
+        roundsPlayed = roundsPlayed + 1;
+        if gameResult > 0 {
+            roundsWon = roundsWon + 1;
+            totalScore = totalScore + gameResult;
+            if gameResult > bestScore {
+                bestScore = gameResult;
+            }
+        }
+        
+        displayStats(roundsPlayed, roundsWon, totalScore, bestScore);
+        
+        var response = input("Play again? (yes/no): ");
+        if response != "yes" {
+            playAgain = false;
+        }
+    }
+    
+    print("Thanks for playing!");
+}
+
+function selectDifficulty() {
+    print("");
+    print("Select difficulty:");
+    print("1. Easy (1-10, 4 attempts)");
+    print("2. Medium (1-50, 7 attempts)");
+    print("3. Hard (1-100, 10 attempts)");
+    
+    var choice = toNumber(input("Choice: "));
+    
+    if choice == 1 {
+        return 1; // Easy
+    } else if choice == 2 {
+        return 2; // Medium
+    } else if choice == 3 {
+        return 3; // Hard
+    } else {
+        print("Invalid choice, defaulting to Medium.");
+        return 2;
+    }
+}
+
+function playGame(difficulty) {
+    var maxNumber = 10;
+    var maxAttempts = 4;
+    var pointsPerAttempt = 10;
+    
+    if difficulty == 2 {
+        maxNumber = 50;
+        maxAttempts = 7;
+        pointsPerAttempt = 20;
+    } else if difficulty == 3 {
+        maxNumber = 100;
+        maxAttempts = 10;
+        pointsPerAttempt = 30;
+    }
+    
+    // Simple random number generation (since we don't have random function)
+    // We'll use a pseudo-random approach based on user input timing
+    print("");
+    print("Press Enter when ready...");
+    input("");
+    var secretNumber = generateRandomNumber(maxNumber);
+    
+    print("I'm thinking of a number between 1 and " + toString(maxNumber) + ".");
+    print("You have " + toString(maxAttempts) + " attempts to guess it!");
+    
+    var attempt = 1;
+    
+    while attempt <= maxAttempts {
+        print("");
+        var guess = toNumber(input("Attempt " + toString(attempt) + "/" + toString(maxAttempts) + ": "));
+        
+        if guess == secretNumber {
+            print("Correct! You got it in " + toString(attempt) + " attempts!");
+            var score = (maxAttempts - attempt + 1) * pointsPerAttempt;
+            print("Score: " + toString(score) + " points");
+            return score;
+        } else if guess < secretNumber {
+            print("Too low!");
+            if attempt >= maxAttempts - 1 && attempt < maxAttempts {
+                giveHint(secretNumber, maxNumber);
+            }
+        } else {
+            print("Too high!");
+            if attempt >= maxAttempts - 1 && attempt < maxAttempts {
+                giveHint(secretNumber, maxNumber);
+            }
+        }
+        
+        attempt = attempt + 1;
+    }
+    
+    print("");
+    print("Game over! The number was " + toString(secretNumber) + ".");
+    return 0; // No score for losing
+}
+
+function generateRandomNumber(max) {
+    // Simple pseudo-random based on a basic algorithm
+    // This is educational - real random would be better
+    print("Think of a number 1-" + toString(max) + " in your head...");
+    var seed = toNumber(input("Enter that number (for randomization): "));
+    
+    // Use the seed to generate a different number
+    var result = ((seed * 7 + 13) % max) + 1;
+    if result == seed {
+        result = (result % max) + 1; // Avoid returning the seed itself
+    }
+    
+    print("Okay, I've picked my number!");
+    return result;
+}
+
+function giveHint(secretNumber, maxNumber) {
+    var range = maxNumber / 4;
+    
+    if secretNumber <= range {
+        print("Hint: The number is in the lower quarter of the range.");
+    } else if secretNumber <= range * 2 {
+        print("Hint: The number is in the second quarter of the range.");
+    } else if secretNumber <= range * 3 {
+        print("Hint: The number is in the third quarter of the range.");
+    } else {
+        print("Hint: The number is in the upper quarter of the range.");
+    }
+}
+
+function displayStats(played, won, totalScore, bestScore) {
+    print("");
+    print("=== Game Statistics ===");
+    print("Rounds played: " + toString(played));
+    print("Rounds won: " + toString(won));
+    print("Total score: " + toString(totalScore));
+    print("Best single score: " + toString(bestScore));
+    
+    if played > 0 {
+        var winRate = (won * 100) / played;
+        print("Win rate: " + toString(winRate) + "%");
+    }
 }
 
 main();
