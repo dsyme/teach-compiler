@@ -15,18 +15,12 @@ function main() {
     print("");
     
     // 1. Ask for the student's name
-    print("What is your name?");
-    let studentName = readLine();
+    let studentName = input("What is your name? ");
     
     // 2. Ask for grades on 3 tests
-    print("Enter your grade for test 1:");
-    let test1 = toNumber(readLine());
-    
-    print("Enter your grade for test 2:");
-    let test2 = toNumber(readLine());
-    
-    print("Enter your grade for test 3:");
-    let test3 = toNumber(readLine());
+    let test1 = toNumber(input("Enter your grade for test 1: "));
+    let test2 = toNumber(input("Enter your grade for test 2: "));
+    let test3 = toNumber(input("Enter your grade for test 3: "));
     
     // 3. Calculate the average grade
     let average = (test1 + test2 + test3) / 3;
@@ -65,8 +59,7 @@ function main() {
     
     // 6. Ask if they want to see points needed for next grade
     print("");
-    print("Would you like to see how many points you need for the next letter grade? (yes/no)");
-    let response = readLine();
+    let response = input("Would you like to see how many points you need for the next letter grade? (yes/no) ");
     
     // 7. Calculate and show points needed
     if (response == "yes") {

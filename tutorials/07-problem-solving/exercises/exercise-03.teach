@@ -45,11 +45,155 @@
 // - Medium: 20 points per remaining attempt  
 // - Hard: 30 points per remaining attempt
 
-// TODO: Write your solution here
+// Function to get a simulated random number (since we don't have real random)
+function getSecretNumber(range) {
+    // Simple pseudo-random based on range
+    if (range == 10) {
+        return 7; // Easy mode secret number
+    } else if (range == 50) {
+        return 23; // Medium mode secret number
+    } else {
+        return 67; // Hard mode secret number
+    }
+}
+
+// Function to display difficulty menu
+function showDifficultyMenu() {
+    print("Select difficulty:");
+    print("1. Easy (1-10, 4 attempts)");
+    print("2. Medium (1-50, 7 attempts)");
+    print("3. Hard (1-100, 10 attempts)");
+}
+
+// Function to play one round of the game
+function playRound(difficulty, maxRange, maxAttempts, pointsPerAttempt) {
+    let secretNumber = getSecretNumber(maxRange);
+    let attempts = 0;
+    let won = false;
+    
+    print("");
+    print("I'm thinking of a number between 1 and " + toString(maxRange) + ".");
+    print("You have " + toString(maxAttempts) + " attempts to guess it!");
+    print("");
+    
+    while (attempts < maxAttempts && !won) {
+        attempts = attempts + 1;
+        let guess = toNumber(input("Attempt " + toString(attempts) + "/" + toString(maxAttempts) + ": "));
+        
+        if (guess == secretNumber) {
+            print("🎉 Correct! You got it in " + toString(attempts) + " attempts!");
+            let remainingAttempts = maxAttempts - attempts;
+            let score = remainingAttempts * pointsPerAttempt;
+            print("Score: " + toString(score) + " points");
+            print("");
+            won = true;
+            return score;
+        } else if (guess < secretNumber) {
+            print("Too low!");
+            // Special hints after many attempts
+            if (attempts >= maxAttempts - 2) {
+                print("💡 Hint: Try a number closer to " + toString(secretNumber + 5));
+            }
+        } else {
+            print("Too high!");
+            // Special hints after many attempts
+            if (attempts >= maxAttempts - 2) {
+                print("💡 Hint: Try a number closer to " + toString(secretNumber - 5));
+            }
+        }
+        
+        if (attempts < maxAttempts) {
+            print("");
+        }
+    }
+    
+    if (!won) {
+        print("😞 Sorry! You're out of attempts. The number was " + toString(secretNumber));
+        print("");
+    }
+    
+    return 0; // No points if not won
+}
+
 function main() {
-    // Your code goes here
-    // Consider: difficulty levels, scoring, multiple rounds
-    // Think about: range validation, attempt tracking, statistics
+    print("🎯 === Number Guessing Game Plus === 🎯");
+    print("Welcome to the enhanced guessing game!");
+    print("");
+    
+    // Game statistics
+    let totalScore = 0;
+    let roundsPlayed = 0;
+    let roundsWon = 0;
+    let bestScore = 0;
+    let playAgain = "yes";
+    
+    while (playAgain == "yes") {
+        showDifficultyMenu();
+        let difficultyChoice = input("Choice: ");
+        
+        let maxRange = 0;
+        let maxAttempts = 0;
+        let pointsPerAttempt = 0;
+        let difficultyName = "";
+        
+        // Set difficulty parameters
+        if (difficultyChoice == "1") {
+            maxRange = 10;
+            maxAttempts = 4;
+            pointsPerAttempt = 10;
+            difficultyName = "Easy";
+        } else if (difficultyChoice == "2") {
+            maxRange = 50;
+            maxAttempts = 7;
+            pointsPerAttempt = 20;
+            difficultyName = "Medium";
+        } else if (difficultyChoice == "3") {
+            maxRange = 100;
+            maxAttempts = 10;
+            pointsPerAttempt = 30;
+            difficultyName = "Hard";
+        } else {
+            print("Invalid choice! Defaulting to Easy mode.");
+            maxRange = 10;
+            maxAttempts = 4;
+            pointsPerAttempt = 10;
+            difficultyName = "Easy";
+        }
+        
+        print("Playing " + difficultyName + " mode!");
+        
+        // Play the round
+        let roundScore = playRound(difficultyChoice, maxRange, maxAttempts, pointsPerAttempt);
+        
+        // Update statistics
+        roundsPlayed = roundsPlayed + 1;
+        totalScore = totalScore + roundScore;
+        
+        if (roundScore > 0) {
+            roundsWon = roundsWon + 1;
+            if (roundScore > bestScore) {
+                bestScore = roundScore;
+            }
+        }
+        
+        // Show current statistics
+        print("=== Game Statistics ===");
+        print("Rounds played: " + toString(roundsPlayed));
+        print("Rounds won: " + toString(roundsWon));
+        print("Total score: " + toString(totalScore));
+        print("Best single round: " + toString(bestScore));
+        print("");
+        
+        // Ask to play again
+        playAgain = input("Play again? (yes/no): ");
+        print("");
+    }
+    
+    print("Thanks for playing! Final statistics:");
+    print("Total rounds: " + toString(roundsPlayed));
+    print("Win rate: " + toString(roundsWon) + "/" + toString(roundsPlayed));
+    print("Final score: " + toString(totalScore));
+    print("Come back anytime! 🎮");
 }
 
 main();

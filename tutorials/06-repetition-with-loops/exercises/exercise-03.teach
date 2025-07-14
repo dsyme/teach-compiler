@@ -32,14 +32,14 @@ function main() {
     
     while (currentNumber <= 50) {
         if (currentNumber % 2 == 0) {
-            print(currentNumber);
+            print(toString(currentNumber));
             evenCount = evenCount + 1;
         }
         currentNumber = currentNumber + 1;
     }
     
     print("");
-    print("Found " + evenCount + " even numbers.");
+    print("Found " + toString(evenCount) + " even numbers.");
 }
 
 main();
