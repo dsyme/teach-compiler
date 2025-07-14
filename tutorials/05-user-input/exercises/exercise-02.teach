@@ -14,9 +14,65 @@ function main() {
     print("🍽️ Welcome to the Student Café! 🍽️");
     print("");
     
-    // Your code goes here!
-    // Create a complete ordering experience
+    // 1. Welcome the customer and ask for their name
+    let customerName = input("What is your name? ");
+    print("Hello " + customerName + "! Great to have you here!");
+    print("");
     
+    // 2. Show a menu with at least 4 food items and prices
+    print("=== Our Menu ===");
+    print("1. Burger - $8.99");
+    print("2. Pizza Slice - $3.50");
+    print("3. Sandwich - $6.75");
+    print("4. Salad - $7.25");
+    print("5. Pasta - $9.50");
+    print("");
+    
+    // 3. Ask what they want to order
+    let mainOrder = input("What would you like to order? ");
+    
+    // 4. Ask if they want a drink
+    let wantsDrink = input("Would you like a drink? (yes/no) ");
+    let drinkOrder = "";
+    if (wantsDrink == "yes") {
+        print("Drink options: Soda ($2.50), Juice ($3.00), Water ($1.00)");
+        drinkOrder = input("What drink would you like? ");
+    }
+    
+    // 5. Ask if they want dessert
+    let wantsDessert = input("Would you like dessert? (yes/no) ");
+    let dessertOrder = "";
+    if (wantsDessert == "yes") {
+        print("Dessert options: Cookie ($2.00), Ice Cream ($4.00), Cake ($5.50)");
+        dessertOrder = input("What dessert would you like? ");
+    }
+    
+    print("");
+    
+    // 6. Show an order summary with total items
+    print("=== Order Summary for " + customerName + " ===");
+    print("Main dish: " + mainOrder);
+    
+    let totalItems = 1;
+    
+    if (wantsDrink == "yes") {
+        print("Drink: " + drinkOrder);
+        totalItems = totalItems + 1;
+    }
+    
+    if (wantsDessert == "yes") {
+        print("Dessert: " + dessertOrder);
+        totalItems = totalItems + 1;
+    }
+    
+    print("Total items: " + toString(totalItems));
+    print("");
+    
+    // 7. Thank them and give an estimated wait time
+    let waitTime = totalItems * 5; // 5 minutes per item
+    print("Your order is being prepared!");
+    print("Estimated wait time: " + toString(waitTime) + " minutes");
+    print("");
     print("Thank you for visiting the Student Café!");
 }
 

@@ -28,9 +28,81 @@
 
 // Challenge: Try to display the complete list at the end
 
-// TODO: Write your solution here
 function main() {
-    // Your code goes here
+    print("Welcome to the Shopping List Manager!");
+    print("Enter items for your shopping list (type 'done' to finish):");
+    print("");
+    
+    // Initialize variables
+    let itemCount = 0;
+    let userInput = "";
+    
+    // Arrays to store items (simple approach)
+    let item1 = "";
+    let item2 = "";
+    let item3 = "";
+    let item4 = "";
+    let item5 = "";
+    
+    // 1. Create a loop that continues until the user types "done"
+    while (userInput != "done") {
+        itemCount = itemCount + 1;
+        
+        // 2. Ask the user to enter items for their shopping list
+        userInput = input("Item " + toString(itemCount) + ": ");
+        
+        // Check if user is done
+        if (userInput != "done") {
+            // 3. Display each item as it's added
+            print("Added: " + userInput);
+            
+            // Store items (simple approach for up to 5 items)
+            if (itemCount == 1) {
+                item1 = userInput;
+            } else if (itemCount == 2) {
+                item2 = userInput;
+            } else if (itemCount == 3) {
+                item3 = userInput;
+            } else if (itemCount == 4) {
+                item4 = userInput;
+            } else if (itemCount == 5) {
+                item5 = userInput;
+            } else {
+                print("Note: List is limited to 5 items in this exercise.");
+            }
+        } else {
+            // Adjust count since we didn't add "done"
+            itemCount = itemCount - 1;
+        }
+    }
+    
+    print("");
+    
+    // 5. When the user types "done", show the complete list and total count
+    if (itemCount > 0) {
+        print("Your shopping list:");
+        
+        // Display items
+        if (itemCount >= 1 && item1 != "") {
+            print("1. " + item1);
+        }
+        if (itemCount >= 2 && item2 != "") {
+            print("2. " + item2);
+        }
+        if (itemCount >= 3 && item3 != "") {
+            print("3. " + item3);
+        }
+        if (itemCount >= 4 && item4 != "") {
+            print("4. " + item4);
+        }
+        if (itemCount >= 5 && item5 != "") {
+            print("5. " + item5);
+        }
+        
+        print("Total items: " + toString(itemCount));
+    } else {
+        print("No items were added to your shopping list.");
+    }
 }
 
 main();

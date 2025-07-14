@@ -35,11 +35,89 @@
 // Expense amount: $200
 // New budget: $1300
 
-// TODO: Write your solution here
+// Helper function to display the menu
+function showMenu() {
+    print("");
+    print("=== Budget Tracker Menu ===");
+    print("1. Add income");
+    print("2. Add expense");
+    print("3. View budget");
+    print("4. Quit");
+}
+
+// Helper function to check budget status
+function checkBudgetStatus(budget) {
+    if (budget <= 0) {
+        print("⚠️ WARNING: You are over budget!");
+    } else if (budget < 100) {
+        print("⚠️ WARNING: Low budget! You have less than $100 remaining.");
+    } else if (budget < 300) {
+        print("💡 TIP: Consider watching your spending. Budget is getting low.");
+    }
+}
+
 function main() {
-    // Your code goes here
-    // Remember to use functions to organize your code
-    // Think about: menu system, input validation, calculations
+    print("💰 Personal Budget Tracker 💰");
+    print("Welcome! Let's help you manage your finances.");
+    print("");
+    
+    // 1. Starting budget input
+    let budget = toNumber(input("Enter your starting budget: $"));
+    print("Starting budget set to: $" + toString(budget));
+    
+    let choice = "";
+    
+    // 6. Loop until user chooses to quit
+    while (choice != "4") {
+        showMenu();
+        choice = input("Enter your choice (1-4): ");
+        
+        if (choice == "1") {
+            // 2. Add income function
+            let income = toNumber(input("Enter income amount: $"));
+            if (income > 0) {
+                budget = budget + income;
+                print("✅ Income of $" + toString(income) + " added!");
+                print("New budget: $" + toString(budget));
+                checkBudgetStatus(budget);
+            } else {
+                print("❌ Please enter a positive income amount.");
+            }
+            
+        } else if (choice == "2") {
+            // 3. Add expense function
+            let expense = toNumber(input("Enter expense amount: $"));
+            if (expense > 0) {
+                budget = budget - expense;
+                print("💸 Expense of $" + toString(expense) + " recorded.");
+                print("New budget: $" + toString(budget));
+                // 5. Provide warnings when budget is low
+                checkBudgetStatus(budget);
+            } else {
+                print("❌ Please enter a positive expense amount.");
+            }
+            
+        } else if (choice == "3") {
+            // 4. View current budget function
+            print("");
+            print("📊 Current Budget Status:");
+            print("Available funds: $" + toString(budget));
+            checkBudgetStatus(budget);
+            
+        } else if (choice == "4") {
+            print("");
+            print("Thank you for using Budget Tracker!");
+            print("Final budget: $" + toString(budget));
+            if (budget > 0) {
+                print("Great job managing your finances! 🎉");
+            } else {
+                print("Consider reviewing your expenses for better financial health. 💪");
+            }
+            
+        } else {
+            print("❌ Invalid choice. Please enter 1, 2, 3, or 4.");
+        }
+    }
 }
 
 main();

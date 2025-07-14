@@ -14,9 +14,41 @@ function main() {
     print("=== Personal Information Collector ===");
     print("");
     
-    // Your code goes here!
-    // Follow the TODO list above
+    // 1. Ask for the user's first name
+    let firstName = input("What is your first name? ");
     
+    // 2. Ask for the user's last name
+    let lastName = input("What is your last name? ");
+    
+    // 3. Ask for their age
+    let age = toNumber(input("What is your age? "));
+    
+    // 4. Ask for their favorite color
+    let favoriteColor = input("What is your favorite color? ");
+    
+    // 5. Ask for their favorite hobby
+    let favoriteHobby = input("What is your favorite hobby? ");
+    
+    print("");
+    print("=== Your Information ===");
+    
+    // 6. Display all the information in a nice format
+    print("Full Name: " + firstName + " " + lastName);
+    print("Age: " + toString(age) + " years old");
+    print("Favorite Color: " + favoriteColor);
+    print("Favorite Hobby: " + favoriteHobby);
+    
+    // 7. Tell them how many years until they turn 100
+    let yearsTo100 = 100 - age;
+    if (yearsTo100 > 0) {
+        print("Years until you turn 100: " + toString(yearsTo100));
+    } else if (yearsTo100 == 0) {
+        print("Congratulations! You are 100 years old!");
+    } else {
+        print("You are already over 100! Amazing!");
+    }
+    
+    print("");
     print("Thank you for sharing your information!");
 }
 
