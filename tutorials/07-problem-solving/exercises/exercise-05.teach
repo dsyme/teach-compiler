@@ -137,8 +137,8 @@ function main() {
                 while (i < subjects.length) {
                     let avgEffectiveness = totalEffectiveness[i] / sessionCounts[i];
                     print(subjects[i] + ": " + toString(totalMinutes[i]) + " minutes (" + 
-                          toString(sessionCounts[i]) + " session(s), avg effectiveness: " + 
-                          toString(avgEffectiveness) + ")");
+                        toString(sessionCounts[i]) + " session(s), avg effectiveness: " + 
+                        toString(avgEffectiveness) + ")");
                     totalTime = totalTime + totalMinutes[i];
                     i = i + 1;
                 }
@@ -187,15 +187,21 @@ function main() {
                 while (i < subjects.length) {
                     let avgEffectiveness = totalEffectiveness[i] / sessionCounts[i];
                     if (avgEffectiveness >= 8) {
-                        print("- Great job on " + subjects[i] + "! High effectiveness (" + toString(avgEffectiveness) + ")");
+                        let message = "- Great job on " + subjects[i] + "! High effectiveness (" + 
+                            toString(avgEffectiveness) + ")";
+                        print(message);
                     } else if (avgEffectiveness < 6) {
-                        print("- Consider improving focus in " + subjects[i] + " (effectiveness: " + toString(avgEffectiveness) + ")");
+                        let focusMessage = "- Consider improving focus in " + subjects[i] + 
+                            " (effectiveness: " + toString(avgEffectiveness) + ")";
+                        print(focusMessage);
                     }
                     
                     // Check session length
                     let avgSessionLength = totalMinutes[i] / sessionCounts[i];
                     if (avgSessionLength < 30) {
-                        print("- Consider longer " + subjects[i] + " sessions (current avg: " + toString(avgSessionLength) + " min)");
+                        let sessionMessage = "- Consider longer " + subjects[i] + 
+                            " sessions (current avg: " + toString(avgSessionLength) + " min)";
+                        print(sessionMessage);
                     }
                     i = i + 1;
                 }
