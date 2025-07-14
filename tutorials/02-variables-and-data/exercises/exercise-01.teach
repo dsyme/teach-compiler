@@ -3,22 +3,18 @@
 
 function main() {
     // TODO: Create variables for the following information:
-    // - Your first name (string)
-    // - Your last name (string)  
-    // - Your age (number)
-    // - Your favorite color (string)
-    // - Whether you like programming (boolean)
+    let firstName = "Sarah";
+    let lastName = "Johnson";
+    let age = 16;
+    let favoriteColor = "Blue";
+    let likesProgramming = true;
     
     // TODO: Print out your information in a nice format
-    // Example output:
-    // === My Profile ===
-    // Name: John Smith
-    // Age: 16
-    // Favorite color: Blue
-    // Likes programming: true
-    
     print("=== My Profile ===");
-    // Add your code here
+    print("Name: " + firstName + " " + lastName);
+    print("Age: " + toString(age));
+    print("Favorite color: " + favoriteColor);
+    print("Likes programming: " + toString(likesProgramming));
     
 }
 

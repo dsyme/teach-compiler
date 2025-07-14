@@ -3,9 +3,9 @@
 // and prints a personalized introduction
 
 // TODO: Create the introduceSelf function here
-// function introduceSelf(name, age) {
-//     // Your code here
-// }
+function introduceSelf(name, age) {
+    print("Hello, my name is " + name + " and I am " + toString(age) + " years old.");
+}
 
 function main() {
     // Test your function with different values

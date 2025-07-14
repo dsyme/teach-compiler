@@ -19,7 +19,28 @@
 
 // TODO: Write your solution here
 function main() {
-    // Your code goes here
+    print("=== Number Printer ===");
+    
+    // 1. Ask the user to enter a positive number
+    let n = toNumber(input("Enter a positive number: "));
+    
+    // Input validation
+    if (n <= 0) {
+        print("Please enter a positive number!");
+        return;
+    }
+    
+    // 2. Use a while loop to print all numbers from 1 to that number
+    print("Printing numbers from 1 to " + toString(n) + ":");
+    
+    let current = 1;
+    while (current <= n) {
+        print(toString(current));
+        current = current + 1;
+    }
+    
+    // 4. Add appropriate messages for the user
+    print("Done!");
 }
 
 main();

@@ -17,6 +17,43 @@ function main() {
     // Your code goes here!
     // Follow the TODO list above
     
+    // 1. Ask for user's first name
+    let firstName = input("What is your first name? ");
+    
+    // 2. Ask for user's last name
+    let lastName = input("What is your last name? ");
+    
+    // 3. Ask for their age
+    let age = toNumber(input("How old are you? "));
+    
+    // 4. Ask for their favorite color
+    let favoriteColor = input("What is your favorite color? ");
+    
+    // 5. Ask for their favorite hobby
+    let hobby = input("What is your favorite hobby? ");
+    
+    print("");
+    
+    // 6. Display all the information in a nice format
+    print("=== Your Information ===");
+    print("Full Name: " + firstName + " " + lastName);
+    print("Age: " + toString(age) + " years old");
+    print("Favorite Color: " + favoriteColor);
+    print("Favorite Hobby: " + hobby);
+    
+    // 7. Tell them how many years until they turn 100
+    let yearsUntil100 = 100 - age;
+    
+    if (yearsUntil100 > 0) {
+        print("Years until 100: " + toString(yearsUntil100) + " years");
+    } else {
+        print("Wow! You're already 100 or older - congratulations!");
+    }
+    
+    print("");
+    print("It's great to meet you, " + firstName + "!");
+    print("");
+    
     print("Thank you for sharing your information!");
 }
 

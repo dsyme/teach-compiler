@@ -7,11 +7,10 @@
 
 function aboutMe() {
     // Add your print statements here
-    // Example:
-    // print("My name is [Your Name]");
-    // print("I am [Your Age] years old");
-    // print("My favorite subject is [Subject]");
-    // print("I want to learn [Something]");
+    print("My name is Alex");
+    print("I am 16 years old");
+    print("My favorite subject is computer science");
+    print("I want to learn more about programming");
 }
 
 // Don't forget to call your function!
