@@ -11,10 +11,12 @@ type Expression =
     | UnaryOp of string * Expression
     | FunctionCall of string * Expression list
     | ArrayLiteral of Expression list
+    | ArrayIndex of Expression * Expression
 
 type Statement =
     | Expression of Expression
     | Assignment of string * Expression
+    | ArrayAssignment of Expression * Expression * Expression
     | LetDeclaration of string * Expression
     | VarDeclaration of string * Expression
     | FunctionDef of string * string list * Statement list
@@ -61,6 +63,17 @@ let parse (tokens: Token list) : Result<Program, ParseError> =
             | Keyword "let" :: rest -> parseLetDeclaration rest
             | Keyword "var" :: rest -> parseVarDeclaration rest
             | LeftBrace :: rest -> parseBlock rest
+            | Token.Identifier id :: LeftBracket :: rest ->
+                match parseExpression rest with
+                | Ok(index, RightBracket :: Operator "=" :: rest) ->
+                    match parseExpression rest with
+                    | Ok(expr, remaining) ->
+                        match remaining with
+                        | Semicolon :: rest -> Ok(ArrayAssignment(Identifier id, index, expr), rest)
+                        | _ -> Ok(ArrayAssignment(Identifier id, index, expr), remaining)
+                    | Error err -> Error err
+                | Ok(_, remaining) -> Error(UnexpectedToken(List.head remaining, 0))
+                | Error err -> Error err
             | Token.Identifier id :: Operator "=" :: rest ->
                 match parseExpression rest with
                 | Ok(expr, remaining) ->
@@ -277,6 +290,11 @@ let parse (tokens: Token list) : Result<Program, ParseError> =
 
                 match parseArgs rest [] with
                 | Ok(args, remaining) -> Ok(FunctionCall(id, args), remaining)
+                | Error err -> Error err
+            | Token.Identifier id :: LeftBracket :: rest ->
+                match parseExpression rest with
+                | Ok(index, RightBracket :: remaining) -> Ok(ArrayIndex(Identifier id, index), remaining)
+                | Ok(_, remaining) -> Error(UnexpectedToken(List.head remaining, 0))
                 | Error err -> Error err
             | Token.Identifier id :: rest -> Ok(Identifier id, rest)
             | LeftParen :: rest ->
