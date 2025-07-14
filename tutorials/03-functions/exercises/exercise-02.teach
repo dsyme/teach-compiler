@@ -1,20 +1,17 @@
 // Exercise 2: Mathematical Functions
 // Create functions for calculating areas of different shapes
 
-// TODO: Create calculateRectangleArea function
-// function calculateRectangleArea(length, width) {
-//     // Your code here
-// }
+function calculateRectangleArea(length, width) {
+    return length * width;
+}
 
-// TODO: Create calculateTriangleArea function
-// function calculateTriangleArea(base, height) {
-//     // Your code here - Formula: (base * height) / 2
-// }
+function calculateTriangleArea(base, height) {
+    return (base * height) / 2;
+}
 
-// TODO: Create calculateCircleArea function
-// function calculateCircleArea(radius) {
-//     // Your code here - Formula: 3.14159 * radius * radius
-// }
+function calculateCircleArea(radius) {
+    return 3.14159 * radius * radius;
+}
 
 function main() {
     // Test rectangle area

@@ -1,25 +1,19 @@
 // Exercise 1: Create Your Personal Profile
-// TODO: Complete this program to display your personal information
 
 function main() {
-    // TODO: Create variables for the following information:
-    // - Your first name (string)
-    // - Your last name (string)  
-    // - Your age (number)
-    // - Your favorite color (string)
-    // - Whether you like programming (boolean)
+    // Create variables for personal information
+    let firstName = "Alex";
+    let lastName = "Chen";
+    let age = 17;
+    let favoriteColor = "Green";
+    let likesProgramming = true;
     
-    // TODO: Print out your information in a nice format
-    // Example output:
-    // === My Profile ===
-    // Name: John Smith
-    // Age: 16
-    // Favorite color: Blue
-    // Likes programming: true
-    
+    // Print out information in a nice format
     print("=== My Profile ===");
-    // Add your code here
-    
+    print("Name: " + firstName + " " + lastName);
+    print("Age: " + toString(age));
+    print("Favorite color: " + favoriteColor);
+    print("Likes programming: " + toString(likesProgramming));
 }
 
 main();
