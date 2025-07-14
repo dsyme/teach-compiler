@@ -62,11 +62,172 @@
 // - Daily goals and progress
 // - Session history
 
-// TODO: Write your solution here
+// Main function implementing the study session tracker
 function main() {
-    // Your code goes here
-    // Consider: session tracking, statistics, goal management
-    // Think about: data storage, calculations, recommendations
+    print("📚 === Study Session Tracker === 📚");
+    print("");
+    
+    // Initialize data storage
+    let subjects = [];
+    let totalMinutes = [];
+    let sessionCounts = [];
+    let totalEffectiveness = [];
+    let dailyGoal = 0;
+    let todayStudied = 0;
+    let running = true;
+    
+    // Main menu loop
+    while (running) {
+        print("=== Study Session Tracker ===");
+        print("1. Add study session");
+        print("2. View study statistics");
+        print("3. Set study goal");
+        print("4. Check goal progress");
+        print("5. Generate recommendations");
+        print("6. Quit");
+        print("");
+        
+        let choice = input("Choice: ");
+        print("");
+        
+        if (choice == "1") {
+            // Add study session
+            let subject = input("Subject: ");
+            let duration = toNumber(input("Duration (minutes): "));
+            let effectiveness = toNumber(input("Effectiveness (1-10): "));
+            
+            // Find if subject already exists
+            let subjectIndex = -1;
+            let i = 0;
+            while (i < subjects.length) {
+                if (subjects[i] == subject) {
+                    subjectIndex = i;
+                }
+                i = i + 1;
+            }
+            
+            // Add or update subject data
+            if (subjectIndex == -1) {
+                // New subject
+                subjects.push(subject);
+                totalMinutes.push(duration);
+                sessionCounts.push(1);
+                totalEffectiveness.push(effectiveness);
+            } else {
+                // Existing subject
+                totalMinutes[subjectIndex] = totalMinutes[subjectIndex] + duration;
+                sessionCounts[subjectIndex] = sessionCounts[subjectIndex] + 1;
+                totalEffectiveness[subjectIndex] = totalEffectiveness[subjectIndex] + effectiveness;
+            }
+            
+            // Add to today's total
+            todayStudied = todayStudied + duration;
+            
+            print("Session recorded!");
+            print("");
+            
+        } else if (choice == "2") {
+            // View study statistics
+            print("=== Study Statistics ===");
+            if (subjects.length == 0) {
+                print("No study sessions recorded yet.");
+            } else {
+                let totalTime = 0;
+                let i = 0;
+                while (i < subjects.length) {
+                    let avgEffectiveness = totalEffectiveness[i] / sessionCounts[i];
+                    print(subjects[i] + ": " + toString(totalMinutes[i]) + " minutes (" + 
+                          toString(sessionCounts[i]) + " session(s), avg effectiveness: " + 
+                          toString(avgEffectiveness) + ")");
+                    totalTime = totalTime + totalMinutes[i];
+                    i = i + 1;
+                }
+                print("Total study time: " + toString(totalTime) + " minutes");
+            }
+            print("");
+            
+        } else if (choice == "3") {
+            // Set study goal
+            dailyGoal = toNumber(input("Set daily goal (minutes): "));
+            print("Goal set: " + toString(dailyGoal) + " minutes per day");
+            print("");
+            
+        } else if (choice == "4") {
+            // Check goal progress
+            print("=== Goal Progress ===");
+            if (dailyGoal == 0) {
+                print("No daily goal set. Use option 3 to set a goal.");
+            } else {
+                print("Today's goal: " + toString(dailyGoal) + " minutes");
+                print("Time studied: " + toString(todayStudied) + " minutes");
+                
+                if (todayStudied >= dailyGoal) {
+                    let excess = todayStudied - dailyGoal;
+                    if (excess > 0) {
+                        print("Status: 🎉 Goal exceeded by " + toString(excess) + " minutes!");
+                    } else {
+                        print("Status: ✅ Goal achieved perfectly!");
+                    }
+                } else {
+                    let remaining = dailyGoal - todayStudied;
+                    print("Status: 📖 " + toString(remaining) + " minutes remaining to reach goal");
+                }
+            }
+            print("");
+            
+        } else if (choice == "5") {
+            // Generate recommendations
+            print("=== Study Recommendations ===");
+            if (subjects.length == 0) {
+                print("No study data available for recommendations.");
+                print("Start tracking your study sessions to get personalized advice!");
+            } else {
+                // Analyze effectiveness
+                let i = 0;
+                while (i < subjects.length) {
+                    let avgEffectiveness = totalEffectiveness[i] / sessionCounts[i];
+                    if (avgEffectiveness >= 8) {
+                        print("- Great job on " + subjects[i] + "! High effectiveness (" + toString(avgEffectiveness) + ")");
+                    } else if (avgEffectiveness < 6) {
+                        print("- Consider improving focus in " + subjects[i] + " (effectiveness: " + toString(avgEffectiveness) + ")");
+                    }
+                    
+                    // Check session length
+                    let avgSessionLength = totalMinutes[i] / sessionCounts[i];
+                    if (avgSessionLength < 30) {
+                        print("- Consider longer " + subjects[i] + " sessions (current avg: " + toString(avgSessionLength) + " min)");
+                    }
+                    i = i + 1;
+                }
+                
+                // Goal progress advice
+                if (dailyGoal > 0) {
+                    if (todayStudied >= dailyGoal) {
+                        print("- You're meeting your daily goals - keep it up!");
+                    } else {
+                        print("- Try to reach your daily study goal for better consistency");
+                    }
+                } else {
+                    print("- Set a daily study goal to track your progress better");
+                }
+                
+                // General study tips
+                print("- Take breaks every 25-30 minutes for better focus");
+                print("- Study your most challenging subjects when you're most alert");
+            }
+            print("");
+            
+        } else if (choice == "6") {
+            // Quit
+            print("Thanks for using the Study Session Tracker!");
+            print("Keep up the great work with your studies! 📖✨");
+            running = false;
+            
+        } else {
+            print("Invalid choice. Please select 1-6.");
+            print("");
+        }
+    }
 }
 
 main();

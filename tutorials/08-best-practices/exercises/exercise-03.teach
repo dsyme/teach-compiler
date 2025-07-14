@@ -1,92 +1,108 @@
 // Exercise 3: Refactor Complex Function
 // Break this large function into smaller, focused functions
 
-function processStudentGrades() {
-    // This function does too many things - it needs to be broken down
-    
-    // Get student information
-    let name = input("Enter student name: ");
-    let math = parseFloat(input("Enter math score: "));
-    let english = parseFloat(input("Enter english score: "));
-    let science = parseFloat(input("Enter science score: "));
-    let history = parseFloat(input("Enter history score: "));
-    let art = parseFloat(input("Enter art score: "));
-    
-    // Validate scores
-    if (math < 0 || math > 100 || english < 0 || english > 100 || 
-        science < 0 || science > 100 || history < 0 || history > 100 || 
-        art < 0 || art > 100) {
-        print("Error: All scores must be between 0 and 100");
-        return;
+// Function to collect student input data
+function collectStudentInput() {
+    let studentData = {
+        name: input("Enter student name: "),
+        math: parseFloat(input("Enter math score: ")),
+        english: parseFloat(input("Enter english score: ")),
+        science: parseFloat(input("Enter science score: ")),
+        history: parseFloat(input("Enter history score: ")),
+        art: parseFloat(input("Enter art score: "))
+    };
+    return studentData;
+}
+
+// Function to validate that all scores are within valid range (0-100)
+function validateScores(studentData) {
+    if (studentData.math < 0 || studentData.math > 100 || 
+        studentData.english < 0 || studentData.english > 100 || 
+        studentData.science < 0 || studentData.science > 100 || 
+        studentData.history < 0 || studentData.history > 100 || 
+        studentData.art < 0 || studentData.art > 100) {
+        return false;
     }
-    
-    // Calculate total and average
-    let total = math + english + science + history + art;
+    return true;
+}
+
+// Function to calculate total score and average
+function calculateStatistics(studentData) {
+    let total = studentData.math + studentData.english + studentData.science + 
+                studentData.history + studentData.art;
     let average = total / 5;
-    
-    // Determine letter grade
-    let letterGrade = "";
+    return { total: total, average: average };
+}
+
+// Function to determine letter grade based on average score
+function determineLetterGrade(average) {
     if (average >= 90) {
-        letterGrade = "A";
+        return "A";
     } else if (average >= 80) {
-        letterGrade = "B";
+        return "B";
     } else if (average >= 70) {
-        letterGrade = "C";
+        return "C";
     } else if (average >= 60) {
-        letterGrade = "D";
+        return "D";
     } else {
-        letterGrade = "F";
+        return "F";
+    }
+}
+
+// Function to find highest and lowest scores with their corresponding subjects
+function findHighLowScores(studentData) {
+    let scores = [studentData.math, studentData.english, studentData.science, 
+                  studentData.history, studentData.art];
+    let subjects = ["Math", "English", "Science", "History", "Art"];
+    
+    let highest = scores[0];
+    let lowest = scores[0];
+    let strongestSubject = subjects[0];
+    let weakestSubject = subjects[0];
+    
+    let i = 1;
+    while (i < scores.length) {
+        if (scores[i] > highest) {
+            highest = scores[i];
+            strongestSubject = subjects[i];
+        }
+        if (scores[i] < lowest) {
+            lowest = scores[i];
+            weakestSubject = subjects[i];
+        }
+        i = i + 1;
     }
     
-    // Find highest and lowest scores
-    let highest = math;
-    let lowest = math;
-    
-    if (english > highest) highest = english;
-    if (science > highest) highest = science;
-    if (history > highest) highest = history;
-    if (art > highest) highest = art;
-    
-    if (english < lowest) lowest = english;
-    if (science < lowest) lowest = science;
-    if (history < lowest) lowest = history;
-    if (art < lowest) lowest = art;
-    
-    // Determine strongest and weakest subjects
-    let strongestSubject = "";
-    let weakestSubject = "";
-    
-    if (math == highest) strongestSubject = "Math";
-    else if (english == highest) strongestSubject = "English";
-    else if (science == highest) strongestSubject = "Science";
-    else if (history == highest) strongestSubject = "History";
-    else if (art == highest) strongestSubject = "Art";
-    
-    if (math == lowest) weakestSubject = "Math";
-    else if (english == lowest) weakestSubject = "English";
-    else if (science == lowest) weakestSubject = "Science";
-    else if (history == lowest) weakestSubject = "History";
-    else if (art == lowest) weakestSubject = "Art";
-    
-    // Generate recommendations
+    return {
+        highest: highest,
+        lowest: lowest,
+        strongestSubject: strongestSubject,
+        weakestSubject: weakestSubject
+    };
+}
+
+// Function to generate personalized recommendations based on scores
+function generateRecommendations(studentData, average) {
     let recommendations = [];
     
-    if (math < 70) {
+    // Subject-specific recommendations for low scores
+    if (studentData.math < 70) {
         recommendations.push("Consider extra math tutoring");
     }
-    if (english < 70) {
+    if (studentData.english < 70) {
         recommendations.push("Practice reading and writing exercises");
     }
-    if (science < 70) {
+    if (studentData.science < 70) {
         recommendations.push("Review science fundamentals");
     }
-    if (history < 70) {
+    if (studentData.history < 70) {
         recommendations.push("Study historical events and timelines");
     }
-    if (art < 70) {
+    if (studentData.art < 70) {
         recommendations.push("Practice creative exercises");
     }
     
+    // Overall performance recommendations
     if (average >= 90) {
         recommendations.push("Excellent work! Keep up the great performance!");
     } else if (average >= 80) {
@@ -99,24 +115,31 @@ function processStudentGrades() {
         recommendations.push("Significant improvement needed. Please meet with academic advisor.");
     }
     
-    // Display comprehensive report
+    return recommendations;
+}
+
+// Function to display the complete student grade report
+function displayReport(studentData, statistics, letterGrade, highLowScores, recommendations) {
     print("=== Student Grade Report ===");
-    print("Student: " + name);
+    print("Student: " + studentData.name);
     print("");
+    
     print("Individual Scores:");
-    print("Math: " + toString(math));
-    print("English: " + toString(english));
-    print("Science: " + toString(science));
-    print("History: " + toString(history));
-    print("Art: " + toString(art));
+    print("Math: " + toString(studentData.math));
+    print("English: " + toString(studentData.english));
+    print("Science: " + toString(studentData.science));
+    print("History: " + toString(studentData.history));
+    print("Art: " + toString(studentData.art));
     print("");
+    
     print("Summary:");
-    print("Total: " + toString(total));
-    print("Average: " + toString(average));
+    print("Total: " + toString(statistics.total));
+    print("Average: " + toString(statistics.average));
     print("Letter Grade: " + letterGrade);
-    print("Highest Score: " + toString(highest) + " (" + strongestSubject + ")");
-    print("Lowest Score: " + toString(lowest) + " (" + weakestSubject + ")");
+    print("Highest Score: " + toString(highLowScores.highest) + " (" + highLowScores.strongestSubject + ")");
+    print("Lowest Score: " + toString(highLowScores.lowest) + " (" + highLowScores.weakestSubject + ")");
     print("");
+    
     print("Recommendations:");
     let i = 0;
     while (i < recommendations.length) {
@@ -126,18 +149,45 @@ function processStudentGrades() {
     print("========================");
 }
 
+// Main function that orchestrates the grade processing workflow
+function processStudentGrades() {
+    // Step 1: Collect student input
+    let studentData = collectStudentInput();
+    
+    // Step 2: Validate input
+    if (!validateScores(studentData)) {
+        print("Error: All scores must be between 0 and 100");
+        return;
+    }
+    
+    // Step 3: Calculate statistics
+    let statistics = calculateStatistics(studentData);
+    
+    // Step 4: Determine letter grade
+    let letterGrade = determineLetterGrade(statistics.average);
+    
+    // Step 5: Find highest and lowest scores
+    let highLowScores = findHighLowScores(studentData);
+    
+    // Step 6: Generate recommendations
+    let recommendations = generateRecommendations(studentData, statistics.average);
+    
+    // Step 7: Display the complete report
+    displayReport(studentData, statistics, letterGrade, highLowScores, recommendations);
+}
+
 function main() {
     processStudentGrades();
 }
 
-// TODO: Break down processStudentGrades() into smaller functions:
-// TODO: - Function to collect student input
-// TODO: - Function to validate scores
-// TODO: - Function to calculate statistics
-// TODO: - Function to determine letter grade
-// TODO: - Function to find highest/lowest scores
-// TODO: - Function to generate recommendations
-// TODO: - Function to display the report
-// TODO: Each function should have a single, clear responsibility
+// ✓ COMPLETED: Broke down processStudentGrades() into smaller functions:
+// ✓ COMPLETED: - collectStudentInput() - Function to collect student input
+// ✓ COMPLETED: - validateScores() - Function to validate scores
+// ✓ COMPLETED: - calculateStatistics() - Function to calculate statistics
+// ✓ COMPLETED: - determineLetterGrade() - Function to determine letter grade
+// ✓ COMPLETED: - findHighLowScores() - Function to find highest/lowest scores
+// ✓ COMPLETED: - generateRecommendations() - Function to generate recommendations
+// ✓ COMPLETED: - displayReport() - Function to display the report
+// ✓ COMPLETED: Each function now has a single, clear responsibility
 
 main();

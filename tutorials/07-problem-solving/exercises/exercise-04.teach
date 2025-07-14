@@ -60,11 +60,128 @@
 // Orders processed: 1
 // Total sales: $26.05
 
-// TODO: Write your solution here
+// Main function implementing the restaurant order system
 function main() {
-    // Your code goes here
-    // Consider: menu system, order tracking, calculations
-    // Think about: price calculations, tax/tip, multiple orders
+    print("🍔 === Restaurant Order System === 🍔");
+    print("");
+    
+    // Initialize daily sales tracking
+    let dailyOrders = 0;
+    let dailySales = 0.0;
+    let processAnotherOrder = true;
+    
+    // Main order processing loop
+    while (processAnotherOrder) {
+        // Initialize order tracking for this customer
+        let orderItems = [];
+        let orderQuantities = [];
+        let orderPrices = [];
+        let subtotal = 0.0;
+        
+        print("=== MENU ===");
+        print("1. Burger - $8.99");
+        print("2. Pizza - $12.99");
+        print("3. Salad - $7.99");
+        print("4. Fries - $3.99");
+        print("5. Soda - $2.99");
+        print("6. Finish order");
+        print("");
+        
+        // Order taking loop
+        let ordering = true;
+        while (ordering) {
+            let choice = input("Select item (1-6): ");
+            
+            if (choice == "1") {
+                let quantity = toNumber(input("Quantity: "));
+                orderItems.push("Burger");
+                orderQuantities.push(quantity);
+                orderPrices.push(8.99);
+                print("Added: " + toString(quantity) + " × Burger");
+                print("");
+            } else if (choice == "2") {
+                let quantity = toNumber(input("Quantity: "));
+                orderItems.push("Pizza");
+                orderQuantities.push(quantity);
+                orderPrices.push(12.99);
+                print("Added: " + toString(quantity) + " × Pizza");
+                print("");
+            } else if (choice == "3") {
+                let quantity = toNumber(input("Quantity: "));
+                orderItems.push("Salad");
+                orderQuantities.push(quantity);
+                orderPrices.push(7.99);
+                print("Added: " + toString(quantity) + " × Salad");
+                print("");
+            } else if (choice == "4") {
+                let quantity = toNumber(input("Quantity: "));
+                orderItems.push("Fries");
+                orderQuantities.push(quantity);
+                orderPrices.push(3.99);
+                print("Added: " + toString(quantity) + " × Fries");
+                print("");
+            } else if (choice == "5") {
+                let quantity = toNumber(input("Quantity: "));
+                orderItems.push("Soda");
+                orderQuantities.push(quantity);
+                orderPrices.push(2.99);
+                print("Added: " + toString(quantity) + " × Soda");
+                print("");
+            } else if (choice == "6") {
+                ordering = false;
+            } else {
+                print("Invalid choice. Please select 1-6.");
+                print("");
+            }
+        }
+        
+        // Calculate order totals if items were ordered
+        if (orderItems.length > 0) {
+            print("=== ORDER SUMMARY ===");
+            
+            // Display items and calculate subtotal
+            let i = 0;
+            while (i < orderItems.length) {
+                let itemTotal = orderQuantities[i] * orderPrices[i];
+                subtotal = subtotal + itemTotal;
+                print(toString(orderQuantities[i]) + " × " + orderItems[i] + ": $" + toString(itemTotal));
+                i = i + 1;
+            }
+            
+            // Calculate tax and tip
+            let tax = subtotal * 0.08;       // 8% tax
+            let tip = subtotal * 0.15;       // 15% tip
+            let total = subtotal + tax + tip;
+            
+            // Display bill breakdown
+            print("Subtotal: $" + toString(subtotal));
+            print("Tax (8%): $" + toString(tax));
+            print("Tip (15%): $" + toString(tip));
+            print("TOTAL: $" + toString(total));
+            print("");
+            
+            // Update daily sales
+            dailyOrders = dailyOrders + 1;
+            dailySales = dailySales + total;
+        } else {
+            print("No items ordered.");
+            print("");
+        }
+        
+        // Ask if they want to process another order
+        let continueResponse = input("Process another order? (yes/no): ");
+        if (continueResponse == "no") {
+            processAnotherOrder = false;
+        }
+        print("");
+    }
+    
+    // Display daily sales summary
+    print("=== DAILY SALES ===");
+    print("Orders processed: " + toString(dailyOrders));
+    print("Total sales: $" + toString(dailySales));
+    print("");
+    print("Thank you for using our restaurant system!");
 }
 
 main();
