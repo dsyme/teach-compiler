@@ -14,8 +14,44 @@ function main() {
     print("🍽️ Welcome to the Student Café! 🍽️");
     print("");
     
-    // Your code goes here!
-    // Create a complete ordering experience
+    // Welcome the customer and ask for their name
+    print("What is your name?");
+    let customerName = input();
+    print("Nice to meet you, " + customerName + "!");
+    print("");
+    
+    // Show the menu
+    print("🍽️ MENU 🍽️");
+    print("1. Burger - $12.99");
+    print("2. Pizza - $14.99");
+    print("3. Salad - $9.99");
+    print("4. Sandwich - $8.99");
+    print("");
+    
+    // Ask what they want to order
+    print("What would you like to order?");
+    let mainOrder = input();
+    
+    // Ask if they want a drink
+    print("Would you like a drink? (yes/no)");
+    let wantsDrink = input();
+    
+    // Ask if they want dessert
+    print("Would you like dessert? (yes/no)");
+    let wantsDesert = input();
+    
+    // Show order summary
+    print("");
+    print("=== ORDER SUMMARY ===");
+    print("Customer: " + customerName);
+    print("Main item: " + mainOrder);
+    print("Drink: " + wantsDrink);
+    print("Dessert: " + wantsDesert);
+    print("");
+    
+    // Give estimated wait time
+    print("Your order will be ready in 15 minutes!");
+    print("");
     
     print("Thank you for visiting the Student Café!");
 }

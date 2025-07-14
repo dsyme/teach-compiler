@@ -35,11 +35,68 @@
 // Expense amount: $200
 // New budget: $1300
 
-// TODO: Write your solution here
+// Helper function to show the menu
+function showMenu() {
+    print("1. Add income");
+    print("2. Add expense");
+    print("3. View budget");
+    print("4. Quit");
+    print("Choice: ");
+}
+
+// Helper function to check budget status
+function checkBudgetStatus(budget) {
+    if (budget < 100) {
+        print("⚠️ WARNING: Budget is very low!");
+    } else if (budget < 500) {
+        print("💡 TIP: Consider reducing expenses.");
+    }
+}
+
+// Write your solution here
 function main() {
-    // Your code goes here
-    // Remember to use functions to organize your code
-    // Think about: menu system, input validation, calculations
+    print("=== Personal Budget Tracker ===");
+    print("Enter your starting budget: $");
+    let budget = toNumber(input());
+    
+    print("Starting budget: $" + toString(budget));
+    print("");
+    
+    let running = true;
+    
+    while (running) {
+        showMenu();
+        let choice = input();
+        
+        if (choice == "1") {
+            // Add income
+            print("Income amount: $");
+            let income = toNumber(input());
+            budget = budget + income;
+            print("New budget: $" + toString(budget));
+            print("");
+        } else if (choice == "2") {
+            // Add expense
+            print("Expense amount: $");
+            let expense = toNumber(input());
+            budget = budget - expense;
+            print("New budget: $" + toString(budget));
+            checkBudgetStatus(budget);
+            print("");
+        } else if (choice == "3") {
+            // View budget
+            print("Current budget: $" + toString(budget));
+            checkBudgetStatus(budget);
+            print("");
+        } else if (choice == "4") {
+            // Quit
+            running = false;
+            print("Thank you for using Budget Tracker!");
+        } else {
+            print("Invalid choice. Please try again.");
+            print("");
+        }
+    }
 }
 
 main();
