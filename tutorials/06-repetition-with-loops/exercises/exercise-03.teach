@@ -24,7 +24,22 @@
 
 // TODO: Write your solution here
 function main() {
-    // Your code goes here
+    print("Finding even numbers between 1 and 50:");
+    print("");
+    
+    let currentNumber = 1;
+    let evenCount = 0;
+    
+    while (currentNumber <= 50) {
+        if (currentNumber % 2 == 0) {
+            print(currentNumber);
+            evenCount = evenCount + 1;
+        }
+        currentNumber = currentNumber + 1;
+    }
+    
+    print("");
+    print("Found " + evenCount + " even numbers.");
 }
 
 main();

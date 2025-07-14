@@ -19,10 +19,56 @@ function main() {
     print("Let's create a unique story together!");
     print("");
     
-    // Your code goes here!
-    // Create your own original story template
-    // Make it creative and fun!
+    // Introduce the theme
+    print("We're going to create a story about a magical cooking adventure!");
+    print("I'll need some words from you to make this story special.");
+    print("");
     
+    // Get words from user
+    let noun1 = input("Enter a type of food: ");
+    let noun2 = input("Enter a kitchen utensil: ");
+    let adjective1 = input("Enter an adjective (describing word): ");
+    let adjective2 = input("Enter another adjective: ");
+    let verb1 = input("Enter a verb (action word): ");
+    let verb2 = input("Enter another verb: ");
+    let number = input("Enter a number: ");
+    let color = input("Enter a color: ");
+    
+    print("");
+    print("Great! Now let me tell you the story...");
+    print("");
+    
+    // Create the story
+    print("🍳 The Magical Cooking Adventure 🍳");
+    print("");
+    print("Once upon a time, there was a " + adjective1 + " chef who loved to cook " + noun1 + ".");
+    print("One day, they found a mysterious " + color + " " + noun2 + " in their kitchen.");
+    print("When they picked it up, something " + adjective2 + " happened!");
+    print("The " + noun2 + " started to glow, and the chef could suddenly " + verb1 + " like never before!");
+    print("They decided to " + verb2 + " with this magical tool for " + number + " hours straight.");
+    print("By the end of the day, they had created the most delicious " + noun1 + " in the entire kingdom!");
+    print("The chef became famous, and everyone wanted to learn the secret of the " + color + " " + noun2 + ".");
+    
+    print("");
+    print("The End!");
+    print("");
+    
+    // Ask about behind-the-scenes fact
+    let behindScenes = input("Would you like to hear a behind-the-scenes fact about your story? (yes/no): ");
+    
+    if (behindScenes == "yes") {
+        print("");
+        print("🎬 Behind the Scenes Fact:");
+        print("Did you know that the " + color + " " + noun2 + " was actually inspired by a real");
+        print("kitchen tool that belonged to a famous chef who could " + verb1 + " " + number + " different");
+        print("types of " + noun1 + " at the same time? The chef was known for being incredibly " + adjective1 + "!");
+        print("And the secret ingredient was always to " + verb2 + " with love and a " + adjective2 + " attitude!");
+    } else {
+        print("");
+        print("That's okay! Maybe next time we can explore more story secrets!");
+    }
+    
+    print("");
     print("Thanks for creating an amazing story!");
 }
 

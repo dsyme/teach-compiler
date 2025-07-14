@@ -46,9 +46,170 @@
 
 // TODO: Write your solution here
 function main() {
-    // Your code goes here
-    // Consider: How will you store multiple tasks?
-    // Think about: task storage, completion tracking, menu system
+    print("=== To-Do List Manager ===");
+    print("");
+    
+    // Task storage (simulating a list with individual variables)
+    let task1 = "";
+    let task2 = "";
+    let task3 = "";
+    let task4 = "";
+    let task5 = "";
+    
+    // Completion status for each task
+    let task1Complete = false;
+    let task2Complete = false;
+    let task3Complete = false;
+    let task4Complete = false;
+    let task5Complete = false;
+    
+    let taskCount = 0;
+    let running = true;
+    
+    while (running) {
+        print("=== To-Do List Manager ===");
+        print("1. Add task");
+        print("2. Mark task complete");
+        print("3. View all tasks");
+        print("4. Show summary");
+        print("5. Quit");
+        print("");
+        
+        let choice = input("Choice: ");
+        print("");
+        
+        if (choice == "1") {
+            // Add task
+            if (taskCount < 5) {
+                let newTask = input("Enter task: ");
+                taskCount = taskCount + 1;
+                
+                if (taskCount == 1) {
+                    task1 = newTask;
+                } else if (taskCount == 2) {
+                    task2 = newTask;
+                } else if (taskCount == 3) {
+                    task3 = newTask;
+                } else if (taskCount == 4) {
+                    task4 = newTask;
+                } else if (taskCount == 5) {
+                    task5 = newTask;
+                }
+                
+                print("Task added!");
+            } else {
+                print("Maximum of 5 tasks reached!");
+            }
+            
+        } else if (choice == "2") {
+            // Mark task complete
+            if (taskCount > 0) {
+                print("Which task number to mark complete (1-" + taskCount + ")?");
+                let taskNum = input("Task number: ");
+                
+                if (taskNum == "1" && taskCount >= 1) {
+                    task1Complete = true;
+                    print("Task 1 marked complete!");
+                } else if (taskNum == "2" && taskCount >= 2) {
+                    task2Complete = true;
+                    print("Task 2 marked complete!");
+                } else if (taskNum == "3" && taskCount >= 3) {
+                    task3Complete = true;
+                    print("Task 3 marked complete!");
+                } else if (taskNum == "4" && taskCount >= 4) {
+                    task4Complete = true;
+                    print("Task 4 marked complete!");
+                } else if (taskNum == "5" && taskCount >= 5) {
+                    task5Complete = true;
+                    print("Task 5 marked complete!");
+                } else {
+                    print("Invalid task number!");
+                }
+            } else {
+                print("No tasks to mark complete!");
+            }
+            
+        } else if (choice == "3") {
+            // View all tasks
+            print("=== All Tasks ===");
+            if (taskCount == 0) {
+                print("No tasks yet!");
+            } else {
+                if (taskCount >= 1) {
+                    if (task1Complete) {
+                        print("1. [X] " + task1);
+                    } else {
+                        print("1. [ ] " + task1);
+                    }
+                }
+                if (taskCount >= 2) {
+                    if (task2Complete) {
+                        print("2. [X] " + task2);
+                    } else {
+                        print("2. [ ] " + task2);
+                    }
+                }
+                if (taskCount >= 3) {
+                    if (task3Complete) {
+                        print("3. [X] " + task3);
+                    } else {
+                        print("3. [ ] " + task3);
+                    }
+                }
+                if (taskCount >= 4) {
+                    if (task4Complete) {
+                        print("4. [X] " + task4);
+                    } else {
+                        print("4. [ ] " + task4);
+                    }
+                }
+                if (taskCount >= 5) {
+                    if (task5Complete) {
+                        print("5. [X] " + task5);
+                    } else {
+                        print("5. [ ] " + task5);
+                    }
+                }
+            }
+            
+        } else if (choice == "4") {
+            // Show summary
+            print("=== Summary ===");
+            let completed = 0;
+            
+            if (taskCount >= 1 && task1Complete) {
+                completed = completed + 1;
+            }
+            if (taskCount >= 2 && task2Complete) {
+                completed = completed + 1;
+            }
+            if (taskCount >= 3 && task3Complete) {
+                completed = completed + 1;
+            }
+            if (taskCount >= 4 && task4Complete) {
+                completed = completed + 1;
+            }
+            if (taskCount >= 5 && task5Complete) {
+                completed = completed + 1;
+            }
+            
+            let remaining = taskCount - completed;
+            
+            print("Total tasks: " + taskCount);
+            print("Completed: " + completed);
+            print("Remaining: " + remaining);
+            
+        } else if (choice == "5") {
+            // Quit
+            print("Thanks for using the To-Do List Manager!");
+            running = false;
+            
+        } else {
+            print("Invalid choice! Please try again.");
+        }
+        
+        print("");
+    }
 }
 
 main();
