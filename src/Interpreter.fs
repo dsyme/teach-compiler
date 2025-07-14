@@ -249,6 +249,42 @@ let setupBuiltins () =
                     )
                 )
 
+    builtinFunctions.["contains"] <-
+        fun args ->
+            match args with
+            | [ String s; String substring ] -> Ok(Boolean(s.Contains(substring)))
+            | _ ->
+                Error(
+                    InvalidArguments(
+                        "contains",
+                        "The contains function needs exactly two text strings. Try: contains(\"hello world\", \"world\") to get true"
+                    )
+                )
+
+    builtinFunctions.["startsWith"] <-
+        fun args ->
+            match args with
+            | [ String s; String prefix ] -> Ok(Boolean(s.StartsWith(prefix)))
+            | _ ->
+                Error(
+                    InvalidArguments(
+                        "startsWith",
+                        "The startsWith function needs exactly two text strings. Try: startsWith(\"hello\", \"he\") to get true"
+                    )
+                )
+
+    builtinFunctions.["endsWith"] <-
+        fun args ->
+            match args with
+            | [ String s; String suffix ] -> Ok(Boolean(s.EndsWith(suffix)))
+            | _ ->
+                Error(
+                    InvalidArguments(
+                        "endsWith",
+                        "The endsWith function needs exactly two text strings. Try: endsWith(\"hello\", \"lo\") to get true"
+                    )
+                )
+
     // Type conversion functions
     builtinFunctions.["toString"] <-
         fun args ->
@@ -316,6 +352,71 @@ let setupBuiltins () =
                     InvalidArguments(
                         "toBoolean",
                         "The toBoolean function needs exactly one string, number, or boolean. Try: toBoolean(\"true\") or toBoolean(1)"
+                    )
+                )
+
+    // Array functions
+    builtinFunctions.["push"] <-
+        fun args ->
+            match args with
+            | [ Array elements; value ] -> Ok(Array(elements @ [value]))
+            | _ ->
+                Error(
+                    InvalidArguments(
+                        "push",
+                        "The push function needs an array and a value to add. Try: push([1, 2], 3) to get [1, 2, 3]"
+                    )
+                )
+
+    builtinFunctions.["pop"] <-
+        fun args ->
+            match args with
+            | [ Array elements ] ->
+                match List.rev elements with
+                | [] -> Error(InvalidOperation "Cannot pop from empty array")
+                | last :: rest -> Ok(Array(List.rev rest))
+            | _ ->
+                Error(
+                    InvalidArguments(
+                        "pop",
+                        "The pop function needs exactly one array. Try: pop([1, 2, 3]) to get [1, 2]"
+                    )
+                )
+
+    builtinFunctions.["slice"] <-
+        fun args ->
+            match args with
+            | [ Array elements; Number start; Number length ] ->
+                let startInt = int start
+                let lengthInt = int length
+                let arrayLength = List.length elements
+                
+                if startInt >= 0 && startInt < arrayLength && lengthInt >= 0 && startInt + lengthInt <= arrayLength then
+                    let sliced = elements |> List.skip startInt |> List.take lengthInt
+                    Ok(Array(sliced))
+                else
+                    Error(
+                        IndexOutOfRange(
+                            sprintf "slice: start position %d or length %d is out of bounds for array of length %d" startInt lengthInt arrayLength
+                        )
+                    )
+            | _ ->
+                Error(
+                    InvalidArguments(
+                        "slice",
+                        "The slice function needs an array, start position, and length. Try: slice([1, 2, 3, 4], 1, 2) to get [2, 3]"
+                    )
+                )
+
+    builtinFunctions.["arrayLength"] <-
+        fun args ->
+            match args with
+            | [ Array elements ] -> Ok(Number(float (List.length elements)))
+            | _ ->
+                Error(
+                    InvalidArguments(
+                        "arrayLength",
+                        "The arrayLength function needs exactly one array. Try: arrayLength([1, 2, 3]) to get 3"
                     )
                 )
 
@@ -389,6 +490,18 @@ let rec evaluateExpression (env: Environment) (expr: Expression) : Result<Value,
         match evaluateElements [] elements with
         | Ok values -> Ok(Array(values))
         | Error err -> Error err
+    | ArrayIndex(arrayExpr, indexExpr) ->
+        match evaluateExpression env arrayExpr, evaluateExpression env indexExpr with
+        | Ok(Array elements), Ok(Number index) ->
+            let idx = int index
+            if idx >= 0 && idx < List.length elements then
+                Ok(List.item idx elements)
+            else
+                Error(IndexOutOfRange(sprintf "Array index %d is out of bounds for array of length %d" idx (List.length elements)))
+        | Ok(Array _), Ok(_) -> Error(TypeError "Array index must be a number")
+        | Ok(_), Ok(_) -> Error(TypeError "Only arrays can be indexed")
+        | Error err, _ -> Error err
+        | _, Error err -> Error err
     | FunctionCall(name, args) ->
         if builtinFunctions.ContainsKey(name) then
             match args |> List.map (evaluateExpression env) with
@@ -471,6 +584,26 @@ and executeStatement (env: Environment) (stmt: Statement) : Result<Value option,
             env.[name] <- value
             Ok None
         | Error err -> Error err
+    | ArrayAssignment(arrayExpr, indexExpr, valueExpr) ->
+        match arrayExpr with
+        | Identifier name ->
+            if env.ContainsKey(name) then
+                match env.[name], evaluateExpression env indexExpr, evaluateExpression env valueExpr with
+                | Array elements, Ok(Number index), Ok(value) ->
+                    let idx = int index
+                    if idx >= 0 && idx < List.length elements then
+                        let newElements = List.mapi (fun i elem -> if i = idx then value else elem) elements
+                        env.[name] <- Array(newElements)
+                        Ok None
+                    else
+                        Error(IndexOutOfRange(sprintf "Array index %d is out of bounds for array of length %d" idx (List.length elements)))
+                | Array _, Ok(_), Ok(_) -> Error(TypeError "Array index must be a number")
+                | Array _, Error err, _ -> Error err
+                | Array _, _, Error err -> Error err
+                | _, _, _ -> Error(TypeError "Only arrays can be indexed for assignment")
+            else
+                Error(UndefinedVariable(name, None))
+        | _ -> Error(InvalidOperation "Array assignment target must be a variable")
     | LetDeclaration(name, expr) ->
         match evaluateExpression env expr with
         | Ok value ->

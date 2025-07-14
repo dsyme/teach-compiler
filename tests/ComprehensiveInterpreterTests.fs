@@ -380,3 +380,147 @@ let ``interpret function without explicit return`` () =
     match result with
     | Ok value -> value |> should equal None
     | Error err -> failwithf "Test failed: %A" err
+
+// v1.1.0 Array Features Tests
+
+[<Fact>]
+let ``interpret array indexing`` () =
+    let program = [
+        VarDeclaration ("arr", ArrayLiteral [NumberLiteral 1.0; NumberLiteral 2.0; NumberLiteral 3.0]);
+        Expression (FunctionCall ("print", [ArrayIndex (Identifier "arr", NumberLiteral 0.0)]))
+    ]
+    let result = interpret program
+    
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
+
+[<Fact>]
+let ``interpret array assignment`` () =
+    let program = [
+        VarDeclaration ("arr", ArrayLiteral [NumberLiteral 1.0; NumberLiteral 2.0; NumberLiteral 3.0]);
+        ArrayAssignment (Identifier "arr", NumberLiteral 1.0, NumberLiteral 10.0);
+        Expression (FunctionCall ("print", [ArrayIndex (Identifier "arr", NumberLiteral 1.0)]))
+    ]
+    let result = interpret program
+    
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
+
+[<Fact>]
+let ``interpret array push function`` () =
+    let program = [
+        VarDeclaration ("arr", ArrayLiteral [NumberLiteral 1.0; NumberLiteral 2.0]);
+        VarDeclaration ("newArr", FunctionCall ("push", [Identifier "arr"; NumberLiteral 3.0]));
+        Expression (FunctionCall ("print", [FunctionCall ("arrayLength", [Identifier "newArr"])]))
+    ]
+    let result = interpret program
+    
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
+
+[<Fact>]
+let ``interpret array pop function`` () =
+    let program = [
+        VarDeclaration ("arr", ArrayLiteral [NumberLiteral 1.0; NumberLiteral 2.0; NumberLiteral 3.0]);
+        VarDeclaration ("newArr", FunctionCall ("pop", [Identifier "arr"]));
+        Expression (FunctionCall ("print", [FunctionCall ("arrayLength", [Identifier "newArr"])]))
+    ]
+    let result = interpret program
+    
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
+
+[<Fact>]
+let ``interpret array slice function`` () =
+    let program = [
+        VarDeclaration ("arr", ArrayLiteral [NumberLiteral 1.0; NumberLiteral 2.0; NumberLiteral 3.0; NumberLiteral 4.0]);
+        VarDeclaration ("sliced", FunctionCall ("slice", [Identifier "arr"; NumberLiteral 1.0; NumberLiteral 2.0]));
+        Expression (FunctionCall ("print", [FunctionCall ("arrayLength", [Identifier "sliced"])]))
+    ]
+    let result = interpret program
+    
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
+
+[<Fact>]
+let ``interpret array length function`` () =
+    let program = [
+        VarDeclaration ("arr", ArrayLiteral [NumberLiteral 1.0; NumberLiteral 2.0; NumberLiteral 3.0]);
+        Expression (FunctionCall ("print", [FunctionCall ("arrayLength", [Identifier "arr"])]))
+    ]
+    let result = interpret program
+    
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
+
+// v1.1.0 String Features Tests
+
+[<Fact>]
+let ``interpret string contains function`` () =
+    let program = [
+        VarDeclaration ("text", StringLiteral "Hello, World!");
+        Expression (FunctionCall ("print", [FunctionCall ("contains", [Identifier "text"; StringLiteral "World"])]))
+    ]
+    let result = interpret program
+    
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
+
+[<Fact>]
+let ``interpret string startsWith function`` () =
+    let program = [
+        VarDeclaration ("text", StringLiteral "Hello, World!");
+        Expression (FunctionCall ("print", [FunctionCall ("startsWith", [Identifier "text"; StringLiteral "Hello"])]))
+    ]
+    let result = interpret program
+    
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
+
+[<Fact>]
+let ``interpret string endsWith function`` () =
+    let program = [
+        VarDeclaration ("text", StringLiteral "Hello, World!");
+        Expression (FunctionCall ("print", [FunctionCall ("endsWith", [Identifier "text"; StringLiteral "!"])]))
+    ]
+    let result = interpret program
+    
+    match result with
+    | Ok value -> value |> should equal None
+    | Error err -> failwithf "Test failed: %A" err
+
+// Error handling tests for new features
+
+[<Fact>]
+let ``interpret array index out of bounds`` () =
+    let program = [
+        VarDeclaration ("arr", ArrayLiteral [NumberLiteral 1.0; NumberLiteral 2.0]);
+        Expression (ArrayIndex (Identifier "arr", NumberLiteral 5.0))
+    ]
+    let result = interpret program
+    
+    match result with
+    | Ok _ -> failwith "Expected error for out of bounds access"
+    | Error (IndexOutOfRange _) -> ()
+    | Error err -> failwithf "Unexpected error: %A" err
+
+[<Fact>]
+let ``interpret array pop empty array`` () =
+    let program = [
+        VarDeclaration ("arr", ArrayLiteral []);
+        Expression (FunctionCall ("pop", [Identifier "arr"]))
+    ]
+    let result = interpret program
+    
+    match result with
+    | Ok _ -> failwith "Expected error for pop on empty array"
+    | Error (InvalidOperation _) -> ()
+    | Error err -> failwithf "Unexpected error: %A" err

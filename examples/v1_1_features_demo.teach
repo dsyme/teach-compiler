@@ -1,0 +1,51 @@
+// Teach v1.1.0 Features Demo
+// This demonstrates the new array and string functionality
+
+function main() {
+    // Array indexing and modification
+    let arr = [1, 2, 3, 4, 5];
+    print("Original array:");
+    print(arr);
+    
+    print("First element (arr[0]):");
+    print(arr[0]);
+    
+    print("Modifying second element (arr[1] = 10):");
+    arr[1] = 10;
+    print(arr);
+    
+    // Array methods
+    print("Array length:");
+    print(arrayLength(arr));
+    
+    print("Push element 6:");
+    let arr2 = push(arr, 6);
+    print(arr2);
+    
+    print("Pop last element:");
+    let arr3 = pop(arr2);
+    print(arr3);
+    
+    print("Slice from index 1, length 3:");
+    let arr4 = slice(arr2, 1, 3);
+    print(arr4);
+    
+    // String methods
+    let text = "Hello, World!";
+    print("Original text:");
+    print(text);
+    
+    print("Contains 'World':");
+    print(contains(text, "World"));
+    
+    print("Starts with 'Hello':");
+    print(startsWith(text, "Hello"));
+    
+    print("Ends with '!':");
+    print(endsWith(text, "!"));
+    
+    print("Contains 'xyz':");
+    print(contains(text, "xyz"));
+}
+
+main();
