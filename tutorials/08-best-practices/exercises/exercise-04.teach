@@ -1,6 +1,8 @@
 // Exercise 4: Code Review and Cleanup
 // Review this code and identify at least 8 improvements that could be made
 
+// === ORIGINAL CODE (with issues) ===
+/*
 function thing(a,b,c) {
 let x=a+b+c;
 if(x>100){
@@ -60,30 +62,243 @@ if(numbers[i]<min)min=numbers[i];
 let avg=sum/count;
 return{sum:sum,avg:avg,max:max,min:min,count:count};
 }
+*/
 
-function main(){
-let arr=[1,2,3,4,5];
-thing(10,20,30);
-let result=calc(arr);
-print("Result: "+result);
-let processed=process(arr);
-print("Processed: "+processed);
-let valid=validate("test");
-print("Valid: "+valid);
-let analysis=analyze(arr);
-print("Analysis: "+analysis.avg);
+// === IMPROVED CODE (fixes applied) ===
+
+// Constants for better maintainability
+let HIGH_THRESHOLD = 100;
+let MAX_STRING_LENGTH = 50;
+
+// Calculate sum of three numbers and categorize the result
+// Demonstrates proper separation of concerns
+function calculateSumAndCategorize(firstNumber, secondNumber, thirdNumber) {
+    // Input validation
+    if (firstNumber == null || secondNumber == null || thirdNumber == null) {
+        print("Error: All numbers must be provided");
+        return;
+    }
+    
+    let totalSum = firstNumber + secondNumber + thirdNumber;
+    let category = categorizeValue(totalSum);
+    let averageValue = calculateAverage(totalSum, 3);
+    
+    print("Sum category: " + category);
+    print("Average value: " + toString(averageValue));
 }
 
-// TODO: Identify and fix the following issues:
-// TODO: 1. Poor function names
-// TODO: 2. Poor variable names
-// TODO: 3. Inconsistent formatting and spacing
-// TODO: 4. Missing comments
-// TODO: 5. Unclear logic
-// TODO: 6. No input validation
-// TODO: 7. Magic numbers without explanation
-// TODO: 8. Inconsistent coding style
-// TODO: 9. Functions doing too many things
-// TODO: 10. Hard to read conditional statements
+// Separate function for categorization logic
+function categorizeValue(value) {
+    if (value > HIGH_THRESHOLD) {
+        return "high";
+    } else {
+        return "low";
+    }
+}
+
+// Calculate average of a sum divided by count
+function calculateAverage(sum, count) {
+    if (count == 0) {
+        print("Error: Cannot divide by zero");
+        return 0;
+    }
+    return sum / count;
+}
+
+// Calculate the sum of all positive numbers in an array
+function calculatePositiveSum(numberArray) {
+    // Input validation
+    if (numberArray == null || numberArray.length == 0) {
+        print("Error: Array cannot be empty or null");
+        return 0;
+    }
+    
+    let positiveSum = 0;
+    let arrayLength = numberArray.length;
+    
+    for (let index = 0; index < arrayLength; index++) {
+        let currentNumber = numberArray[index];
+        if (isPositiveNumber(currentNumber)) {
+            positiveSum = positiveSum + currentNumber;
+        }
+    }
+    
+    return positiveSum;
+}
+
+// Helper function to check if a number is positive
+function isPositiveNumber(number) {
+    return number > 0;
+}
+
+// Process array by doubling even numbers and keeping odd numbers unchanged
+function processNumberArray(inputArray) {
+    // Input validation
+    if (inputArray == null) {
+        print("Error: Input array cannot be null");
+        return [];
+    }
+    
+    let processedArray = [];
+    let index = 0;
+    let arrayLength = inputArray.length;
+    
+    while (index < arrayLength) {
+        let currentNumber = inputArray[index];
+        let processedNumber = processIndividualNumber(currentNumber);
+        processedArray.push(processedNumber);
+        index = index + 1;
+    }
+    
+    return processedArray;
+}
+
+// Separate function for processing individual numbers
+function processIndividualNumber(number) {
+    if (isEvenNumber(number)) {
+        return number * 2;  // Double even numbers
+    } else {
+        return number;      // Keep odd numbers unchanged
+    }
+}
+
+// Helper function to check if a number is even
+function isEvenNumber(number) {
+    return number % 2 == 0;
+}
+
+// Validate string input with comprehensive checks
+function validateStringInput(inputString) {
+    // Check for null or undefined
+    if (inputString == null) {
+        return false;
+    }
+    
+    // Check for empty string
+    if (inputString == "") {
+        return false;
+    }
+    
+    // Check length constraint
+    if (inputString.length > MAX_STRING_LENGTH) {
+        return false;
+    }
+    
+    return true;
+}
+
+// Perform comprehensive statistical analysis on a number array
+function analyzeNumberArray(numberArray) {
+    // Input validation
+    if (numberArray == null || numberArray.length == 0) {
+        print("Error: Cannot analyze empty or null array");
+        return null;
+    }
+    
+    // Initialize statistics
+    let arrayLength = numberArray.length;
+    let sum = calculateArraySum(numberArray);
+    let average = calculateAverage(sum, arrayLength);
+    let maximum = findMaximumValue(numberArray);
+    let minimum = findMinimumValue(numberArray);
+    
+    // Return comprehensive statistics object
+    return {
+        sum: sum,
+        average: average,
+        maximum: maximum,
+        minimum: minimum,
+        count: arrayLength
+    };
+}
+
+// Calculate sum of all numbers in array
+function calculateArraySum(numberArray) {
+    let sum = 0;
+    let arrayLength = numberArray.length;
+    
+    for (let index = 0; index < arrayLength; index++) {
+        sum = sum + numberArray[index];
+    }
+    
+    return sum;
+}
+
+// Find maximum value in array
+function findMaximumValue(numberArray) {
+    let maximum = numberArray[0];
+    let arrayLength = numberArray.length;
+    
+    for (let index = 1; index < arrayLength; index++) {
+        let currentNumber = numberArray[index];
+        if (currentNumber > maximum) {
+            maximum = currentNumber;
+        }
+    }
+    
+    return maximum;
+}
+
+// Find minimum value in array
+function findMinimumValue(numberArray) {
+    let minimum = numberArray[0];
+    let arrayLength = numberArray.length;
+    
+    for (let index = 1; index < arrayLength; index++) {
+        let currentNumber = numberArray[index];
+        if (currentNumber < minimum) {
+            minimum = currentNumber;
+        }
+    }
+    
+    return minimum;
+}
+
+// Main function demonstrating the improved code
+function main() {
+    print("=== Code Review and Cleanup Demonstration ===");
+    
+    // Test data
+    let testNumbers = [1, 2, 3, 4, 5];
+    let testString = "test";
+    
+    // Demonstrate improved functions
+    print("\n1. Testing sum categorization:");
+    calculateSumAndCategorize(10, 20, 30);
+    
+    print("\n2. Testing positive sum calculation:");
+    let positiveSum = calculatePositiveSum(testNumbers);
+    print("Positive sum result: " + toString(positiveSum));
+    
+    print("\n3. Testing array processing:");
+    let processedNumbers = processNumberArray(testNumbers);
+    print("Processed array: " + toString(processedNumbers));
+    
+    print("\n4. Testing string validation:");
+    let isValidString = validateStringInput(testString);
+    print("String validation result: " + toString(isValidString));
+    
+    print("\n5. Testing statistical analysis:");
+    let statistics = analyzeNumberArray(testNumbers);
+    if (statistics != null) {
+        print("Average: " + toString(statistics.average));
+        print("Maximum: " + toString(statistics.maximum));
+        print("Minimum: " + toString(statistics.minimum));
+        print("Sum: " + toString(statistics.sum));
+        print("Count: " + toString(statistics.count));
+    }
+}
+
+// === ISSUES FIXED ===
+// ✓ 1. Poor function names → Descriptive, action-oriented names
+// ✓ 2. Poor variable names → Clear, meaningful variable names
+// ✓ 3. Inconsistent formatting → Consistent spacing and indentation
+// ✓ 4. Missing comments → Comprehensive documentation added
+// ✓ 5. Unclear logic → Logic separated into focused functions
+// ✓ 6. No input validation → Robust validation added throughout
+// ✓ 7. Magic numbers → Constants defined and explained
+// ✓ 8. Inconsistent coding style → Uniform style applied
+// ✓ 9. Functions doing too many things → Single responsibility principle
+// ✓ 10. Hard to read conditionals → Clear, well-spaced conditions
 
 main();
