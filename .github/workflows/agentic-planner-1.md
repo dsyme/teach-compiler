@@ -2,7 +2,7 @@
 on:
   schedule:
     # Every 30 minutes, starting top of the hour
-    - cron: "0/30 disabled"
+    - cron: "0/30 * * * *"
   workflow_dispatch:
 
 permissions:
