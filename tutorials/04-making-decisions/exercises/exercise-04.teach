@@ -1,7 +1,6 @@
 // Exercise 4: Logical Operators
 // Practice using &&, ||, and ! operators
 
-// TODO: Complete the following exercises by filling in the missing code
 
 function main() {
     print("=== Exercise 4: Logical Operators ===");

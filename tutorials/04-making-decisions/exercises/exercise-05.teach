@@ -1,7 +1,6 @@
 // Exercise 5: Challenge Problems
 // Combine all concepts to solve complex problems
 
-// TODO: Complete the following exercises by filling in the missing code
 
 function main() {
     print("=== Exercise 5: Challenge Problems ===");
@@ -13,11 +12,22 @@ function main() {
     let num2 = 5;
     let operation = "+";
     
-    // TODO: Write if/else if statements to perform the operation:
-    // "+": addition, "-": subtraction, "*": multiplication, "/": division
-    // For division, check if num2 is not 0 to avoid division by zero
-    // Print the result or an error message
-    // Your code here:
+    // Perform calculator operations with error checking
+    if (operation == "+") {
+        print("Result: " + toString(num1 + num2));
+    } else if (operation == "-") {
+        print("Result: " + toString(num1 - num2));
+    } else if (operation == "*") {
+        print("Result: " + toString(num1 * num2));
+    } else if (operation == "/") {
+        if (num2 != 0) {
+            print("Result: " + toString(num1 / num2));
+        } else {
+            print("Error: Division by zero!");
+        }
+    } else {
+        print("Error: Invalid operation!");
+    }
     
     print("");
     
@@ -26,10 +36,19 @@ function main() {
     let weight = 70; // kg
     let height = 1.75; // meters
     
-    // TODO: Calculate BMI = weight / (height * height)
-    // Then use if/else if to categorize:
-    // < 18.5: Underweight, 18.5-24.9: Normal, 25-29.9: Overweight, >= 30: Obese
-    // Your code here:
+    // Calculate BMI and categorize
+    let bmi = weight / (height * height);
+    print("BMI: " + toString(bmi));
+    
+    if (bmi < 18.5) {
+        print("Underweight");
+    } else if (bmi < 25) {
+        print("Normal");
+    } else if (bmi < 30) {
+        print("Overweight");
+    } else {
+        print("Obese");
+    }
     
     print("");
     
@@ -37,10 +56,22 @@ function main() {
     print("Exercise 5c: Tax Calculator");
     let income = 55000;
     
-    // TODO: Calculate tax based on income brackets:
-    // 0-20000: 0%, 20001-50000: 10%, 50001-100000: 20%, 100001+: 30%
-    // Print the tax amount and net income
-    // Your code here:
+    // Calculate tax based on income brackets
+    let tax = 0;
+    
+    if (income <= 20000) {
+        tax = 0;
+    } else if (income <= 50000) {
+        tax = (income - 20000) * 0.10;
+    } else if (income <= 100000) {
+        tax = 3000 + (income - 50000) * 0.20; // 30000 * 0.10 = 3000
+    } else {
+        tax = 13000 + (income - 100000) * 0.30; // 3000 + 50000 * 0.20 = 13000
+    }
+    
+    let netIncome = income - tax;
+    print("Tax: $" + toString(tax));
+    print("Net Income: $" + toString(netIncome));
     
     print("");
     
@@ -51,13 +82,24 @@ function main() {
     let isLocked = false;
     let attempts = 2;
     
-    // TODO: Write a nested if statement that:
-    // - First checks if account is not locked
-    // - Then checks if username is "admin" or "user"
-    // - Then checks if password is correct ("password123" for admin, "userpass" for user)
-    // - If attempts >= 3, account should be locked
-    // Print appropriate messages for each case
-    // Your code here:
+    // Nested login validation
+    if (!isLocked) {
+        if (username == "admin" || username == "user") {
+            if ((username == "admin" && password == "password123") || 
+                (username == "user" && password == "userpass")) {
+                print("Login successful!");
+            } else {
+                print("Incorrect password!");
+                if (attempts >= 3) {
+                    print("Account locked due to too many attempts!");
+                }
+            }
+        } else {
+            print("Invalid username!");
+        }
+    } else {
+        print("Account is locked!");
+    }
     
     print("");
     
@@ -68,13 +110,40 @@ function main() {
     let lives = 2;
     let hasSpecialItem = true;
     
-    // TODO: Calculate final score based on:
-    // - Start with base score
-    // - Add timeBonus if lives > 0
-    // - Double the score if hasSpecialItem is true
-    // - Add bonus based on lives: 3 lives = +2000, 2 lives = +1000, 1 life = +500
-    // Then determine rank: >= 15000: S, >= 10000: A, >= 5000: B, < 5000: C
-    // Your code here:
+    // Calculate final score with bonuses
+    let finalScore = score;
+    
+    // Add time bonus if lives > 0
+    if (lives > 0) {
+        finalScore = finalScore + timeBonus;
+    }
+    
+    // Double if has special item
+    if (hasSpecialItem) {
+        finalScore = finalScore * 2;
+    }
+    
+    // Add life bonus
+    if (lives == 3) {
+        finalScore = finalScore + 2000;
+    } else if (lives == 2) {
+        finalScore = finalScore + 1000;
+    } else if (lives == 1) {
+        finalScore = finalScore + 500;
+    }
+    
+    print("Final Score: " + toString(finalScore));
+    
+    // Determine rank
+    if (finalScore >= 15000) {
+        print("Rank: S");
+    } else if (finalScore >= 10000) {
+        print("Rank: A");
+    } else if (finalScore >= 5000) {
+        print("Rank: B");
+    } else {
+        print("Rank: C");
+    }
     
     print("");
     print("Exercise 5 complete!");

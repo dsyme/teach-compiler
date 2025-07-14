@@ -1,7 +1,6 @@
 // Exercise 1: Basic If Statements
 // Practice using simple if statements to make decisions
 
-// TODO: Complete the following exercises by filling in the missing code
 
 function main() {
     print("=== Exercise 1: Basic If Statements ===");
@@ -11,8 +10,10 @@ function main() {
     print("Exercise 1a: Age Checker");
     let age = 22;
     
-    // TODO: Write an if statement that prints "You can vote!" if age is 18 or older
-    // Your code here:
+    // Check if age is 18 or older
+    if (age >= 18) {
+        print("You can vote!");
+    }
     
     print("");
     
@@ -20,8 +21,10 @@ function main() {
     print("Exercise 1b: Temperature Check");
     let temperature = 32;
     
-    // TODO: Write an if statement that prints "It's hot!" if temperature is over 30
-    // Your code here:
+    // Check if temperature is over 30
+    if (temperature > 30) {
+        print("It's hot!");
+    }
     
     print("");
     
@@ -29,8 +32,10 @@ function main() {
     print("Exercise 1c: Name Recognition");
     let userName = "Sarah";
     
-    // TODO: Write an if statement that prints "Hello, Sarah!" if userName is "Sarah"
-    // Your code here:
+    // Check if userName is "Sarah"
+    if (userName == "Sarah") {
+        print("Hello, Sarah!");
+    }
     
     print("");
     
@@ -38,8 +43,10 @@ function main() {
     print("Exercise 1d: Boolean Condition");
     let isStudent = true;
     
-    // TODO: Write an if statement that prints "Student discount applied!" if isStudent is true
-    // Your code here:
+    // Check if isStudent is true
+    if (isStudent) {
+        print("Student discount applied!");
+    }
     
     print("");
     
@@ -47,8 +54,10 @@ function main() {
     print("Exercise 1e: Negative Number Check");
     let number = -5;
     
-    // TODO: Write an if statement that prints "Number is negative" if number is less than 0
-    // Your code here:
+    // Check if number is less than 0
+    if (number < 0) {
+        print("Number is negative");
+    }
     
     print("");
     print("Exercise 1 complete!");
