@@ -5,10 +5,9 @@
 
 function main() {
     // Add your three print statements here
-    // Example:
-    // print("I love eating pizza!");
-    // print("My favorite hobby is drawing.");
-    // print("I enjoy listening to music.");
+    print("I love eating pizza!");
+    print("My favorite hobby is drawing.");
+    print("I enjoy listening to music.");
 }
 
 main();

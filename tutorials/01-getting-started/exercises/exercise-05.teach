@@ -4,10 +4,13 @@
 // - What the function does
 // - What each print statement does
 
+// This program displays welcome messages to introduce the Teach programming language
+
 function showMessages() {
-    print("Welcome to Teach!");
-    print("This is your second line.");
-    print("Programming is fun!");
+    // This function displays three welcome messages to the user
+    print("Welcome to Teach!");        // Welcomes the user to the Teach language
+    print("This is your second line."); // Shows a simple second message
+    print("Programming is fun!");       // Encourages learning programming
 }
 
 showMessages();
