@@ -14,15 +14,84 @@ function main() {
     print("🗡️ Welcome to the Interactive Adventure! 🗡️");
     print("");
     
-    // Your code goes here!
-    // Create an engaging story with meaningful choices
-    // Suggestion: Adventure themes could be:
-    // - Fantasy quest with dragons and treasure
-    // - Space exploration with alien encounters  
-    // - Mystery solving in a haunted house
-    // - Time travel adventure
-    // - Underwater exploration
+    // Get player name
+    let playerName = input("What is your name, brave adventurer? ");
+    print("Welcome, " + playerName + "! Your quest begins now...");
+    print("");
     
+    // Set up adventure scenario
+    print("You find yourself standing at the edge of a mysterious forest.");
+    print("Ancient legends speak of a magical crystal hidden deep within.");
+    print("The crystal is said to grant one wish to whoever finds it.");
+    print("");
+    
+    // First choice point
+    print("You see three paths ahead:");
+    print("1. A bright path through sunny meadows");
+    print("2. A dark path through twisted trees");
+    print("3. A narrow path along a babbling brook");
+    let choice1 = input("Which path do you choose? (1, 2, or 3): ");
+    print("");
+    
+    if (choice1 == "1") {
+        print("You walk through the sunny meadows and encounter a friendly fairy!");
+        print("The fairy offers you a magical map to the crystal.");
+        let acceptMap = input("Do you accept the map? (yes/no): ");
+        
+        if (acceptMap == "yes") {
+            print("The fairy gives you a glowing map! It shows the crystal is near a waterfall.");
+            print("You follow the map and easily find the crystal!");
+            print("Congratulations, " + playerName + "! You won the crystal with kindness!");
+        } else {
+            print("You politely decline. The fairy smiles and gives you a blessing instead.");
+            print("With the fairy's blessing, you feel more confident and find the crystal through determination!");
+            print("Well done, " + playerName + "! Your independence paid off!");
+        }
+    } else if (choice1 == "2") {
+        print("You venture into the dark forest and hear mysterious whispers...");
+        print("A voice asks: 'Answer my riddle to pass safely!'");
+        print("'I am taken from a mine, and shut up in a wooden case,");
+        print("from which I am never released, and yet I am used by almost everyone. What am I?'");
+        let riddle = input("Your answer: ");
+        
+        if (riddle == "pencil" || riddle == "a pencil") {
+            print("Correct! The forest spirits are impressed with your wisdom!");
+            print("They reveal a secret passage that leads directly to the crystal!");
+            print("Amazing work, " + playerName + "! Your intelligence saved the day!");
+        } else {
+            print("The spirits laugh gently. 'Not quite, but we admire your courage!'");
+            print("They give you a hint: 'Follow the sound of singing birds.'");
+            print("You follow the hint and discover the crystal near a bird's nest!");
+            print("Great job, " + playerName + "! Sometimes the journey teaches us more than the destination!");
+        }
+    } else if (choice1 == "3") {
+        print("You follow the brook and discover it leads to a beautiful cave.");
+        print("Inside the cave, you see the crystal glowing on a pedestal!");
+        print("But there's a sleeping dragon guarding it...");
+        print("What number am I thinking of? (1-10): ");
+        let number = input("Enter a number: ");
+        let secretNumber = "7";
+        
+        if (number == secretNumber) {
+            print("Incredible! You guessed my secret number (" + secretNumber + ")!");
+            print("The dragon wakes up and is so impressed that it gives you the crystal!");
+            print("'You have a magical intuition,' says the dragon. 'The crystal is yours!'");
+            print("Fantastic, " + playerName + "! Your luck and instincts are extraordinary!");
+        } else {
+            print("The dragon wakes up, but instead of being angry, it's curious about you.");
+            print("'I respect your bravery,' the dragon says. 'Take the crystal as a reward.'");
+            print("You learn that sometimes it's not about being right, but about being brave!");
+            print("Excellent adventure, " + playerName + "! Courage is the greatest magic of all!");
+        }
+    } else {
+        print("You decide to sit and meditate instead of choosing a path.");
+        print("While meditating, you realize the crystal was inside you all along!");
+        print("The real treasure was the wisdom you gained on your journey!");
+        print("Beautiful choice, " + playerName + "! You found the greatest treasure of all!");
+    }
+    
+    print("");
+    print("The End.");
     print("Thanks for playing the adventure!");
 }
 

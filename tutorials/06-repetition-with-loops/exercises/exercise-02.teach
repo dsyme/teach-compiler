@@ -17,9 +17,34 @@
 // Adding 5, total: 15
 // Final sum: 15
 
-// TODO: Write your solution here
 function main() {
-    // Your code goes here
+    print("=== Sum Calculator ===");
+    print("");
+    
+    // 1. Ask the user for a positive number N
+    let n = toNumber(input("Enter a positive number: "));
+    
+    // Input validation
+    if (n <= 0) {
+        print("Please enter a positive number!");
+        return;
+    }
+    
+    print("Calculating sum from 1 to " + toString(n) + ":");
+    
+    // 2. Use a while loop to calculate the sum of numbers from 1 to N
+    let i = 1;
+    let sum = 0;
+    
+    while (i <= n) {
+        sum = sum + i;
+        // 3. Show the running total as you add each number
+        print("Adding " + toString(i) + ", total: " + toString(sum));
+        i = i + 1;
+    }
+    
+    // 4. Display the final sum
+    print("Final sum: " + toString(sum));
 }
 
 main();

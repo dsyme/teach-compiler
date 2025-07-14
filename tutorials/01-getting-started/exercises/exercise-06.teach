@@ -8,9 +8,10 @@
 
 // This program has mistakes - can you fix them?
 function sayGoodbye() {
-    print('Goodbye!');
-    print("See you later!")
-    Print("Have a great day!");
+    print("Goodbye!");           // Fixed: Changed single quotes to double quotes
+    print("See you later!");     // Fixed: Added missing semicolon
+    print("Have a great day!");  // Fixed: Changed Print to print (lowercase)
 }
 
-// Missing function call here
+// Fixed: Added missing function call
+sayGoodbye();

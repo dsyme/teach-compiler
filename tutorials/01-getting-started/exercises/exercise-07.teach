@@ -4,18 +4,29 @@
 // - middle() - prints what happens next
 // - ending() - prints how the story ends
 
-// A short story about [your topic]
+// A short story about a young programmer's adventure
 
 function beginning() {
     // Print the opening of your story
+    print("Once upon a time, there was a student named Alex.");
+    print("Alex wanted to learn programming but didn't know where to start.");
+    print("One day, Alex discovered the Teach programming language.");
 }
 
 function middle() {
     // Print what happens in the middle
+    print("Alex began working through the tutorials step by step.");
+    print("At first, the syntax seemed confusing and difficult.");
+    print("But with practice, Alex started to understand the patterns.");
+    print("Soon, Alex was writing functions and solving problems!");
 }
 
 function ending() {
     // Print how the story concludes
+    print("After weeks of practice, Alex felt confident in programming.");
+    print("Alex realized that learning to code was like learning a new language.");
+    print("From that day forward, Alex continued learning and building amazing things.");
+    print("The end!");
 }
 
 // Tell the complete story

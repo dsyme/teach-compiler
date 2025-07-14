@@ -31,11 +31,8 @@ The concepts in Teach are
 
 ### Building
 ```bash
-# Build the main project (recommended until test project is configured)
-dotnet build src/Teach.fsproj
-
-# Build the full solution (requires test project configuration)
-# dotnet build Teach.sln
+# Build the full solution
+dotnet build Teach.sln
 ```
 
 ### Running Example Programs

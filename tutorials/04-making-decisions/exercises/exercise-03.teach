@@ -1,7 +1,6 @@
 // Exercise 3: Multiple Conditions with Else If
 // Practice using else if for multiple conditions
 
-// TODO: Complete the following exercises by filling in the missing code
 
 function main() {
     print("=== Exercise 3: Multiple Conditions with Else If ===");
@@ -11,9 +10,18 @@ function main() {
     print("Exercise 3a: Letter Grade Calculator");
     let score = 82;
     
-    // TODO: Write if/else if statements to assign letter grades:
-    // 90-100: A, 80-89: B, 70-79: C, 60-69: D, below 60: F
-    // Your code here:
+    // Assign letter grades based on score ranges
+    if (score >= 90) {
+        print("A");
+    } else if (score >= 80) {
+        print("B");
+    } else if (score >= 70) {
+        print("C");
+    } else if (score >= 60) {
+        print("D");
+    } else {
+        print("F");
+    }
     
     print("");
     
@@ -21,9 +29,16 @@ function main() {
     print("Exercise 3b: Age Category");
     let age = 25;
     
-    // TODO: Write if/else if statements to categorize age:
-    // 0-12: Child, 13-19: Teenager, 20-64: Adult, 65+: Senior
-    // Your code here:
+    // Categorize age into groups
+    if (age <= 12) {
+        print("Child");
+    } else if (age <= 19) {
+        print("Teenager");
+    } else if (age <= 64) {
+        print("Adult");
+    } else {
+        print("Senior");
+    }
     
     print("");
     
@@ -31,9 +46,16 @@ function main() {
     print("Exercise 3c: Traffic Light");
     let lightColor = "yellow";
     
-    // TODO: Write if/else if statements for traffic light:
-    // "red": Stop, "yellow": Caution, "green": Go, other: Invalid
-    // Your code here:
+    // Handle different traffic light colors
+    if (lightColor == "red") {
+        print("Stop");
+    } else if (lightColor == "yellow") {
+        print("Caution");
+    } else if (lightColor == "green") {
+        print("Go");
+    } else {
+        print("Invalid");
+    }
     
     print("");
     
@@ -41,9 +63,16 @@ function main() {
     print("Exercise 3d: Size Classifier");
     let size = 15;
     
-    // TODO: Write if/else if statements to classify size:
-    // < 10: Small, 10-20: Medium, 21-30: Large, > 30: Extra Large
-    // Your code here:
+    // Classify size into categories
+    if (size < 10) {
+        print("Small");
+    } else if (size <= 20) {
+        print("Medium");
+    } else if (size <= 30) {
+        print("Large");
+    } else {
+        print("Extra Large");
+    }
     
     print("");
     
@@ -51,9 +80,18 @@ function main() {
     print("Exercise 3e: Month to Season");
     let month = 7; // July
     
-    // TODO: Write if/else if statements to determine season:
-    // 12,1,2: Winter, 3,4,5: Spring, 6,7,8: Summer, 9,10,11: Fall
-    // Your code here:
+    // Determine season based on month
+    if (month == 12 || month == 1 || month == 2) {
+        print("Winter");
+    } else if (month == 3 || month == 4 || month == 5) {
+        print("Spring");
+    } else if (month == 6 || month == 7 || month == 8) {
+        print("Summer");
+    } else if (month == 9 || month == 10 || month == 11) {
+        print("Fall");
+    } else {
+        print("Invalid month");
+    }
     
     print("");
     print("Exercise 3 complete!");

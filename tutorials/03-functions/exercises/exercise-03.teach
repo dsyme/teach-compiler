@@ -1,25 +1,31 @@
 // Exercise 3: String Functions
 // Create functions that work with text/strings
 
-// TODO: Create makeUppercase function
-// function makeUppercase(text) {
-//     // For this exercise, just return the text with "UPPER: " prefix
-//     // In a real language, this would convert to uppercase
-//     // Your code here
-// }
+// Create makeUppercase function
+function makeUppercase(text) {
+    // For this exercise, just return the text with "UPPER: " prefix
+    // In a real language, this would convert to uppercase
+    return "UPPER: " + text;
+}
 
-// TODO: Create repeatText function
-// function repeatText(text, times) {
-//     // Return text repeated 'times' number of times
-//     // Hint: Use a loop or string concatenation
-//     // Your code here
-// }
+// Create repeatText function
+function repeatText(text, times) {
+    // Return text repeated 'times' number of times
+    // Hint: Use a loop or string concatenation
+    let result = "";
+    let count = 0;
+    while (count < times) {
+        result = result + text;
+        count = count + 1;
+    }
+    return result;
+}
 
-// TODO: Create formatName function
-// function formatName(firstName, lastName) {
-//     // Return formatted as "LastName, FirstName"
-//     // Your code here
-// }
+// Create formatName function
+function formatName(firstName, lastName) {
+    // Return formatted as "LastName, FirstName"
+    return lastName + ", " + firstName;
+}
 
 function main() {
     // Test makeUppercase

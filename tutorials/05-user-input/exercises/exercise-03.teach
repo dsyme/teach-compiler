@@ -14,8 +14,80 @@ function main() {
     print("📊 Grade Calculator and Analyzer 📊");
     print("");
     
-    // Your code goes here!
-    // Help students understand their academic performance
+    // 1. Ask for the student's name
+    let studentName = input("What is your name? ");
+    
+    // 2. Ask for grades on 3 tests
+    let test1 = toNumber(input("Enter your grade for test 1: "));
+    let test2 = toNumber(input("Enter your grade for test 2: "));
+    let test3 = toNumber(input("Enter your grade for test 3: "));
+    
+    // 3. Calculate the average grade
+    let average = (test1 + test2 + test3) / 3;
+    
+    // 4. Determine the letter grade
+    let letterGrade = "";
+    if (average >= 90) {
+        letterGrade = "A";
+    } else if (average >= 80) {
+        letterGrade = "B";
+    } else if (average >= 70) {
+        letterGrade = "C";
+    } else if (average >= 60) {
+        letterGrade = "D";
+    } else {
+        letterGrade = "F";
+    }
+    
+    // 5. Give encouraging feedback
+    print("");
+    print("Hi " + studentName + "!");
+    print("Your average score is: " + toString(average));
+    print("Your letter grade is: " + letterGrade);
+    
+    if (letterGrade == "A") {
+        print("🌟 Excellent work! You're doing amazing!");
+    } else if (letterGrade == "B") {
+        print("👍 Great job! You're doing well!");
+    } else if (letterGrade == "C") {
+        print("👌 Good work! Keep pushing yourself!");
+    } else if (letterGrade == "D") {
+        print("💪 You're passing! Try studying a bit more!");
+    } else {
+        print("📚 Don't give up! Let's work on improving!");
+    }
+    
+    // 6. Ask if they want to see points needed for next grade
+    print("");
+    let response = input("Would you like to see how many points you need for the next letter grade? (yes/no) ");
+    
+    // 7. Calculate and show points needed
+    if (response == "yes") {
+        let pointsNeeded = 0;
+        let nextGrade = "";
+        
+        if (average >= 90) {
+            print("You already have the highest grade! Keep it up!");
+        } else if (average >= 80) {
+            pointsNeeded = 90 - average;
+            nextGrade = "A";
+        } else if (average >= 70) {
+            pointsNeeded = 80 - average;
+            nextGrade = "B";
+        } else if (average >= 60) {
+            pointsNeeded = 70 - average;
+            nextGrade = "C";
+        } else {
+            pointsNeeded = 60 - average;
+            nextGrade = "D";
+        }
+        
+        if (pointsNeeded > 0) {
+            print("You need " + toString(pointsNeeded) + " more points to reach grade " + nextGrade);
+        }
+    }
+    
+    print("");
     
     print("Keep up the great work with your studies!");
 }
