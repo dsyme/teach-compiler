@@ -51,7 +51,7 @@ jobs:
       run: dotnet test tests/Teach.Tests.fsproj --filter "FullyQualifiedName~TutorialValidationTests" --logger "trx;LogFileName=tutorial-validation-results.trx"
     
     - name: Upload test results
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v6
       if: always()
       with:
         name: tutorial-validation-results
@@ -79,7 +79,7 @@ jobs:
         echo "\`\`\`" >> educational-validation-report.md
     
     - name: Upload validation report
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v6
       if: always()
       with:
         name: educational-validation-report
@@ -155,7 +155,7 @@ jobs:
         fi
     
     - name: Upload cross-reference report
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v6
       with:
         name: cross-reference-report
         path: cross-references.txt
@@ -197,7 +197,7 @@ jobs:
         fi
     
     - name: Upload accessibility report
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v6
       with:
         name: accessibility-report
         path: unclear-comments.txt
